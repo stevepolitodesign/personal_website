@@ -817,4 +817,6 @@ If you navigate to `http://localhost:3000/articles/deleted` you should be able t
 
 The PaperTrail Gem is powerful in it's simplicity. By storing all events and their associated record in a separate `versions` table, one can create an auditing version as simple or as complex as needed. This tutorial just explored common patterns. Don't feel you need to follow them precisely.
 
+If you later need to search those versions for a specific change, such as when a field changed and what it changed from and to, The Gnar Company's [Querying PaperTrail Object Changes in JSON](https://www.thegnar.com/blog/querying-papertrail-object-changes-in-json) covers the queries and the JSON column they need.
+
 As always, make sure to thoroughly test your application. You can view this application's [controller](https://github.com/stevepolitodesign/paper-trail-gem-tutorial/blob/master/test/controllers/articles_controller_test.rb) and [integration](https://github.com/stevepolitodesign/paper-trail-gem-tutorial/blob/master/test/integration/version_flow_test.rb) tests for inspiration.
