@@ -1,8 +1,14 @@
 name: CI
-on: [push]
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v3
       - name: Set up Ruby
@@ -15,12 +21,8 @@ jobs:
           install-chromedriver: true
       - name: Allow Chrome's sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Install dependencies
-        run: bundle install
-      - name: Run linters
-        run: bundle exec standardrb
-      - name: Run tests
-        run: bundle exec rake
+      - name: Run checks
+        run: bash scripts/check.sh
         env:
           SE_BROWSER_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
           SE_DRIVER_PATH: ${{ steps.setup-chrome.outputs.chromedriver-path }}
