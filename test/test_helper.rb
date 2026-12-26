@@ -7,7 +7,7 @@ require "axe/matchers/be_axe_clean"
 
 ENV["JEKYLL_ENV"] ||= "test"
 
-system("bundle exec jekyll build", out: File::NULL)
+system("bundle exec jekyll build", out: File::NULL) || abort("jekyll build failed, so there is no site to test")
 Capybara.app = Rack::Jekyll.new
 Capybara.default_driver = :selenium_chrome_headless
 Capybara.server = :webrick

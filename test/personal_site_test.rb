@@ -11,6 +11,7 @@ class BuildTest < IntegrationTestCase
     refute_exist("yarn.lock")
     refute_exist(".husky")
     refute_exist("lib")
+    refute_exist("scripts")
   end
 
   def test_included_files
