@@ -5,6 +5,8 @@ class BuildTest < IntegrationTestCase
     refute_exist("Rakefile")
     refute_exist("test")
     refute_exist("README.md")
+    refute_exist("CLAUDE.md")
+    refute_exist("REVIEW.md")
     refute_exist("bin")
     refute_exist("node_modules")
     refute_exist("package.json")

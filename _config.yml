@@ -8,6 +8,8 @@ exclude:
   [
     "bin",
     "README.md",
+    "CLAUDE.md",
+    "REVIEW.md",
     "Rakefile",
     "test",
     "package.json",
