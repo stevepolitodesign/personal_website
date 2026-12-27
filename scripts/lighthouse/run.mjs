@@ -1,8 +1,8 @@
 // Runs Lighthouse against every page in _site and fails if any category scores
 // below 100. Build the site first: scripts/check.sh leaves one behind.
 //
-//   node scripts/lighthouse.mjs                    every page
-//   node scripts/lighthouse.mjs /contact /tags/x   only these pages
+//   bash scripts/lighthouse.sh                    every page
+//   bash scripts/lighthouse.sh /contact /tags/x   only these pages
 //
 // Performance varies between runs, so a page below 100 is measured again, up to
 // ATTEMPTS times, and each category keeps its best score.
@@ -22,7 +22,7 @@ import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
-const SITE = resolve(fileURLToPath(import.meta.url), "../../_site");
+const SITE = resolve(fileURLToPath(import.meta.url), "../../../_site");
 const REPORTS = process.env.LIGHTHOUSE_REPORTS;
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
 const MINIMUM = 100;

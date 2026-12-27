@@ -70,8 +70,8 @@ SEO. CI checks this after `scripts/check.sh`, using the site that it built. Post
 that redirect to another site are skipped.
 
 ```sh
-node scripts/lighthouse.mjs                    # Every page
-node scripts/lighthouse.mjs /contact /blog     # Only these pages
+bash scripts/lighthouse.sh                    # Every page
+bash scripts/lighthouse.sh /contact /blog     # Only these pages
 ```
 
 A page that scores below 100 is measured up to three times, because Performance
@@ -79,7 +79,7 @@ varies between runs. Set `LIGHTHOUSE_REPORTS` to a folder to keep the full
 reports, which open in the [Lighthouse viewer][4].
 
 A few old posts have a screenshot too small to look sharp on a phone. They are
-listed in `scripts/lighthouse.mjs` and are only allowed to fail that one audit.
+listed in `scripts/lighthouse/run.mjs` and are only allowed to fail that one audit.
 
 ## 🧼 Linting
 
