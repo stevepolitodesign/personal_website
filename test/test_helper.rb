@@ -2,13 +2,30 @@ require "minitest/autorun"
 require "minitest/hooks/test"
 require "minitest/rg"
 require "capybara/minitest"
-require "rack/jekyll"
+require "rack"
+require "yaml"
 require "axe/matchers/be_axe_clean"
 
 ENV["JEKYLL_ENV"] ||= "test"
 
 system("bundle exec jekyll build", out: File::NULL) || abort("jekyll build failed, so there is no site to test")
-Capybara.app = Rack::Jekyll.new
+
+# Serves the built site. A folder's URL works with or without a trailing slash.
+class BuiltSite
+  ROOT = File.expand_path("_site")
+
+  def initialize
+    @files = Rack::Files.new(ROOT)
+  end
+
+  def call(env)
+    path = env["PATH_INFO"]
+    path = File.join(path, "index.html") if File.directory?(File.join(ROOT, path))
+    @files.call(env.merge("PATH_INFO" => path))
+  end
+end
+
+Capybara.app = BuiltSite.new
 Capybara.default_driver = :selenium_chrome_headless
 Capybara.server = :webrick
 

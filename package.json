@@ -1,4 +1,5 @@
 {
+  "private": true,
   "lint-staged": {
     "**/*": "prettier --write --ignore-unknown"
   },
