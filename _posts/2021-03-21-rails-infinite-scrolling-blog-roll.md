@@ -35,7 +35,7 @@ In this tutorial, I'll show you how to add an infinitely scrolling blog roll usi
 ## Step 3: Add Seed Data
 
 1. `bundle add faker -g=development`
-2. Update `db/seeds.rb `
+2. Update `db/seeds.rb`
 
    ```ruby
    10.times do |i|
@@ -55,11 +55,11 @@ In this tutorial, I'll show you how to add an infinitely scrolling blog roll usi
    ```ruby
    module Navigable
      extend ActiveSupport::Concern
-   
+
      def next
        self.class.where("id > ?", self.id).order(id: :asc).first
      end
-   
+
      def previous
        self.class.where("id < ?", self.id).order(id: :desc).first
      end

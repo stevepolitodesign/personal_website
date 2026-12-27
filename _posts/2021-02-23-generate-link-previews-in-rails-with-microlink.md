@@ -33,7 +33,7 @@ In this tutorial I'll show you how to leverage the Microlink API to generate lin
        create_table :links do |t|
          # ℹ️ Prevent null values at the database level
          t.string :url, null: false
-   
+
          t.timestamps
        end
      end
@@ -71,7 +71,7 @@ In this tutorial I'll show you how to leverage the Microlink API to generate lin
    ```ruby
    class LinksController < ApplicationController
      private
-   
+
      def link_params
        # ℹ️ Permit values from the meta_data accessor
        params.require(:link).permit(:url, :description, :image, :title)
@@ -160,7 +160,7 @@ In this tutorial I'll show you how to leverage the Microlink API to generate lin
 
 ## Step 6: Render Link Preview
 
-1. Create a `app/views/links/_preview.html.erb ` partial.
+1. Create a `app/views/links/_preview.html.erb` partial.
 
    ```erb
    <div data-microlink-target="output" style="<%= @link.persisted? ? nil : 'display: none;' %>">
@@ -181,7 +181,7 @@ In this tutorial I'll show you how to leverage the Microlink API to generate lin
    <% end %>
    ```
 
-3. Add the partial to `app/views/links/show.html.erb `.
+3. Add the partial to `app/views/links/show.html.erb`.
 
    ```erb
    <p id="notice"><%= notice %></p>
@@ -274,11 +274,11 @@ Right now we're not actually attaching the image to the `Link` but rather we're 
 
    ```ruby
    require "down"
-   
+
    class MicrolinkImageAttacherJob < ApplicationJob
      queue_as :default
      discard_on Down::InvalidUrl
-   
+
      def perform(link)
        if link.image.present?
          tempfile = Down.download(link.image)
@@ -296,7 +296,7 @@ Right now we're not actually attaching the image to the `Link` but rather we're 
    class LinksController < ApplicationController
      def create
        @link = Link.new(link_params)
-   
+
        respond_to do |format|
          if @link.save
            # ℹ️ Run the job if the link saved
@@ -329,7 +329,7 @@ Now when you save a link that returns an image, it will be saved in **Active Sto
 
 Now that we have our happy path complete, we should improve the UX to account for any errors. Most notably, when someone enters an invalid URL or if the Microlink API returns an error.
 
-1. Add markup for rendering a message to `app/views/links/_form.html.erb `.
+1. Add markup for rendering a message to `app/views/links/_form.html.erb`.
 
    ```erb
    <%= form_with(model: link, data: { controller: "microlink" }) do |form| %>

@@ -1,0 +1,3 @@
+style "#{__dir__}/.mdl_style.rb"
+# Posts keep their title and links in front matter, which isn't Markdown
+ignore_front_matter true

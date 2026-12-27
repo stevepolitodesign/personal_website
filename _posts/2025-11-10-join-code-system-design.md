@@ -47,9 +47,9 @@ possible combinations, which seems like it would be plenty.
 
 But then I got to thinking:
 
--   What happens if the feature is a massive success, and we eventually exhaust
-    all of the possible 1,000,000 combinations?
--   How likely are collisions if we can't recycle join codes?
+- What happens if the feature is a massive success, and we eventually exhaust
+  all of the possible 1,000,000 combinations?
+- How likely are collisions if we can't recycle join codes?
 
 ## Understanding collision probability
 
@@ -110,12 +110,12 @@ some UX "gotchas".
 
 The first "gotcha" is that some numbers look like capitalized letters.
 
--   0 ↔ O
--   1 ↔ I
--   2 ↔ Z
--   5 ↔ S
--   8 ↔ B
--   U ↔ V
+- 0 ↔ O
+- 1 ↔ I
+- 2 ↔ Z
+- 5 ↔ S
+- 8 ↔ B
+- U ↔ V
 
 The second "gotcha" is there's a chance the randomly generated join code will
 contain a profanity or two.
@@ -139,9 +139,9 @@ You'll also want to make the value appears capitalized.
 
 ```html
 <style>
-    #join_code {
-        text-transform: uppercase;
-    }
+  #join_code {
+    text-transform: uppercase;
+  }
 </style>
 
 <input type="text" id="join_code" name="join_code" />

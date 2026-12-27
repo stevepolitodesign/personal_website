@@ -31,7 +31,7 @@ What this means is that when you associate a node with a term, a nodequeue will 
 
 ## Configuring Smartqueue Taxonomy
 
-Before you do anything, you will need to make sure you have a content type that has a term reference field. By default, the **Article ** content type has a term reference field called "tags". For this tutorial, we will use this as our reference.
+Before you do anything, you will need to make sure you have a content type that has a term reference field. By default, the **Article** content type has a term reference field called "tags". For this tutorial, we will use this as our reference.
 
 Next, you will need to download and install [Nodequeue](https://www.drupal.org/project/nodequeue) and [Node Auto Queue](https://www.drupal.org/project/auto_nodequeue). You will then need to then enable Nodequeue, Smartqueue taxonomy and Node Auto Queue.
 

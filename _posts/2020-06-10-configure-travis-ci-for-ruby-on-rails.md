@@ -38,9 +38,9 @@ Rails is configured by default to run [system tests](https://guides.rubyonrails.
 
    ```ruby
    # test/application_system_test_case.rb
-   
+
    require "test_helper"
-   
+
    class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
      # ℹ️ Use headless_chrome
      driven_by :selenium, using: :headless_chrome, screen_size: [1400, 1400]

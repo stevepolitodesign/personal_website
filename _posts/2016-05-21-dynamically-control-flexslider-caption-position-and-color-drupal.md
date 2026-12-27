@@ -61,8 +61,10 @@ This tutorial assumes you're able to edit your theme's custom JavaScript file(s)
 
 > I recommend adding help text to the **Top** , **Right** , **Bottom** and **Left** fields. Not all content editors will be familiar with CSS
 
-    Allowed values: auto|length|initial|inherit<br>
-    <em>length</em> can be a positive or negative number, and should end with "px", "em", or "%"
+```
+Allowed values: auto|length|initial|inherit<br>
+<em>length</em> can be a positive or negative number, and should end with "px", "em", or "%"
+```
 
 ![](/assets/images/posts/dynamically-control-flexslider-caption-position-and-color-drupal/1.3_0.png)
 

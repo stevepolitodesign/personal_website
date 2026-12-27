@@ -24,7 +24,7 @@ In this tutorial I'm going to show you how to automatically save form data in Ra
 
 Run the following commands to create a new Rails application. If you're using an existing Rails application, make sure to install Stimulus by running `rails webpacker:install:stimulus`.
 
-1. `rails new rails-auto-save-form-data -d=postgresql --webpacker=stimulus `
+1. `rails new rails-auto-save-form-data -d=postgresql --webpacker=stimulus`
 2. `rails db:create`
 3. `rails db:migrate`
 4. `rails g scaffold Post title body:text`

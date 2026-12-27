@@ -39,7 +39,7 @@ end
 
    ```ruby
    # app/controllers/form_validations/posts_controller.rb
-   
+
    class FormValidations::PostsController < PostsController
      def update
        @post.assign_attributes(post_params)
@@ -50,7 +50,7 @@ end
          end
        end
      end
-   
+
      def create
        @post = Post.new(post_params)
        @post.validate
@@ -76,7 +76,7 @@ end
 
    ```ruby
    # config/routes.rb
-   
+
    Rails.application.routes.draw do
      resources :posts
      namespace :form_validations do

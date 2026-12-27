@@ -107,7 +107,7 @@ At the time of this writing, I am using **7.x-1.0-alpha1** of the [Field Collect
 
 > The specified file _temporary://p1alhovrrd15flnnrv79t3r1nju7.tmp_ could not be copied, because no file by that name exists. Please check that you supplied the correct filename.
 
-The solution to this problem can be found [here](https://www.drupal.org/node/1892668#comment-9887597). Basically, the Field Collection Bulkupload depends upon the [FileField Sources](https://www.drupal.org/project/filefield_sources) module. Apply [this patch ](https://www.drupal.org/files/issues/undefined_function-1892668-4.patch)to add it as a dependency. Once applied, don't forget to enable the FileField Sources module.
+The solution to this problem can be found [here](https://www.drupal.org/node/1892668#comment-9887597). Basically, the Field Collection Bulkupload depends upon the [FileField Sources](https://www.drupal.org/project/filefield_sources) module. Apply [this patch](https://www.drupal.org/files/issues/undefined_function-1892668-4.patch) to add it as a dependency. Once applied, don't forget to enable the FileField Sources module.
 
 ```bash
 cd sites/all/modules/field_collection_bulkupload
