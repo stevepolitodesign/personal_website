@@ -7,6 +7,7 @@ include: ["_redirects"]
 exclude:
   [
     "bin",
+    "biome.json",
     "README.md",
     "CLAUDE.md",
     "REVIEW.md",

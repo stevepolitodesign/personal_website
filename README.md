@@ -79,6 +79,23 @@ that were just committed.
 Run `bundle exec standardrb --fix` to fix any Ruby violations. This is currently
 run as part of CI.
 
+### Biome
+
+[Biome][4] lints the SCSS in `_sass`. Prettier still formats it.
+
+```sh
+yarn biome lint --error-on-warnings
+```
+
+Files in `_sass/components` have stricter rules, and the custom ones are in
+`lib/biome`:
+
+- `_post-card.scss` can only define `.post-card`, `.post-card__element`,
+  `.post-card--modifier` and `.post-card__element--modifier`.
+- Nest one level deep at most. At-rules such as `@media` don't count.
+- Colors come from variables.
+- No `@extend`, `!important`, IDs or element selectors.
+
 ### Markdown
 
 Run `./bin/mdl path/to/markdown/file` to lint a specific file or files if using
@@ -107,3 +124,4 @@ Chrome.app/Contents/MacOS/Google Chrome
 [1]: https://github.com/stevepolitodesign/personal_website/commit/9d07b67204edbade29e6107da865905e6a504a13
 [2]: https://github.com/stevepolitodesign/personal_website/commit/4f8fa9cac62ae8c374d92cdbf21805eeef4da6d9
 [3]: https://github.com/stevepolitodesign/personal_website/commit/c7d43db794c9ef95e9c69a7127df438d296d3c8f
+[4]: https://biomejs.dev/

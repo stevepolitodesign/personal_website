@@ -1,0 +1,27 @@
+language css
+
+// _sass/components/_header.scss may only define .header, .header__element,
+// .header--modifier and .header__element--modifier, in kebab-case.
+
+or {
+  CssClassSelector(name=$name) as $selector where {
+    $filename <: r".*/_?([^/]*)\.scss"($block),
+    $name <: not r"([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?"($block),
+    register_diagnostic(span=$selector, message=`This file can only define the $block block, with BEM names in kebab-case. $name isn't part of it.`)
+  },
+  // Sass joins "&__nav" to the parent selector, so it isn't a class selector yet
+  ScssParentSelectorSuffix() as $suffix where {
+    $suffix <: not r"(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?",
+    register_diagnostic(span=$suffix, message="Only &__element and &--modifier can follow &, in kebab-case.")
+  },
+  ScssParentSelectorSuffix() as $suffix where {
+    $suffix <: r"__.*",
+    $suffix <: within CssQualifiedRule(prelude=$parent) where { $parent <: r"[\s\S]*(?:__|--)[\s\S]*" },
+    register_diagnostic(span=$suffix, message="An element can only follow the block, not another element or a modifier.")
+  },
+  ScssParentSelectorSuffix() as $suffix where {
+    $suffix <: r"--.*",
+    $suffix <: within CssQualifiedRule(prelude=$parent) where { $parent <: r"[\s\S]*--[\s\S]*" },
+    register_diagnostic(span=$suffix, message="A modifier can't follow another modifier.")
+  }
+}

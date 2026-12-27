@@ -107,7 +107,6 @@ pre[data-line] {
   right: 0;
   padding: inherit 0;
   margin-top: 1em;
-  background: hsla(24, 20%, 50%, 0.08);
   background: linear-gradient(
     to right,
     hsla(24, 20%, 50%, 0.1) 70%,
@@ -149,6 +148,13 @@ pre[data-line] {
 .line-numbers .line-highlight:before {
   content: none;
 }
+.line-numbers-rows > span:before {
+  content: counter(linenumber);
+  color: #b3b3b3;
+  display: block;
+  padding-right: 0.8em;
+  text-align: right;
+}
 pre[id].linkable-line-numbers span.line-numbers-rows {
   pointer-events: all;
 }
@@ -185,13 +191,6 @@ pre[class*="language-"].line-numbers > code {
   display: block;
   counter-increment: linenumber;
 }
-.line-numbers-rows > span:before {
-  content: counter(linenumber);
-  color: #b3b3b3;
-  display: block;
-  padding-right: 0.8em;
-  text-align: right;
-}
 
 div.code-toolbar > .toolbar > .toolbar-item > a,
 div.code-toolbar > .toolbar > .toolbar-item > button,
@@ -199,7 +198,6 @@ div.code-toolbar > .toolbar > .toolbar-item > span {
   color: white;
   font-size: 0.8em;
   padding: 0.25em 0.5em;
-  background: #f5f2f0;
   background: black;
   border-radius: 0.5em;
   border: 1px solid #535353;

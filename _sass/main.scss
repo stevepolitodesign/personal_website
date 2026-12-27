@@ -44,15 +44,6 @@ blockquote {
   border-left-style: solid;
 }
 
-.highlighter-rouge pre {
-  @extend .p-3;
-}
-
-.highlighter-rouge code {
-  word-break: keep-all;
-  word-wrap: normal;
-}
-
 code {
   padding: $kbd-padding-y $kbd-padding-x;
   @include font-size($kbd-font-size);
@@ -70,4 +61,13 @@ a > code {
 // The link's own underline is too dark to see on $kbd-bg
 a code {
   text-decoration: underline;
+}
+
+.highlighter-rouge pre {
+  @extend .p-3;
+}
+
+.highlighter-rouge code {
+  word-break: keep-all;
+  word-wrap: normal;
 }
