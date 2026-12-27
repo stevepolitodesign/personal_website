@@ -38,10 +38,10 @@ In order to run a proximity search, as well as use the [Advanced Custom Fields G
    ![Add billing info on Google Maps Platform](/assets/images/posts/create-a-proximity-search-in-wordpress/1.3.png)
 1. Once you add your billing information, confirm that you have the **Geocoding API** enabled for your project
    ![Confirm Geocoding API is enabled](/assets/images/posts/create-a-proximity-search-in-wordpress/1.4.gif)
-1. Navigate to the **Credentionals** page, and copy your **API Key**
+1. Navigate to the **Credentials** page, and copy your **API Key**
    ![Copy your API key](/assets/images/posts/create-a-proximity-search-in-wordpress/1.5.gif)
 1. Make sure you **restrict** your API key
-   ![Restrictyour  API key](/assets/images/posts/create-a-proximity-search-in-wordpress/1.6.png)
+   ![Restrict your API key](/assets/images/posts/create-a-proximity-search-in-wordpress/1.6.png)
 1. Test that your key is working by navigating to **https://maps.googleapis.com/maps/api/geocode/json?address=1600+Amphitheatre+Parkway,+Mountain+View,+CA&key=YOUR_API_KEY**. You should get a successful JSON response back.
 
 ```json
@@ -77,7 +77,7 @@ I will be using [WP-CLI](https://wp-cli.org/) to generate the custom post type. 
 
 1. Create a **mu-plugins** directory within the **wp-content** directory
    - Creating a **mu-plugins** directory ensures any code in this directory will be loaded. This is more effective than adding code to your theme's **functions.php** file, since switching themes would remove the custom post type.
-1. Withing the **mu-plugins** directory, create a **custom-post-types.php** file
+1. Within the **mu-plugins** directory, create a **custom-post-types.php** file
 1. In a terminal window, run `wp scaffold post-type store --dashicon=dashicons-store | pbcopy`.
 
    1. The `| pbcopy` command will copy the generated code. Note that you won't see any output in your terminal.
@@ -298,7 +298,7 @@ Now if you navigate back to you post type, you'll notice the map works.
 
 ## 4. Create Functions to Calculate Proximity
 
-Now that we have a post type capable of storing a geoceded address, we can create functions that will calculate the proximity between that address and an origin provided by the user.
+Now that we have a post type capable of storing a geocoded address, we can create functions that will calculate the proximity between that address and an origin provided by the user.
 
 > I want to give full credit to [Brian Johnson's Article](https://pagecrafter.com/radial-search-results-page-wordpress-tutorial/). His article is the basis for everything in the remaining sections.
 

@@ -9,5 +9,8 @@
   "devDependencies": {
     "@shopify/prettier-plugin-liquid": "^1.0.6",
     "prettier": "^2.8.4"
+  },
+  "optionalDependencies": {
+    "cspell": "9.8.0"
   }
 }

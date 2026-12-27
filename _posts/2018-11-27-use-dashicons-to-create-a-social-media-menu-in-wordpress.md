@@ -69,7 +69,7 @@ function register_social_media_menu()
 
 ## 3. Add a Social Media Menu in the WordPress Backend
 
-1. Login to WordPress and add a new menu by navigating to **/wp-admin/nav-menus.php?action=edit&menu=0**
+1. Log in to WordPress and add a new menu by navigating to **/wp-admin/nav-menus.php?action=edit&menu=0**
 2. Name the menu anything you'd like. In my case, I named the menu **Social Media Menu**
 
    ![add social media menu to wordpress](/assets/images/posts/use-dashicons-to-create-a-social-media-menu-in-wordpress/add-social-media-menu-to-wordpress.png)

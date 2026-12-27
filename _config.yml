@@ -2,7 +2,7 @@ url: "https://stevepolito.design" # the base hostname & protocol for your site, 
 baseurl: "/" # the subpath of your site, e.g. /blog
 title: "Steve Polito Design" # the name of your site, e.g. ACME Corp.
 meta:
-  description: "I'm an full stack developer writting about Ruby on Rails"
+  description: "I'm a full stack developer writing about Ruby on Rails"
 include: ["_redirects"]
 exclude:
   [

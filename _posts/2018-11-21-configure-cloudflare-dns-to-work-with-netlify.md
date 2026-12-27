@@ -12,7 +12,7 @@ date: 2018-11-21
 
 I just migrated my site to [Netlify](https://www.netlify.com/) but wanted to keep my DNS with [Cloudflare](https://www.cloudflare.com/). Below are the steps needed to configure Cloudflare DNS to Work with Netlify.
 
-## 1. Add WWW and Non WWW Domains to Netlfiy
+## 1. Add WWW and Non WWW Domains to Netlify
 
 Make sure you add both the **WWW** and **Non WWW** versions of your domain. In my case, that meant adding **www.stevepolitodesign.com** and **stevepolitodesign.com**
 
@@ -34,7 +34,7 @@ Note that Netlify recommends you avoid adding an A record.
 
 ## 3. Update Cloudflare DNS, and Disable Cloudflare CDN
 
-Login to Cloudflare and make sure you have two **CNAME** records. One for the **WWW**, and one for the domain itself. There should be no A records.
+Log in to Cloudflare and make sure you have two **CNAME** records. One for the **WWW**, and one for the domain itself. There should be no A records.
 
 Finally, disable Cloudflare's CDN by clicking the orange cloud next to these records. It should now be gray.
 

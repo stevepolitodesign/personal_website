@@ -465,7 +465,7 @@ _A non authenticated request to the index action._
    end
    ```
 
-![A unauthorized request to the show action](/assets/images/posts/build-an-api-in-rails-with-authentication/show_un_authorized.png)
+![An unauthorized request to the show action](/assets/images/posts/build-an-api-in-rails-with-authentication/show_un_authorized.png)
 _A unauthorized request to the show action._
 
 > **What's Going On Here?**

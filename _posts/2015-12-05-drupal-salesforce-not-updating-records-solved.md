@@ -26,7 +26,7 @@ Once you run the above command, look for the following output:
 salesforce_pull 1234 SystemQueue
 ```
 
-If you get **0** for saleforce_pull, that means everything is up to date. If this is the case, and you're positive that records are not updating, make sure you've [integrated your Drupal install with Salesforce](/blog/integrate-salesforce-local-drupal-installation) and are able to [pull data from Salesforce into Drupal](/blog/pulling-data-salesforce-drupal).
+If you get **0** for salesforce_pull, that means everything is up to date. If this is the case, and you're positive that records are not updating, make sure you've [integrated your Drupal install with Salesforce](/blog/integrate-salesforce-local-drupal-installation) and are able to [pull data from Salesforce into Drupal](/blog/pulling-data-salesforce-drupal).
 
 Finally, if you're confident you're integrated with Salesforce, you might want to delete the **salesforce_pull_last_sync** variable and **run cron.** Run the following command to delete the **salesforce_pull_last_sync** variable.
 

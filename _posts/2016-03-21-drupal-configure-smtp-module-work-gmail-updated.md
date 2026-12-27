@@ -58,7 +58,7 @@ At this point, there have been many great tutorials written about configuring Dr
 
 ## Update Gmail Account Settings
 
-1. Login to your Gmail account at [https://myaccount.google.com/](https://myaccount.google.com/)
+1. Log in to your Gmail account at [https://myaccount.google.com/](https://myaccount.google.com/)
 2. On the account homepage, click **Sign-in & security** or navigate to [https://myaccount.google.com/security](https://myaccount.google.com/security)
 
    ![](/assets/images/posts/drupal-configure-smtp-module-work-gmail-updated/Screen-Shot-2016-03-21-at-7.48.41-AM.png)

@@ -16,6 +16,7 @@ yarn install --frozen-lockfile
 echo "== Lint"
 bundle exec standardrb
 yarn --silent prettier --check .
+yarn --silent cspell --no-progress .
 bundle exec mdl *.md _posts _fixtures .claude/skills
 
 echo "== Build and tests"

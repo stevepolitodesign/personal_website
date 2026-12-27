@@ -31,7 +31,7 @@ title of the page.
 ### 🔗 Linking to External Posts
 
 Sometimes I write for other blogs, but I want to share my work on my personal
-website. In theses cases I simply add a `canonical_url` key to the front matter
+website. In these cases I simply add a `canonical_url` key to the front matter
 of a blank post.
 
 ```yml
@@ -73,6 +73,21 @@ which is what CI does. Files listed in `.prettierignore` are skipped.
 
 There's also a pre-commit hook via `./husky/pre-commit` that will lint any files
 that were just committed.
+
+### Spelling
+
+Run `yarn cspell .` to check the spelling in every file, or
+`yarn cspell path/to/file` to check one. Code blocks, inline code and URLs in
+Markdown files are skipped. It only knows words, not grammar, so it won't notice
+"a" where "an" should be.
+
+cspell needs Node 20.18 or later. It's an optional dependency, so that `yarn
+install` skips it on an older Node instead of failing and blocking a deploy.
+
+If it flags a word that's right, such as a name or a technical term:
+
+- Add it to `.cspell-words.txt` to allow it everywhere.
+- Add it under `overrides` in `.cspell.config.yaml` to allow it in one file.
 
 ### Standard
 

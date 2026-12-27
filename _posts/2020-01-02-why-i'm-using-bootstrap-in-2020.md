@@ -32,9 +32,9 @@ I had convinced myself that Bootstrap was not able to be customized enough to cr
 
 For context, below are screenshots of some of the more complicated layouts.
 
-![screenshot of complicated layout built in Boostrap](/assets/images/posts/why-i'm-using-bootstrap-in-2020/homeapage-desktop.png)
+![screenshot of complicated layout built in Bootstrap](/assets/images/posts/why-i'm-using-bootstrap-in-2020/homeapage-desktop.png)
 
-![screenshot of complicated layout built in Boostrap](/assets/images/posts/why-i'm-using-bootstrap-in-2020/services-desktop.png)
+![screenshot of complicated layout built in Bootstrap](/assets/images/posts/why-i'm-using-bootstrap-in-2020/services-desktop.png)
 
 Below is all the custom css I needed to write, in addition to the variable overrides.
 

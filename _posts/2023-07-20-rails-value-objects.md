@@ -146,7 +146,7 @@ method.
 ### Allow measurement to be set via a string
 
 The [composed_of][] macro also allows us to set the `measurement` attribute (and
-therefor the `distance` and `unit` attributes) like so:
+therefore the `distance` and `unit` attributes) like so:
 
 ```ruby
 run = Run.new
