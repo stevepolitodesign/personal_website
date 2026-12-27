@@ -55,6 +55,19 @@ class BuildTest < IntegrationTestCase
 
     refute sitemap.include?("stevepolito.design/open-graph/")
   end
+
+  def test_every_version_file_names_the_same_ruby
+    version = Bundler.definition.ruby_version.versions.first
+
+    assert_equal version, File.read("Gemfile.lock")[/^RUBY VERSION\n\s+ruby (\d+\.\d+\.\d+)/, 1], "Gemfile.lock"
+    assert_equal version, File.read(".tool-versions")[/^ruby (\S+)/, 1], ".tool-versions"
+    # Netlify reads this file, and its docs ask for no trailing newline
+    assert_equal version, File.read(".ruby-version"), ".ruby-version"
+  end
+
+  def test_ci_uses_the_version_files
+    refute_match(/^\s*ruby-version:/, File.read(".github/workflows/ci.yml"))
+  end
 end
 
 class SystemTest < SystemTestCase
