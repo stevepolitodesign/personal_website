@@ -82,8 +82,11 @@ run as part of CI.
 ### Markdown
 
 Run `./bin/mdl path/to/markdown/file` to lint a specific file or files if using
-glob pattern matching. Run `./bin/mdl .` to lint every Markdown file tracked by
-git, which is what CI does.
+glob pattern matching. To lint every Markdown file, as CI does, run:
+
+```sh
+./bin/mdl *.md _posts _fixtures .claude/skills
+```
 
 The rules are in `.mdl_style.rb`, along with why some are turned off. In files
 with front matter, the reported line number is one less than the actual line.
