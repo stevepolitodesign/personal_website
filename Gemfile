@@ -27,7 +27,8 @@ group :test do
   gem "minitest-hooks", "~> 1.5"
   gem "minitest-rg", "~> 5.2"
   gem "ostruct" # axe-core-api and json need this, and Ruby 4.0 no longer includes it by default
-  gem "rack-jekyll", "~> 0.5.0"
+  gem "rack", "~> 3.2"
+  gem "rackup", "~> 2.2" # Capybara needs this to run WEBrick with Rack 3
   gem "selenium-webdriver", "~> 4.7"
   gem "standard", "~> 1.19"
 end
