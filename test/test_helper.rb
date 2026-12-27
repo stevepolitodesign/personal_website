@@ -7,7 +7,7 @@ require "axe/matchers/be_axe_clean"
 
 ENV["JEKYLL_ENV"] ||= "test"
 
-system("bundle exec jekyll build", out: File::NULL)
+system("bundle exec jekyll build", out: File::NULL) || abort("jekyll build failed, so there is no site to test")
 Capybara.app = Rack::Jekyll.new
 Capybara.default_driver = :selenium_chrome_headless
 Capybara.server = :webrick
@@ -26,11 +26,8 @@ end
 
 module TestServer
   def kill_jekyll_test_server
-    process_ids = `pgrep jekyll`
-
-    process_ids&.split("\n")&.each do |process_id|
-      system("kill -9 #{process_id}")
-    end
+    # On Linux the process is named "bundle", so match the whole command
+    system("pkill", "-9", "-f", "jekyll serve --detach --port=1234")
   end
 
   def start_jekyll_test_server

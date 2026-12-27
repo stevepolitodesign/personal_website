@@ -1,0 +1,1354 @@
+{
+  "files": [
+    "404.html",
+    "_redirects",
+    "android-chrome-192x192.png",
+    "android-chrome-512x512.png",
+    "apple-touch-icon.png",
+    "assets/css/main.css",
+    "assets/css/main.css.map",
+    "assets/js/prism.js",
+    "blog.html",
+    "blog/5-drupal-modules-you-should-start-using.html",
+    "blog/a-pragmatic-guide-to-ai-assisted-development.html",
+    "blog/add-featured-image-to-events-calendar-month-list-and-day-views-in-wordpress.html",
+    "blog/add-react-to-an-existing-rails-app.html",
+    "blog/add-tailwind-color-palette-to-bootstrap.html",
+    "blog/agent-skills.html",
+    "blog/auto-unsubscribe-from-email-in-rails.html",
+    "blog/auto-update-copyright-drupal-footer.html",
+    "blog/automate-manual-deployments-with-git-and-binstubs.html",
+    "blog/batch-upload-field-collection-items-create-image-gallery.html",
+    "blog/build-an-api-in-rails-with-authentication.html",
+    "blog/bulk-update-redirects-after-changing-url-pattern-drupal.html",
+    "blog/button-element-tutorial.html",
+    "blog/chat-bot-per-user-rate-limits.html",
+    "blog/conditionally-render-turbo-frame.html",
+    "blog/configure-cloudflare-dns-to-work-with-netlify.html",
+    "blog/configure-drupals-search-api-search-field-collections-and-paragraphs.html",
+    "blog/configure-rspec-and-capybara-for-ruby-on-rails.html",
+    "blog/configure-travis-ci-for-ruby-on-rails.html",
+    "blog/correctly-display-repeating-dates-drupal.html",
+    "blog/create-a-bootstrap-starter-theme-in-eleventy.html",
+    "blog/create-a-bootstrap-theme-for-wordpress.html",
+    "blog/create-a-custom-search-form-in-wordpress.html",
+    "blog/create-a-lead-generation-form-on-netlify.html",
+    "blog/create-a-nested-form-in-rails-from-scratch.html",
+    "blog/create-a-proximity-search-in-wordpress.html",
+    "blog/create-dependent-associations-in-factorybot.html",
+    "blog/create-list-tab-drupal-calendar.html",
+    "blog/create-live-search-results-search-you-type-drupal.html",
+    "blog/create-reddit-style-website-drupal.html",
+    "blog/customize-video-thumbnail-drupal.html",
+    "blog/database-view-backed-scopes.html",
+    "blog/detect-anomalies-in-user-behavior-using-rails-and-postgresql.html",
+    "blog/developers-use-your-platform-to-start-a-discussion.html",
+    "blog/display-calendar-taxonomy-pages-drupal.html",
+    "blog/display-field-values-accordion-drupal.html",
+    "blog/drag-and-drop-batch-upload-files-drupal.html",
+    "blog/drupal-configure-smtp-module-work-gmail-updated.html",
+    "blog/drupal-flexslider-carousel-controls.html",
+    "blog/drupal-leaflet-not-working-solved.html",
+    "blog/drupal-salesforce-not-updating-records-solved.html",
+    "blog/drupal-smartqueue-taxonomy-tutorial.html",
+    "blog/drupal-unable-send-e-mail-bluehost-server.html",
+    "blog/dynamically-control-flexslider-caption-position-and-color-drupal.html",
+    "blog/dynamically-link-each-month-drupals-calendar.html",
+    "blog/easily-find-elements-with-xpath-in-capybara-by-using-chromes-dev-tools.html",
+    "blog/encrypy-files-with-ruby-and-active-support.html",
+    "blog/forestry-cms-blocks-field-demo.html",
+    "blog/forestry-cms-snippets-example.html",
+    "blog/generate-link-previews-in-rails-with-microlink.html",
+    "blog/hotwire-asynchronously-loaded-tooltips.html",
+    "blog/hotwire-drawer.html",
+    "blog/how-easily-change-directories-terminal.html",
+    "blog/how-to-click-links-in-rails-mailers-when-writing-tests.html",
+    "blog/how-to-deploy-a-sage-theme-to-wp-engine.html",
+    "blog/in-defense-of-wordpress.html",
+    "blog/install-drupal-drush.html",
+    "blog/install-drupal-memcached-media-temple-dv-server.html",
+    "blog/integrate-salesforce-local-drupal-installation.html",
+    "blog/join-code-system-design.html",
+    "blog/lazy-load-content-in-rails-from-scratch.html",
+    "blog/learning-wordpress-as-a-drupal-developer.html",
+    "blog/linking-content-drupal.html",
+    "blog/load-content-drupal-ajax-without-coding.html",
+    "blog/make-url-patterns-match-menu-position-drupal.html",
+    "blog/modern-wordpress-theme-development-2019.html",
+    "blog/move-block-different-region-mobile-layouts-drupal.html",
+    "blog/obfuscate-numerical-ids-in-rails.html",
+    "blog/open-ai-rate-limits.html",
+    "blog/paper-trail-gem-tutorial.html",
+    "blog/parameter-filtering.html",
+    "blog/process-network-requests-with-turbo.html",
+    "blog/pulling-data-salesforce-drupal.html",
+    "blog/query-by-duration-in-active-record.html",
+    "blog/rails-6-bootstrap-4-webpacker-tutorial.html",
+    "blog/rails-advanced-routing-constraints.html",
+    "blog/rails-ajax-examples.html",
+    "blog/rails-authentication-from-scratch.html",
+    "blog/rails-auto-save-form-data.html",
+    "blog/rails-caching-risks.html",
+    "blog/rails-convert-belongs-to-association-to-has-many-through-association.html",
+    "blog/rails-feature-flags-with-pundit.html",
+    "blog/rails-has-one-limitations.html",
+    "blog/rails-infinite-scrolling-blog-roll.html",
+    "blog/rails-polymorphic-uniqueness-constraints.html",
+    "blog/rails-react-tutorial.html",
+    "blog/rails-real-time-form-validation.html",
+    "blog/rails-remote-elements-tutorial.html",
+    "blog/rails-runner.html",
+    "blog/rails-search-form-tutorial.html",
+    "blog/rails-server-side-analytics-from-scratch.html",
+    "blog/rails-setup-script-improvements.html",
+    "blog/rails-value-objects.html",
+    "blog/redirect-a-parent-page-to-its-child-in-wordpress.html",
+    "blog/redirect-domain-aliases-to-your-primary-domain-with-gatsby-and-netlify.html",
+    "blog/rspec-rails-github-actions-configuration.html",
+    "blog/ruby-inspect-tutorial.html",
+    "blog/ruby-llm-top-secret.html",
+    "blog/ruby-rack-performance-improvements-tutorial.html",
+    "blog/ruby-rack-tutorial.html",
+    "blog/search-across-multiple-models-in-rails.html",
+    "blog/seven-easy-wins-before-launching-any-website.html",
+    "blog/top-secret.html",
+    "blog/track-link-clicks-drupal.html",
+    "blog/unpopular-opinion-wordpress-should-be-the-first-choice-when-building-a-website-that-won't-be-maintained-by-a-developer-or-agency.html",
+    "blog/update-drupal-field-settings-fields-data-database.html",
+    "blog/use-a-custom-column-name-with-a-belongs-to-association-in-rails.html",
+    "blog/use-dashicons-to-create-a-social-media-menu-in-wordpress.html",
+    "blog/use-esc_attr-to-format-alt-tags.html",
+    "blog/using-feature-detection-drop-support-older-browsers.html",
+    "blog/why-i'm-using-bootstrap-in-2020.html",
+    "blog/why-i-think-rails-is-still-relevant-in-2019.html",
+    "blog/wordpress-acf-front-end-form-tutorial.html",
+    "blog/working-with-radio-buttons-in-netlify-and-gatsby.html",
+    "blog/your-flaky-tests-might-be-time-dependent.html",
+    "browserconfig.xml",
+    "categories/artificial-intelligence/index.html",
+    "categories/artificle-intelligence/index.html",
+    "categories/drupal-7/index.html",
+    "categories/gatsby/index.html",
+    "categories/jamstack/index.html",
+    "categories/netlify/index.html",
+    "categories/ruby-on-rails/index.html",
+    "categories/ruby/index.html",
+    "categories/web-development/index.html",
+    "categories/wordpress/index.html",
+    "contact.html",
+    "favicon-16x16.png",
+    "favicon-32x32.png",
+    "favicon.ico",
+    "feed.xml",
+    "index.html",
+    "mstile-144x144.png",
+    "mstile-150x150.png",
+    "mstile-310x150.png",
+    "mstile-310x310.png",
+    "mstile-70x70.png",
+    "robots.txt",
+    "safari-pinned-tab.svg",
+    "site.webmanifest",
+    "sitemap.xml",
+    "tags/acf/index.html",
+    "tags/active-record/index.html",
+    "tags/ajax/index.html",
+    "tags/analytics/index.html",
+    "tags/artificial-intelligence/index.html",
+    "tags/bluehost/index.html",
+    "tags/bootstrap/index.html",
+    "tags/calendar/index.html",
+    "tags/capybara/index.html",
+    "tags/chat-bot/index.html",
+    "tags/cloudflare/index.html",
+    "tags/command-line/index.html",
+    "tags/database/index.html",
+    "tags/date/index.html",
+    "tags/debugging/index.html",
+    "tags/design/index.html",
+    "tags/dns/index.html",
+    "tags/drupal/index.html",
+    "tags/drush/index.html",
+    "tags/email/index.html",
+    "tags/feeds/index.html",
+    "tags/flexslider/index.html",
+    "tags/geocoding/index.html",
+    "tags/git/index.html",
+    "tags/gmail/index.html",
+    "tags/hotwire/index.html",
+    "tags/leaflet/index.html",
+    "tags/media-management/index.html",
+    "tags/media/index.html",
+    "tags/menus/index.html",
+    "tags/migrations/index.html",
+    "tags/modules/index.html",
+    "tags/opinion/index.html",
+    "tags/pathauto/index.html",
+    "tags/performance/index.html",
+    "tags/postgresql/index.html",
+    "tags/quick-tip/index.html",
+    "tags/rack/index.html",
+    "tags/rate/index.html",
+    "tags/rspec/index.html",
+    "tags/salesforce/index.html",
+    "tags/search-api/index.html",
+    "tags/search/index.html",
+    "tags/security/index.html",
+    "tags/seo/index.html",
+    "tags/smartqueue/index.html",
+    "tags/smtp/index.html",
+    "tags/solved/index.html",
+    "tags/ssl/index.html",
+    "tags/taxonomy/index.html",
+    "tags/terminal/index.html",
+    "tags/testing/index.html",
+    "tags/theming/index.html",
+    "tags/tutorial/index.html",
+    "tags/ui/index.html",
+    "tags/video/index.html",
+    "tags/views/index.html",
+    "tags/web-development/index.html",
+    "thanks.html",
+    "worcester-turtle-boy-t-shirt.html"
+  ],
+  "pages": {
+    "404.html": {
+      "text": "3c5c31c135fe25ca",
+      "elements": "c0aa8eb8225dbff1",
+      "links": "2997e51766275a8c",
+      "meta": "45d4eed2209fd39d"
+    },
+    "blog.html": {
+      "text": "80cc7624dd1a6120",
+      "elements": "f744d186b5f4a4a7",
+      "links": "5ece729daf3aadd8",
+      "meta": "411b10e7a1c30278"
+    },
+    "blog/5-drupal-modules-you-should-start-using.html": {
+      "text": "8f89ef4a9ca606d1",
+      "elements": "bd888dea39dc27c8",
+      "links": "fc4c3e8541401ad5",
+      "meta": "11f5232d1ea91ab4"
+    },
+    "blog/a-pragmatic-guide-to-ai-assisted-development.html": {
+      "text": "a24fc8a1fce88c08",
+      "elements": "017f6ff30e77ffad",
+      "links": "a31d90216a9f8cdf",
+      "meta": "2d64091e10f67493"
+    },
+    "blog/add-featured-image-to-events-calendar-month-list-and-day-views-in-wordpress.html": {
+      "text": "106dacfa6a3643fb",
+      "elements": "197405e083e9d820",
+      "links": "202b82c862c2a041",
+      "meta": "addda6ce62ae4a85"
+    },
+    "blog/add-react-to-an-existing-rails-app.html": {
+      "text": "7907273fb1d78268",
+      "elements": "cda690429c34d967",
+      "links": "9c73629ce85436d5",
+      "meta": "e4d965fa8a0bb9a4"
+    },
+    "blog/add-tailwind-color-palette-to-bootstrap.html": {
+      "text": "f7053839dbabc63f",
+      "elements": "fff07cd2ebb031e8",
+      "links": "64f7bd8d0c2477c4",
+      "meta": "31793f8a55d7ffe3"
+    },
+    "blog/agent-skills.html": {
+      "text": "74a0eb720b25d491",
+      "elements": "2c1b2901a904d0a4",
+      "links": "de025858e35eeac5",
+      "meta": "94039da9fa2d33e6"
+    },
+    "blog/auto-unsubscribe-from-email-in-rails.html": {
+      "text": "68c998b7a88043fc",
+      "elements": "564ee38d4d5e658c",
+      "links": "af95d45ed581e226",
+      "meta": "c7ceb2bdf1dbd8e1"
+    },
+    "blog/auto-update-copyright-drupal-footer.html": {
+      "text": "13c20b2a8bc26ce8",
+      "elements": "429e2e561308c667",
+      "links": "1734235575d13339",
+      "meta": "a7d1e35703a48c45"
+    },
+    "blog/automate-manual-deployments-with-git-and-binstubs.html": {
+      "text": "2266196c16de6ad1",
+      "elements": "3841ed72f2d8f256",
+      "links": "51c882c9fe26eff6",
+      "meta": "248eb3c37ecda1a9"
+    },
+    "blog/batch-upload-field-collection-items-create-image-gallery.html": {
+      "text": "37b50b66ab6b38b6",
+      "elements": "5271b2d2ee88b530",
+      "links": "1a40eb4d32b627ee",
+      "meta": "f87e326e4a61b7ca"
+    },
+    "blog/build-an-api-in-rails-with-authentication.html": {
+      "text": "6d9d110d43c2f39d",
+      "elements": "7b6d6d4f0cf503d7",
+      "links": "3c950115c2e5f346",
+      "meta": "88c002dacbb3d768"
+    },
+    "blog/bulk-update-redirects-after-changing-url-pattern-drupal.html": {
+      "text": "806d06ccc20fbf16",
+      "elements": "c8a87bd57af8cea9",
+      "links": "1e4cde6ecaf6c4dd",
+      "meta": "4cec017696ff0d88"
+    },
+    "blog/button-element-tutorial.html": {
+      "text": "d5db8993ff72a22d",
+      "elements": "5eeca26e4dd9ab99",
+      "links": "3f667f9e7404ac0d",
+      "meta": "673d19924e5c6407"
+    },
+    "blog/chat-bot-per-user-rate-limits.html": {
+      "text": "ee77777b0c071f34",
+      "elements": "99d19cdd58e3a848",
+      "links": "e48f680e652fa9a0",
+      "meta": "8e5edfc443bf7e3a"
+    },
+    "blog/conditionally-render-turbo-frame.html": {
+      "text": "288802f9a21ca7ad",
+      "elements": "ae94d864ad1d6720",
+      "links": "33527fce4ccb6ebb",
+      "meta": "515ea494571733a7"
+    },
+    "blog/configure-cloudflare-dns-to-work-with-netlify.html": {
+      "text": "b63ca8e573735b72",
+      "elements": "ecee3a16342518cf",
+      "links": "8d57813fc80b91c8",
+      "meta": "989a7bf9d9c7c964"
+    },
+    "blog/configure-drupals-search-api-search-field-collections-and-paragraphs.html": {
+      "text": "00cfc565bc2895bd",
+      "elements": "17f80a6f7e8352d2",
+      "links": "4bb8d88862c0ca91",
+      "meta": "8052ea486c614565"
+    },
+    "blog/configure-rspec-and-capybara-for-ruby-on-rails.html": {
+      "text": "fae5945f8c688df6",
+      "elements": "0f3413f53331d841",
+      "links": "4d475fa3c2fa387c",
+      "meta": "c7bb09f984460293"
+    },
+    "blog/configure-travis-ci-for-ruby-on-rails.html": {
+      "text": "61454490ea241b0e",
+      "elements": "c89e4c80b6449f06",
+      "links": "277aadd0c168c2cb",
+      "meta": "21d7565ada911f82"
+    },
+    "blog/correctly-display-repeating-dates-drupal.html": {
+      "text": "d7976ab8e5c03fad",
+      "elements": "600c7f42d6f1fb27",
+      "links": "355cecac0c95f19e",
+      "meta": "38df2bb16557d75e"
+    },
+    "blog/create-a-bootstrap-starter-theme-in-eleventy.html": {
+      "text": "6fcfe3b69e5e9096",
+      "elements": "94bf3abec08ef34a",
+      "links": "c9bd448162e56eec",
+      "meta": "4b05bb092ef8ca97"
+    },
+    "blog/create-a-bootstrap-theme-for-wordpress.html": {
+      "text": "85e56990c9bd2177",
+      "elements": "510e0aa9096e6475",
+      "links": "352d766a291d68e3",
+      "meta": "d3fa06b81e3feee1"
+    },
+    "blog/create-a-custom-search-form-in-wordpress.html": {
+      "text": "627ea9f452182cb1",
+      "elements": "0f3a300ba3dcaaca",
+      "links": "ee6bdbd2a8ddd91b",
+      "meta": "c99b4783921e81b8"
+    },
+    "blog/create-a-lead-generation-form-on-netlify.html": {
+      "text": "009d67109097c0da",
+      "elements": "57bfd93b3300d0a1",
+      "links": "87d012f4c25a1dc5",
+      "meta": "9b7ae7383c50da8d"
+    },
+    "blog/create-a-nested-form-in-rails-from-scratch.html": {
+      "text": "ca9dd62d59fff3fa",
+      "elements": "905072f33f1415f3",
+      "links": "02e4949cd4eef07d",
+      "meta": "83bb30c2c3dd31ce"
+    },
+    "blog/create-a-proximity-search-in-wordpress.html": {
+      "text": "884dfcd07d248b04",
+      "elements": "9dafa3c76efffe5b",
+      "links": "3c4a62eff5ed212b",
+      "meta": "9f97c050b379a6f9"
+    },
+    "blog/create-dependent-associations-in-factorybot.html": {
+      "text": "1e03b12a18621ed9",
+      "elements": "72ce07897e65160f",
+      "links": "621e006c0adb4044",
+      "meta": "5a7fb34cd65e3beb"
+    },
+    "blog/create-list-tab-drupal-calendar.html": {
+      "text": "e87625935358bd08",
+      "elements": "dc3fe0337387567c",
+      "links": "af08cc723ceca77c",
+      "meta": "04448b376b381677"
+    },
+    "blog/create-live-search-results-search-you-type-drupal.html": {
+      "text": "893b7ca551ec1d22",
+      "elements": "ba3cf5c18e0785b2",
+      "links": "c9591c292396675f",
+      "meta": "b92bd3fadc201730"
+    },
+    "blog/create-reddit-style-website-drupal.html": {
+      "text": "82911cae564b7a6e",
+      "elements": "3154def462922707",
+      "links": "74c51db34550e365",
+      "meta": "0b21acce68577b05"
+    },
+    "blog/customize-video-thumbnail-drupal.html": {
+      "text": "53c68b3e5a198a3f",
+      "elements": "c330186282bd95fe",
+      "links": "1bd8d6bcb526f1e5",
+      "meta": "49f185a1e36f0dc3"
+    },
+    "blog/database-view-backed-scopes.html": {
+      "text": "d2744e15ef65bc36",
+      "elements": "f45fffc3b0778007",
+      "links": "cebcdd5160e91d77",
+      "meta": "74bf96a12540b4f0"
+    },
+    "blog/detect-anomalies-in-user-behavior-using-rails-and-postgresql.html": {
+      "text": "814ec484e79f7b1d",
+      "elements": "a4d7a5052106faf5",
+      "links": "f2c648bc981a62c9",
+      "meta": "3cb0aaa5730280da"
+    },
+    "blog/developers-use-your-platform-to-start-a-discussion.html": {
+      "text": "eb55765e10a22fb4",
+      "elements": "5124de38300b8f42",
+      "links": "8a14ded61d87d018",
+      "meta": "71380e517acb845b"
+    },
+    "blog/display-calendar-taxonomy-pages-drupal.html": {
+      "text": "669fe237f22737c5",
+      "elements": "21e089ada948e3d3",
+      "links": "ebb6462623368c2c",
+      "meta": "90e6d24d4353c3e6"
+    },
+    "blog/display-field-values-accordion-drupal.html": {
+      "text": "9806090e91e23458",
+      "elements": "b179e41e8e50b5d4",
+      "links": "a582f0db29ed587c",
+      "meta": "b1cf521893c3134c"
+    },
+    "blog/drag-and-drop-batch-upload-files-drupal.html": {
+      "text": "848d444533bc832f",
+      "elements": "4e17e23f3172399c",
+      "links": "37261c9b0e49ec66",
+      "meta": "1ad24445b4514b10"
+    },
+    "blog/drupal-configure-smtp-module-work-gmail-updated.html": {
+      "text": "9558883960a6ede5",
+      "elements": "6ee844701b03acc3",
+      "links": "5132bcdf2bb68399",
+      "meta": "741efb67544e4dbf"
+    },
+    "blog/drupal-flexslider-carousel-controls.html": {
+      "text": "b2f407f2002286dc",
+      "elements": "3df5f1e0ed7e8713",
+      "links": "84f71bd40c3e8110",
+      "meta": "fb90e7a3956447c9"
+    },
+    "blog/drupal-leaflet-not-working-solved.html": {
+      "text": "774a022870917cbb",
+      "elements": "a7d655b340b309c0",
+      "links": "5868d3b5a1114fb1",
+      "meta": "6dc261e29647e69b"
+    },
+    "blog/drupal-salesforce-not-updating-records-solved.html": {
+      "text": "2016d513882278ad",
+      "elements": "ad0f267a3b80df1a",
+      "links": "3b82c028fbe23d3b",
+      "meta": "a80bd6daf6d799d5"
+    },
+    "blog/drupal-smartqueue-taxonomy-tutorial.html": {
+      "text": "d019ace0a8197edc",
+      "elements": "34b2c7e6e510691b",
+      "links": "91735dbffb2dd04f",
+      "meta": "ee329118d925596c"
+    },
+    "blog/drupal-unable-send-e-mail-bluehost-server.html": {
+      "text": "7b802dc0e95a4b43",
+      "elements": "22225c8d52ca4532",
+      "links": "478effd7cd0bdb2c",
+      "meta": "1547cfdfc67cca14"
+    },
+    "blog/dynamically-control-flexslider-caption-position-and-color-drupal.html": {
+      "text": "58a54668dca8de4d",
+      "elements": "42989ac600e9ec56",
+      "links": "a81246868211880f",
+      "meta": "96f371c9429ce3d1"
+    },
+    "blog/dynamically-link-each-month-drupals-calendar.html": {
+      "text": "4be83012e823e6a9",
+      "elements": "82d7cdace7df58fc",
+      "links": "2ecd3f958de10596",
+      "meta": "b96fb55f7271601a"
+    },
+    "blog/easily-find-elements-with-xpath-in-capybara-by-using-chromes-dev-tools.html": {
+      "text": "61b7960d93af30bd",
+      "elements": "fb6f24eb6e254d1b",
+      "links": "515a4deeb2501d09",
+      "meta": "ac24dc45d050e042"
+    },
+    "blog/encrypy-files-with-ruby-and-active-support.html": {
+      "text": "920d8e36f3c3c9e9",
+      "elements": "1785bb28bfc118f3",
+      "links": "d77ed923e1d44bb8",
+      "meta": "3a9ad904c433659a"
+    },
+    "blog/forestry-cms-blocks-field-demo.html": {
+      "text": "205ef91de510c1ad",
+      "elements": "8f72bee3feba2796",
+      "links": "cb8b5cfd208435d6",
+      "meta": "01dc2b56041abbf5"
+    },
+    "blog/forestry-cms-snippets-example.html": {
+      "text": "74b5fc9b5f37afdf",
+      "elements": "6c3e06fd0720f41f",
+      "links": "8abdd4c8ff46adf5",
+      "meta": "bcb8df1ef52b5fed"
+    },
+    "blog/generate-link-previews-in-rails-with-microlink.html": {
+      "text": "b8f5ddfaeb8e4b5b",
+      "elements": "7271ed79a6a73f5f",
+      "links": "af73c38a2b3e6ab1",
+      "meta": "166412f61558c4ef"
+    },
+    "blog/hotwire-asynchronously-loaded-tooltips.html": {
+      "text": "450f3bca35319326",
+      "elements": "6e15fb5b0cd68e4c",
+      "links": "e2cacf98037e2282",
+      "meta": "d2acba7bd08e7587"
+    },
+    "blog/hotwire-drawer.html": {
+      "text": "20a84d3a5f9e8e42",
+      "elements": "46d55798aaea7a51",
+      "links": "2bbfb22f0af516e6",
+      "meta": "7d8248c649930a82"
+    },
+    "blog/how-easily-change-directories-terminal.html": {
+      "text": "a1e39a7e0643e809",
+      "elements": "fc1ae3b4f81eb218",
+      "links": "413dec8232b8c166",
+      "meta": "5194eed74cb7d0d6"
+    },
+    "blog/how-to-click-links-in-rails-mailers-when-writing-tests.html": {
+      "text": "59abfbf23ac08ee5",
+      "elements": "150ec4d0ffdfc7b4",
+      "links": "e5040fb4420406e9",
+      "meta": "674d3f7caa480d21"
+    },
+    "blog/how-to-deploy-a-sage-theme-to-wp-engine.html": {
+      "text": "216aa60c43f6c691",
+      "elements": "55f989fa9a9af176",
+      "links": "ccc0f07d80513512",
+      "meta": "9152ba9b1685afc3"
+    },
+    "blog/in-defense-of-wordpress.html": {
+      "text": "da469c5ab10e5318",
+      "elements": "864b5ec866caae77",
+      "links": "075074eea86990b0",
+      "meta": "ba90e208fd45e926"
+    },
+    "blog/install-drupal-drush.html": {
+      "text": "d3e75afd57d68c22",
+      "elements": "25cf4c1ff1b5f532",
+      "links": "d0a314bd4b738a36",
+      "meta": "c11146f7165c2343"
+    },
+    "blog/install-drupal-memcached-media-temple-dv-server.html": {
+      "text": "aad70a068f424138",
+      "elements": "d117ea6c8e5f4e2b",
+      "links": "faf89957204f9295",
+      "meta": "c5392b10b8f05543"
+    },
+    "blog/integrate-salesforce-local-drupal-installation.html": {
+      "text": "d2b4be0d20ee1994",
+      "elements": "9649abb18506df5b",
+      "links": "dc202e2ad3fc27b8",
+      "meta": "7a6d3c780312fc41"
+    },
+    "blog/join-code-system-design.html": {
+      "text": "689aa61875417ae3",
+      "elements": "fe6473f970f370d9",
+      "links": "430d0d023fbfa937",
+      "meta": "65b8229b420760b6"
+    },
+    "blog/lazy-load-content-in-rails-from-scratch.html": {
+      "text": "5312901df91488ca",
+      "elements": "1d3383d09aa90f63",
+      "links": "2e963854decff3c8",
+      "meta": "732c9e675dd241c0"
+    },
+    "blog/learning-wordpress-as-a-drupal-developer.html": {
+      "text": "8f364cb1e76c6837",
+      "elements": "3b229f392a969ce7",
+      "links": "2a661ba05c6c9bf5",
+      "meta": "eb3eb19ba9d3a582"
+    },
+    "blog/linking-content-drupal.html": {
+      "text": "ef304b129b19f16a",
+      "elements": "7afac343fd80d0c6",
+      "links": "1c1faf8cfb2ff689",
+      "meta": "84bbd1362f331573"
+    },
+    "blog/load-content-drupal-ajax-without-coding.html": {
+      "text": "9330d97d6c254f66",
+      "elements": "664a28507844dec8",
+      "links": "04d89419f1df9c5a",
+      "meta": "89638f168a4cf232"
+    },
+    "blog/make-url-patterns-match-menu-position-drupal.html": {
+      "text": "9874decd4b5a0d0f",
+      "elements": "b36b12b200119962",
+      "links": "134e16862cd5d275",
+      "meta": "a77ae377e34fe0b6"
+    },
+    "blog/modern-wordpress-theme-development-2019.html": {
+      "text": "553524582908f483",
+      "elements": "9eb47d271991f578",
+      "links": "d0daa6b733fbf0a7",
+      "meta": "4d1a95149d83b27b"
+    },
+    "blog/move-block-different-region-mobile-layouts-drupal.html": {
+      "text": "7603809f8ef61d89",
+      "elements": "cd7d35901a5d9270",
+      "links": "6e38da46b78cdbe5",
+      "meta": "c61580f97076203c"
+    },
+    "blog/obfuscate-numerical-ids-in-rails.html": {
+      "text": "1c7b4654a544f3fe",
+      "elements": "1bd3ed9a314840d1",
+      "links": "da0717bb9490bc3b",
+      "meta": "c16865012fcfff50"
+    },
+    "blog/open-ai-rate-limits.html": {
+      "text": "608caa6fb44e07b1",
+      "elements": "3edafe5dd808ae23",
+      "links": "df693b6958b03a67",
+      "meta": "e28fb60dbce8a596"
+    },
+    "blog/paper-trail-gem-tutorial.html": {
+      "text": "5b948d18fa23a0bf",
+      "elements": "dff094b65d456683",
+      "links": "3475803a075b6fd4",
+      "meta": "a61353b953c6b8c7"
+    },
+    "blog/parameter-filtering.html": {
+      "text": "eb36c3e00f537cc6",
+      "elements": "6e111b9e8d974e97",
+      "links": "b8859fe41d7d8760",
+      "meta": "4cc2272127d60dde"
+    },
+    "blog/process-network-requests-with-turbo.html": {
+      "text": "5f83b727db4db325",
+      "elements": "aa7dcd2a1d67aadd",
+      "links": "89bd8931890381ea",
+      "meta": "10cca8d281cfa25c"
+    },
+    "blog/pulling-data-salesforce-drupal.html": {
+      "text": "f8bff468dced516a",
+      "elements": "de3b50d354c4d737",
+      "links": "afb340ca36bb01cf",
+      "meta": "30176f8d013edeb9"
+    },
+    "blog/query-by-duration-in-active-record.html": {
+      "text": "ab6a86bc8c99677d",
+      "elements": "bd39e3ace6acaf1b",
+      "links": "9469de1123c952ea",
+      "meta": "fe26088608ad3894"
+    },
+    "blog/rails-6-bootstrap-4-webpacker-tutorial.html": {
+      "text": "0cfad738b1b013f4",
+      "elements": "bd3b840974b9038d",
+      "links": "cea9bceb2f7eaf62",
+      "meta": "4a2f45c563b862cd"
+    },
+    "blog/rails-advanced-routing-constraints.html": {
+      "text": "1a3266b8bbffe9e7",
+      "elements": "68d384af16de5e52",
+      "links": "c19d8e2f20cbdbc6",
+      "meta": "349b8c6d0378904b"
+    },
+    "blog/rails-ajax-examples.html": {
+      "text": "57cea714b7844461",
+      "elements": "1e8ab9d16e7236dc",
+      "links": "b84816d4b72c9ecf",
+      "meta": "d75d42164b6118c3"
+    },
+    "blog/rails-authentication-from-scratch.html": {
+      "text": "ecd5a8b078e48af1",
+      "elements": "aaf031c3fe6cf709",
+      "links": "6c3fe99673d574d8",
+      "meta": "e78bd9465ed62e56"
+    },
+    "blog/rails-auto-save-form-data.html": {
+      "text": "b226f94495b05bbb",
+      "elements": "f751266d34e3e14c",
+      "links": "bd2a3fa7f3016ea8",
+      "meta": "37e51f6037d7d19f"
+    },
+    "blog/rails-caching-risks.html": {
+      "text": "94219a536b4b2aae",
+      "elements": "f82879544dc39bf9",
+      "links": "d614564f5e683aba",
+      "meta": "ce21b44b9eb9783d"
+    },
+    "blog/rails-convert-belongs-to-association-to-has-many-through-association.html": {
+      "text": "22de5a845d906235",
+      "elements": "17414b9e1ba9bce6",
+      "links": "3f7a41255103c525",
+      "meta": "077497ec434c8bda"
+    },
+    "blog/rails-feature-flags-with-pundit.html": {
+      "text": "843615b80f7c7316",
+      "elements": "8034da6c936288aa",
+      "links": "7dcec90fa515a264",
+      "meta": "3f918dfc48fde8fc"
+    },
+    "blog/rails-has-one-limitations.html": {
+      "text": "6f71b8939e22b70e",
+      "elements": "15c8426947a8d8bc",
+      "links": "b423df1d440ea9cc",
+      "meta": "c1b1d809139414c0"
+    },
+    "blog/rails-infinite-scrolling-blog-roll.html": {
+      "text": "5a661477e51a6528",
+      "elements": "88168d8a9e99f93e",
+      "links": "4daefcab9fd08ecb",
+      "meta": "ee8531daee39e565"
+    },
+    "blog/rails-polymorphic-uniqueness-constraints.html": {
+      "text": "56ebc749e4d7381a",
+      "elements": "39f7cdf0e3de34bc",
+      "links": "345761dfb69b5bb7",
+      "meta": "51830c067cc711f2"
+    },
+    "blog/rails-react-tutorial.html": {
+      "text": "41f86528d610646e",
+      "elements": "f47e2fcefb19f1f1",
+      "links": "3c6bf1207fba6506",
+      "meta": "0f4a29a335100af8"
+    },
+    "blog/rails-real-time-form-validation.html": {
+      "text": "3d2614372bcde107",
+      "elements": "28f959fb1e6b51d9",
+      "links": "84f3f0b063f3af66",
+      "meta": "12be6169cfa67414"
+    },
+    "blog/rails-remote-elements-tutorial.html": {
+      "text": "3b92cd45d602e63d",
+      "elements": "18bbb63ed88f4cf8",
+      "links": "223692469ac5dbf3",
+      "meta": "41c12f50ed971d44"
+    },
+    "blog/rails-runner.html": {
+      "text": "05d2569e4d2b9dc9",
+      "elements": "887f06cbf8f4866b",
+      "links": "4518f510cc2d5530",
+      "meta": "39f423a06bc5dd0e"
+    },
+    "blog/rails-search-form-tutorial.html": {
+      "text": "9220cc22f1b622ac",
+      "elements": "ffde330d3977dadb",
+      "links": "2b9940a6459b1929",
+      "meta": "82176da7e89b724f"
+    },
+    "blog/rails-server-side-analytics-from-scratch.html": {
+      "text": "c6755d509a304f53",
+      "elements": "03ea4f9ed32016ae",
+      "links": "8910704e85cd2d0d",
+      "meta": "d05558e7694140d8"
+    },
+    "blog/rails-setup-script-improvements.html": {
+      "text": "2291cf14a1e4098d",
+      "elements": "a5ab5186fa2346a8",
+      "links": "eb50b741b33ccb0d",
+      "meta": "e7ab32c81ea56a22"
+    },
+    "blog/rails-value-objects.html": {
+      "text": "2da57dfec7488d2d",
+      "elements": "9c0633e6d2cfbda4",
+      "links": "0b886e155fba13ba",
+      "meta": "1b7e7c9de715c455"
+    },
+    "blog/redirect-a-parent-page-to-its-child-in-wordpress.html": {
+      "text": "6bba3c8b1faf02b7",
+      "elements": "c32264c56b7ce107",
+      "links": "67d148300cb3dd5f",
+      "meta": "ac19bace44cb0c44"
+    },
+    "blog/redirect-domain-aliases-to-your-primary-domain-with-gatsby-and-netlify.html": {
+      "text": "dd649fb71f5fab84",
+      "elements": "3d35b6eaba3f20ed",
+      "links": "4bfefe3533e57ac2",
+      "meta": "9a0a677e06e2c201"
+    },
+    "blog/rspec-rails-github-actions-configuration.html": {
+      "text": "6fb9c9a5ef5c1b1d",
+      "elements": "4471659a888689e0",
+      "links": "bec79840539a6c30",
+      "meta": "0c1d6d998959440a"
+    },
+    "blog/ruby-inspect-tutorial.html": {
+      "text": "1ba30140ec63d377",
+      "elements": "89eaa6ff10d878ba",
+      "links": "ea472ff3b1f1d586",
+      "meta": "4d87aa180c02cd52"
+    },
+    "blog/ruby-llm-top-secret.html": {
+      "text": "6a79ca6fe1213100",
+      "elements": "7cb210e8bd680540",
+      "links": "a39388376fdfc10d",
+      "meta": "6783aff01f5aac7b"
+    },
+    "blog/ruby-rack-performance-improvements-tutorial.html": {
+      "text": "d05277f2015c67ea",
+      "elements": "448740831fe2ee07",
+      "links": "6a56d51ebf9eb98d",
+      "meta": "a24037a97738e77e"
+    },
+    "blog/ruby-rack-tutorial.html": {
+      "text": "02b64a7f62bd3c0b",
+      "elements": "bfc214d82e62694c",
+      "links": "1cb93a943515e882",
+      "meta": "6a7bad6e26e5faee"
+    },
+    "blog/search-across-multiple-models-in-rails.html": {
+      "text": "6c3f0d97c9d30eef",
+      "elements": "afb1bfb1e167efb5",
+      "links": "2801859831c81b6c",
+      "meta": "ce9d00e8ad5e326e"
+    },
+    "blog/seven-easy-wins-before-launching-any-website.html": {
+      "text": "c776dcc8b0e60b56",
+      "elements": "fba0889b43705906",
+      "links": "1c282f22d0592920",
+      "meta": "d2c0cc7582bf5219"
+    },
+    "blog/top-secret.html": {
+      "text": "398db0644fe26184",
+      "elements": "ff1b246368331fc9",
+      "links": "d4c0468040890d4f",
+      "meta": "4d5161e46d5d7eae"
+    },
+    "blog/track-link-clicks-drupal.html": {
+      "text": "cbe05a7fc8280ed7",
+      "elements": "fc99612b8ff98961",
+      "links": "b9f69cf13f553694",
+      "meta": "21656bbdf15fca11"
+    },
+    "blog/unpopular-opinion-wordpress-should-be-the-first-choice-when-building-a-website-that-won't-be-maintained-by-a-developer-or-agency.html": {
+      "text": "f20cf944d73311c7",
+      "elements": "ebdca2f969545e4b",
+      "links": "9b8ba7e88c19cd3b",
+      "meta": "09b4f36966db6425"
+    },
+    "blog/update-drupal-field-settings-fields-data-database.html": {
+      "text": "461c97dfaed0b8a4",
+      "elements": "ede763611ee8f0ef",
+      "links": "703e07740427d0a2",
+      "meta": "111d6cae6bb777f1"
+    },
+    "blog/use-a-custom-column-name-with-a-belongs-to-association-in-rails.html": {
+      "text": "db0208c1bcdd7d67",
+      "elements": "84e6efd8b5989ec7",
+      "links": "8d2b3dfd9c40524a",
+      "meta": "99dc8f075cd02cab"
+    },
+    "blog/use-dashicons-to-create-a-social-media-menu-in-wordpress.html": {
+      "text": "72819cca895e4b29",
+      "elements": "8e89573f5c101d1d",
+      "links": "56e3fff2ab8656fc",
+      "meta": "c819c1310d2cb981"
+    },
+    "blog/use-esc_attr-to-format-alt-tags.html": {
+      "text": "8e893078d74b709a",
+      "elements": "dcca51a6553b21df",
+      "links": "fac9e07c20317af3",
+      "meta": "4911039f5721d222"
+    },
+    "blog/using-feature-detection-drop-support-older-browsers.html": {
+      "text": "3f83ed86d8544db3",
+      "elements": "bb67f1887503b86a",
+      "links": "410608dfb64bc8a6",
+      "meta": "158f05f762cdd8c1"
+    },
+    "blog/why-i'm-using-bootstrap-in-2020.html": {
+      "text": "fb0df6034bfdb900",
+      "elements": "dc0f384ea21d2ed2",
+      "links": "e59b23ccb0282f91",
+      "meta": "71ea08048aac1dac"
+    },
+    "blog/why-i-think-rails-is-still-relevant-in-2019.html": {
+      "text": "13a2b86b179ae42f",
+      "elements": "ca64f7cf97f0b3e4",
+      "links": "97ef9fbbe2411c48",
+      "meta": "30814687c5173f85"
+    },
+    "blog/wordpress-acf-front-end-form-tutorial.html": {
+      "text": "a3c275cc652b7a35",
+      "elements": "e3d1f3400c16ae20",
+      "links": "2a6fcf8bfdf6bd50",
+      "meta": "227fcfbdd25aa9a8"
+    },
+    "blog/working-with-radio-buttons-in-netlify-and-gatsby.html": {
+      "text": "f73c7ce9d54d92e0",
+      "elements": "a4627763ba77bc3b",
+      "links": "3741aeea2f2858c1",
+      "meta": "41aa0f7aaca6ef72"
+    },
+    "blog/your-flaky-tests-might-be-time-dependent.html": {
+      "text": "56ff3817f0bbcd50",
+      "elements": "c1c94dc2d1fcc8ec",
+      "links": "a367000aa8a066ce",
+      "meta": "8fe402b15c1cd35b"
+    },
+    "categories/artificial-intelligence/index.html": {
+      "text": "e0ac11edb82ec9ae",
+      "elements": "8f125b7e63a307ce",
+      "links": "7e1ecc32f030fb38",
+      "meta": "924c56a36529c292"
+    },
+    "categories/artificle-intelligence/index.html": {
+      "text": "29239cd24b814a19",
+      "elements": "5a788b27edfee79b",
+      "links": "87698dc48e29d2ef",
+      "meta": "36ec46f0cc11b933"
+    },
+    "categories/drupal-7/index.html": {
+      "text": "0ee62bcafaad521c",
+      "elements": "7f7289fc61ad72ea",
+      "links": "964d4f1c36fb140f",
+      "meta": "b0abc991b650e36f"
+    },
+    "categories/gatsby/index.html": {
+      "text": "25d3d7c6ffbc5d98",
+      "elements": "ab95b362c51d70ef",
+      "links": "4dd142648f5483e4",
+      "meta": "f05f212f3595e321"
+    },
+    "categories/jamstack/index.html": {
+      "text": "8b6b31758d2d90dc",
+      "elements": "ab95b362c51d70ef",
+      "links": "6e3bbc6d70d4321f",
+      "meta": "1875d88c11fe7c5f"
+    },
+    "categories/netlify/index.html": {
+      "text": "90d957f432293b03",
+      "elements": "06b918d23bf1ca51",
+      "links": "6cf352e548f7e23d",
+      "meta": "f605d38a017590ac"
+    },
+    "categories/ruby-on-rails/index.html": {
+      "text": "2472c859df681bd6",
+      "elements": "5ebf4f85c212d78a",
+      "links": "82899e4f7fca1311",
+      "meta": "e2c942ded8bc65b7"
+    },
+    "categories/ruby/index.html": {
+      "text": "866ac9271b71189e",
+      "elements": "e103a31916c8f502",
+      "links": "e7e537acb7d6a119",
+      "meta": "a80965d0aabbabbf"
+    },
+    "categories/web-development/index.html": {
+      "text": "78f01ec38cc7cb70",
+      "elements": "b63c6363fb126f51",
+      "links": "49690f7f49d6ce85",
+      "meta": "0915bca9ec8648c2"
+    },
+    "categories/wordpress/index.html": {
+      "text": "933010f3f1f737d9",
+      "elements": "33be4026538d9f77",
+      "links": "d0861b38c2976418",
+      "meta": "1bffd12018eb9dfd"
+    },
+    "contact.html": {
+      "text": "14c4370c968bcc0e",
+      "elements": "52df3282386483de",
+      "links": "c030f8a880ab86f4",
+      "meta": "af2d607195ba6f0d"
+    },
+    "index.html": {
+      "text": "6529d906525ac9fb",
+      "elements": "644f09669c3c31ac",
+      "links": "81c52834903158c3",
+      "meta": "5b1f6b8f8142c724"
+    },
+    "tags/acf/index.html": {
+      "text": "642bf395d15a5a1f",
+      "elements": "ab95b362c51d70ef",
+      "links": "ad4e880bd617a7fa",
+      "meta": "5d602a6f69614772"
+    },
+    "tags/active-record/index.html": {
+      "text": "2488639508a5c140",
+      "elements": "6b7f7687fd667a8b",
+      "links": "abbb8a75fec2b7a1",
+      "meta": "8de143462fdb4c9d"
+    },
+    "tags/ajax/index.html": {
+      "text": "ae6d2493b4ef9135",
+      "elements": "ab95b362c51d70ef",
+      "links": "fc70e1f80e008404",
+      "meta": "aec4edc7d82a791a"
+    },
+    "tags/analytics/index.html": {
+      "text": "fc7e0679ecb73bcf",
+      "elements": "8f125b7e63a307ce",
+      "links": "c622575bd1937de1",
+      "meta": "b6a3ce0a1fffc326"
+    },
+    "tags/artificial-intelligence/index.html": {
+      "text": "4ea192967bf44d24",
+      "elements": "f9b9582610aad4c0",
+      "links": "ed2f8ea8002ec699",
+      "meta": "d4ec802538924b6a"
+    },
+    "tags/bluehost/index.html": {
+      "text": "cf22c2dafbc71cb5",
+      "elements": "ebae42c6cc819286",
+      "links": "a694c12a5ef12c6b",
+      "meta": "f49e9b7e4926f7a4"
+    },
+    "tags/bootstrap/index.html": {
+      "text": "816a35595b7ea45f",
+      "elements": "ebae42c6cc819286",
+      "links": "56ff67dcd5c870e2",
+      "meta": "647bcdea0d50eb59"
+    },
+    "tags/calendar/index.html": {
+      "text": "1213709bfa91b203",
+      "elements": "ef87e5cc82592eb3",
+      "links": "8b0e1c9215cc2949",
+      "meta": "11ce83c8ac0ea2d7"
+    },
+    "tags/capybara/index.html": {
+      "text": "6bc6587eb612ea3f",
+      "elements": "ebae42c6cc819286",
+      "links": "e775eb558dd22165",
+      "meta": "fa471616c10f04cc"
+    },
+    "tags/chat-bot/index.html": {
+      "text": "0977ff5308808883",
+      "elements": "5a788b27edfee79b",
+      "links": "87698dc48e29d2ef",
+      "meta": "daa7cfaa709dc1db"
+    },
+    "tags/cloudflare/index.html": {
+      "text": "738543db616ad50e",
+      "elements": "ebae42c6cc819286",
+      "links": "c6e7907c51ba7e2d",
+      "meta": "70a9e2d772ac0243"
+    },
+    "tags/command-line/index.html": {
+      "text": "636aaff87174f271",
+      "elements": "ab95b362c51d70ef",
+      "links": "204bc5fe48711b52",
+      "meta": "bc9f297a9fa9e72c"
+    },
+    "tags/database/index.html": {
+      "text": "c47fba5542e823b3",
+      "elements": "ebae42c6cc819286",
+      "links": "814eef1c625dc31f",
+      "meta": "29548e4eaf9eda28"
+    },
+    "tags/date/index.html": {
+      "text": "6443655d6436f22f",
+      "elements": "ef87e5cc82592eb3",
+      "links": "464eecc1880f0de4",
+      "meta": "ca7dd44056a11335"
+    },
+    "tags/debugging/index.html": {
+      "text": "974eb837113805a2",
+      "elements": "ebae42c6cc819286",
+      "links": "a694c12a5ef12c6b",
+      "meta": "defb6ac52033ea22"
+    },
+    "tags/design/index.html": {
+      "text": "894d4f5dee64c2d2",
+      "elements": "5a788b27edfee79b",
+      "links": "9753518e31cb056d",
+      "meta": "699e28ecc4e99cfa"
+    },
+    "tags/dns/index.html": {
+      "text": "c226c2af3bf712ea",
+      "elements": "ab95b362c51d70ef",
+      "links": "bbdec8edce000a8e",
+      "meta": "bc957ff3ccf14af1"
+    },
+    "tags/drupal/index.html": {
+      "text": "0a9ec8d39c0a44b1",
+      "elements": "ebae42c6cc819286",
+      "links": "2e209ff15b355785",
+      "meta": "3a3fc8a82edbe630"
+    },
+    "tags/drush/index.html": {
+      "text": "ef85ee0eb3d18425",
+      "elements": "ebae42c6cc819286",
+      "links": "fcefafedb55db302",
+      "meta": "043f360fdd8205a5"
+    },
+    "tags/email/index.html": {
+      "text": "ab53941512648739",
+      "elements": "ebae42c6cc819286",
+      "links": "4eca372a0a8b591d",
+      "meta": "80fa1eb9fd1f17dc"
+    },
+    "tags/feeds/index.html": {
+      "text": "c7cc3cd31651014a",
+      "elements": "ebae42c6cc819286",
+      "links": "667b8a76d6de9fea",
+      "meta": "9f37b1d04be34d53"
+    },
+    "tags/flexslider/index.html": {
+      "text": "d00764e1a64ce3e6",
+      "elements": "ab95b362c51d70ef",
+      "links": "dc98640afd89c10b",
+      "meta": "9559571208570db9"
+    },
+    "tags/geocoding/index.html": {
+      "text": "b54aa7c5b49fc9d5",
+      "elements": "ebae42c6cc819286",
+      "links": "29f9358056957888",
+      "meta": "f32e71cf78c11dfb"
+    },
+    "tags/git/index.html": {
+      "text": "76e78941331a4b23",
+      "elements": "5a788b27edfee79b",
+      "links": "b651bc6f67d53193",
+      "meta": "788eb465f600c897"
+    },
+    "tags/gmail/index.html": {
+      "text": "07af6fcd49bed38b",
+      "elements": "ebae42c6cc819286",
+      "links": "4eca372a0a8b591d",
+      "meta": "22a627d32cc55799"
+    },
+    "tags/hotwire/index.html": {
+      "text": "db15840fe2435b39",
+      "elements": "5a788b27edfee79b",
+      "links": "4620d2151c97c340",
+      "meta": "6dfd9c9e782f43a3"
+    },
+    "tags/leaflet/index.html": {
+      "text": "0a23cb02719569b5",
+      "elements": "ebae42c6cc819286",
+      "links": "a7f1811855194afa",
+      "meta": "fbd61bed69f09529"
+    },
+    "tags/media-management/index.html": {
+      "text": "d12a54de29e659ec",
+      "elements": "ab95b362c51d70ef",
+      "links": "f905b66968899bdf",
+      "meta": "a93236d1283d6189"
+    },
+    "tags/media/index.html": {
+      "text": "84df7d895761062e",
+      "elements": "ebae42c6cc819286",
+      "links": "912b5c4fd9800ffe",
+      "meta": "4b382573b71f9b4f"
+    },
+    "tags/menus/index.html": {
+      "text": "c6e94652a647232d",
+      "elements": "ebae42c6cc819286",
+      "links": "384adc8d18a0403b",
+      "meta": "106e722e984fc418"
+    },
+    "tags/migrations/index.html": {
+      "text": "f458298758ddb92a",
+      "elements": "ebae42c6cc819286",
+      "links": "814eef1c625dc31f",
+      "meta": "e0e3b2ea530fcead"
+    },
+    "tags/modules/index.html": {
+      "text": "2ee9b9dc2d886076",
+      "elements": "ebae42c6cc819286",
+      "links": "0d7dfce52064886d",
+      "meta": "a40dd632e8fab912"
+    },
+    "tags/opinion/index.html": {
+      "text": "a9330776fbeef9df",
+      "elements": "ef87e5cc82592eb3",
+      "links": "5107260f7f64d41d",
+      "meta": "dc8eb430350eafe0"
+    },
+    "tags/pathauto/index.html": {
+      "text": "bb11bc34655d8ba4",
+      "elements": "ebae42c6cc819286",
+      "links": "2933ea16da1fb4dc",
+      "meta": "9f786e1ad15c3fcd"
+    },
+    "tags/performance/index.html": {
+      "text": "393099d82183a6d1",
+      "elements": "ebae42c6cc819286",
+      "links": "db1a06d1f0b0ae42",
+      "meta": "1174388170bd69dc"
+    },
+    "tags/postgresql/index.html": {
+      "text": "6c879a06f8079faa",
+      "elements": "c847dec90dfb7b40",
+      "links": "7c99e7ec22e06b40",
+      "meta": "f3c8275903ebcaf5"
+    },
+    "tags/quick-tip/index.html": {
+      "text": "2f137c6c8119e3ab",
+      "elements": "06b918d23bf1ca51",
+      "links": "666cd4e2b214d2da",
+      "meta": "32d4be9a17070520"
+    },
+    "tags/rack/index.html": {
+      "text": "0916d006c82a3944",
+      "elements": "6b7f7687fd667a8b",
+      "links": "f92473adf4fe1863",
+      "meta": "4ebfbea2e851b9a2"
+    },
+    "tags/rate/index.html": {
+      "text": "fdf21add205209c5",
+      "elements": "ebae42c6cc819286",
+      "links": "4e16787ed96fa29a",
+      "meta": "b97e37d42481a928"
+    },
+    "tags/rspec/index.html": {
+      "text": "686ce75bfa8caf88",
+      "elements": "8f125b7e63a307ce",
+      "links": "0a53fd1060d7a232",
+      "meta": "1ae3a4ad603d52d4"
+    },
+    "tags/salesforce/index.html": {
+      "text": "9a9f201a8fa3e4b1",
+      "elements": "ef87e5cc82592eb3",
+      "links": "81bcb4dd9aa81bc7",
+      "meta": "2cd62bbe3b179493"
+    },
+    "tags/search-api/index.html": {
+      "text": "2a5c6018ca539821",
+      "elements": "ebae42c6cc819286",
+      "links": "a5046afa5f5c6187",
+      "meta": "5031452871702e73"
+    },
+    "tags/search/index.html": {
+      "text": "b3a5bd7b020fa96c",
+      "elements": "06b918d23bf1ca51",
+      "links": "9fb6964c1ffeb116",
+      "meta": "7df98369e26e4d0a"
+    },
+    "tags/security/index.html": {
+      "text": "7429e5acaec1e1fb",
+      "elements": "e103a31916c8f502",
+      "links": "45ff1115b2f106c3",
+      "meta": "c2cf096e7bcdee9d"
+    },
+    "tags/seo/index.html": {
+      "text": "ce6daff6173b547a",
+      "elements": "ebae42c6cc819286",
+      "links": "1fc0d0a07205ec83",
+      "meta": "23eb53d7490914b6"
+    },
+    "tags/smartqueue/index.html": {
+      "text": "1d240dd55efe0962",
+      "elements": "ebae42c6cc819286",
+      "links": "ef0b6720fb4afef6",
+      "meta": "3fedaa25ad5241a7"
+    },
+    "tags/smtp/index.html": {
+      "text": "4741ebeb037a57c6",
+      "elements": "ebae42c6cc819286",
+      "links": "4eca372a0a8b591d",
+      "meta": "2a007d098e510a42"
+    },
+    "tags/solved/index.html": {
+      "text": "639abdb10a052cb8",
+      "elements": "ebae42c6cc819286",
+      "links": "a7f1811855194afa",
+      "meta": "68b6136a64e36569"
+    },
+    "tags/ssl/index.html": {
+      "text": "8d52cbf69ab07ffa",
+      "elements": "ebae42c6cc819286",
+      "links": "18262b7c3c919d26",
+      "meta": "88f3f3cdf9ec6381"
+    },
+    "tags/taxonomy/index.html": {
+      "text": "8e77e8eae34b329f",
+      "elements": "ab95b362c51d70ef",
+      "links": "46a13860aeee3dce",
+      "meta": "d49b7a237139329f"
+    },
+    "tags/terminal/index.html": {
+      "text": "9bc850767fefa45d",
+      "elements": "ebae42c6cc819286",
+      "links": "7677c8e97be1ea8b",
+      "meta": "70a04ba07e9bf6ce"
+    },
+    "tags/testing/index.html": {
+      "text": "d29f433930e77b69",
+      "elements": "1fe6df49f2aa5289",
+      "links": "33c3f42a1338c627",
+      "meta": "65d6d2ccfa6a62ca"
+    },
+    "tags/theming/index.html": {
+      "text": "3e998d47aeb8848c",
+      "elements": "ab95b362c51d70ef",
+      "links": "065a07dd9c1d27d6",
+      "meta": "df2f9b56658a18d1"
+    },
+    "tags/tutorial/index.html": {
+      "text": "f7f89a5c1e2ca7a3",
+      "elements": "3156cc675dd19807",
+      "links": "63e865265f649ee2",
+      "meta": "06840034274f411f"
+    },
+    "tags/ui/index.html": {
+      "text": "9145057c1e174ebe",
+      "elements": "ebae42c6cc819286",
+      "links": "f61c82d19ee207f0",
+      "meta": "8805bb1aa46e6e9d"
+    },
+    "tags/video/index.html": {
+      "text": "494bddf9d152a105",
+      "elements": "ebae42c6cc819286",
+      "links": "912b5c4fd9800ffe",
+      "meta": "61497d3a34f8f6d8"
+    },
+    "tags/views/index.html": {
+      "text": "e522b84396a4e938",
+      "elements": "ab95b362c51d70ef",
+      "links": "447d51952561f74a",
+      "meta": "dce43abedd4ed2f5"
+    },
+    "tags/web-development/index.html": {
+      "text": "bfb7b952e1ea8942",
+      "elements": "6b7f7687fd667a8b",
+      "links": "34c932e650503f18",
+      "meta": "be908f962bf3ab4e"
+    },
+    "thanks.html": {
+      "text": "f010e0719dddb781",
+      "elements": "b58191ed2bb9357e",
+      "links": "22367946e798fbed",
+      "meta": "c5b77f1a594261d0"
+    },
+    "worcester-turtle-boy-t-shirt.html": {
+      "text": "044f02b7b43f2990",
+      "elements": "d0607b3c4f4f2e9f",
+      "links": "3efc0b9782629fc1",
+      "meta": "a4d62a53861c2f07"
+    }
+  },
+  "feed": "7fad340430746528",
+  "sitemap": "ad95a02fd2bf1c39",
+  "css_selectors": "267a67c9399f21d6",
+  "existing_tests": "ec17c285e92a0bbb3be88b0b540bc839cee17ae7c7e9bbeb8d15b02327733198"
+}
