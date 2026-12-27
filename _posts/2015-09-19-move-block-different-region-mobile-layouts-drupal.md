@@ -43,7 +43,7 @@ In this tutorial I will show how to change a block's positions for a mobile layo
 
 ## Configure Your Site's Performance
 
-[Context Breakpoint](https://www.drupal.org/project/context_breakpoint) has caching limitations as documented [here](http://cgit.drupalcode.org/context_breakpoint/tree/README.txt?id=refs/heads;id2=7.x-1.x). However, there are a few work arounds. Performance is a very important issue when it comes to web development, so make sure you enable **Cache pages for anonymous users** and **Cache blocks.**
+[Context Breakpoint](https://www.drupal.org/project/context_breakpoint) has caching limitations as documented in [its README](http://cgit.drupalcode.org/context_breakpoint/tree/README.txt?id=refs/heads;id2=7.x-1.x). However, there are a few work arounds. Performance is a very important issue when it comes to web development, so make sure you enable **Cache pages for anonymous users** and **Cache blocks.**
 
 ![](/assets/images/posts/move-block-different-region-mobile-layouts-drupal/Screen-Shot-2015-09-18-at-7.36.56-PM.png)
 

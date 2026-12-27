@@ -188,7 +188,7 @@ end
    <%= link_to 'Back', posts_path %>
    ```
 
-If you open your browser and navigate to [http://localhost:3000/posts/new](http://localhost:3000/posts/new) you can inspect the response from the server and see our work in progress.
+If you open your browser and navigate to `http://localhost:3000/posts/new` you can inspect the response from the server and see our work in progress.
 
 ![server response](/assets/images/posts/rails-real-time-form-validation/server_response.png)
 
@@ -227,7 +227,7 @@ export default class extends Controller {
 >
 > Over server is hit everytime someone types into this form unless we debounce these requests. By debouncing these requests we reduce the load on the server, and also reduce some jank on the form.
 >
-> If you open your browser and navigate to [http://localhost:3000/posts/new](http://localhost:3000/posts/new) you can inspect the response from the server and see that only one request was made instead of one per keystroke.
+> If you open your browser and navigate to `http://localhost:3000/posts/new` you can inspect the response from the server and see that only one request was made instead of one per keystroke.
 
 ![debounce](/assets/images/posts/rails-real-time-form-validation/debounce.gif)
 
@@ -286,6 +286,6 @@ export default class extends Controller {
 > - We can't just call [focus()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOrForeignElement/focus) on the `input` because it will place the cursor at the beginning. Fortunately a quick internet search lead me to [this solution](https://css-tricks.com/snippets/javascript/move-cursor-to-end-of-input/).
 > - Note that I added `element.focus();` after `typeof element.selectionStart == "number"`.
 
-If you open your browser and navigate to [http://localhost:3000/posts/new](http://localhost:3000/posts/new) you'll see that the cursor is placed at the end.
+If you open your browser and navigate to `http://localhost:3000/posts/new` you'll see that the cursor is placed at the end.
 
 ![set focus](/assets/images/posts/rails-real-time-form-validation/set_focus.gif)

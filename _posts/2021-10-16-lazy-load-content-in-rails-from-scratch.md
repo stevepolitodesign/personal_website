@@ -230,7 +230,7 @@ Are certain pages on your Rails app loading slowly? You might want to consider l
 > - We set a [default](https://guides.rubyonrails.org/routing.html#defining-defaults) for those endpoints to [not render a layout](https://guides.rubyonrails.org/layouts_and_rendering.html#options-for-render). This means that just the raw HTML for the partials will be returned.
 > - We choose to create custom views for each endpoint, but we could use the existing views or partials if we wanted to. This is just personal preference.
 
-If you navigate to [http://localhost:3000/lazy_load/users](http://localhost:3000/lazy_load/users) you should see that the content has loaded without a layout.
+If you navigate to `http://localhost:3000/lazy_load/users` you should see that the content has loaded without a layout.
 
 ![Web response](/assets/images/posts/lazy-load-content-in-rails-from-scratch/web_response.png)
 

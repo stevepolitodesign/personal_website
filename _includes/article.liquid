@@ -7,6 +7,7 @@
       class="card-link d-flex align-items-center"
     >
       Read More
+      <span class="visually-hidden">about {{ include.title | strip }}</span>
       {% if include.canonical_url contains 'http' %}
         <span class="ms-1 mb-1">
           <svg
