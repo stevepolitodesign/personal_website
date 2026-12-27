@@ -21,7 +21,7 @@ resources:
       url: "https://discourse.roots.io/t/sage-9-on-wpengine/9090/32",
     },
     {
-      title: "DeployHQ Build Piplines",
+      title: "DeployHQ Build Pipelines",
       url: "https://www.deployhq.com/support/build-pipelines",
     },
   ]
@@ -112,7 +112,7 @@ However, if your repository is initialized in your theme, just add the following
 
 ### Step 3.4: Update Node Version
 
-Finally, update the version of Node to whatever version you are successfully using locally. In my case, I am am running version 10.
+Finally, update the version of Node to whatever version you are successfully using locally. In my case, I am running version 10.
 
 ![build pipeline node version](/assets/images/posts/how-to-deploy-a-sage-theme-to-wp-engine/build-pipeline-node-version.png)
 

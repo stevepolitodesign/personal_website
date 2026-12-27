@@ -105,7 +105,7 @@ Since we need access to the `user`, we can leverage [warden][] (which is a
 dependency of Devise) to return the user object from the [request][].
 
 ```ruby
-requst.env["warden"].user
+request.env["warden"].user
 
 # => #<User>
 ```

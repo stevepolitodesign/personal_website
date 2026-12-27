@@ -106,8 +106,8 @@ module ApplicationHelper
     new_object = f.object.send(association).klass.new
 
     # Saves the unique ID of the object into a variable.
-    # This is needed to ensure the key of the associated array is unique. This is makes parsing the content in the `data-fields` attribute easier through Javascript.
-    # We could use another method to achive this.
+    # This is needed to ensure the key of the associated array is unique. This makes parsing the content in the `data-fields` attribute easier through Javascript.
+    # We could use another method to achieve this.
     id = new_object.object_id
 
     # https://api.rubyonrails.org/ fields_for(record_name, record_object = nil, fields_options = {}, &block)

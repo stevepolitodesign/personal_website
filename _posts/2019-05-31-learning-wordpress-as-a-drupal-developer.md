@@ -6,7 +6,7 @@ date: 2019-05-31
 
 I started my career in web development by using Drupal 7 on every project. I just assumed that WordPress could not meet my needs, and that it could not be customized as well as Drupal. However, after working within WordPress for several years, I've learned that WordPress can match Drupal's functionally, and can almost always meet my needs no matter what the project scale.
 
-This is a a guide for any Drupal Developer that wishes to learn WordPress.
+This is a guide for any Drupal Developer that wishes to learn WordPress.
 
 | Drupal Concept                                                                                                                                | WordPress Equivalent                                                                                                                           | Notes                                                                  |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |

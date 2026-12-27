@@ -34,7 +34,7 @@ Rails is the reason I even know about the concept of [DRY](https://guides.rubyon
 
 An example of the DRY principle can be seen in the use of a [partial](https://guides.rubyonrails.org/getting_started.html#using-partials-to-clean-up-duplication-in-views). The concepts of DRY coding and using partials aren't unique to Rails. However, since Rails encourages these practices, your code base is much easier to maintain and read.
 
-This skill translates well when working in other programing languages or libraries. For example, React makes heavy use of [Components](https://reactjs.org/docs/components-and-props.html#extracting-components), which...
+This skill translates well when working in other programming languages or libraries. For example, React makes heavy use of [Components](https://reactjs.org/docs/components-and-props.html#extracting-components), which...
 
 > ...let you split the UI into independent, reusable pieces, and think about each piece in isolation
 
@@ -68,7 +68,7 @@ Essentially this makes your application act like a SPA (single page app), but wi
 
 ## Rails Allows You to Build an Entire Full Stack Application Without Depending Upon a External APIs or Services
 
-It took me a long time to truly understand the difference between front end, back end, and full stack. My problem was that I originally thought front end libraries like React also handled data persistance and authentication. However, this is not the case (duh). Since front end libraries are only concerned with rendering content in the browser, they need to be connected to services like [Firebase](https://firebase.google.com/) or [mongoDB](https://www.mongodb.com) to handle data persistance and authentication. This isn't inherently a bad thing, but it does mean that you are dependent upon a third party service for your back end. Rails however, handles the front end and back end for you through abstractions like [Active Record](https://guides.rubyonrails.org/active_record_basics.html). This means that both the front and back ends are in the same codebase.
+It took me a long time to truly understand the difference between front end, back end, and full stack. My problem was that I originally thought front end libraries like React also handled data persistence and authentication. However, this is not the case (duh). Since front end libraries are only concerned with rendering content in the browser, they need to be connected to services like [Firebase](https://firebase.google.com/) or [mongoDB](https://www.mongodb.com) to handle data persistence and authentication. This isn't inherently a bad thing, but it does mean that you are dependent upon a third party service for your back end. Rails however, handles the front end and back end for you through abstractions like [Active Record](https://guides.rubyonrails.org/active_record_basics.html). This means that both the front and back ends are in the same codebase.
 
 ## Rails Allows a Single Developer or Small Team to Build a Fully Functioning Web Application Quickly and Effectively
 

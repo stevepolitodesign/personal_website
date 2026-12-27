@@ -84,7 +84,7 @@ You should now have a feed that looks something like this:
 4. Under **Fetcher** select **HTTP Fetcher**
 5. Under **HTTP Fetcher** use the full path you created in step 8 for the **Automatically add scheme** under **Advanced Settings** In my case it's **http://demo.field-migration/data-export**
 6. Under **Parser** select **XML Xpath parser**
-7. Under **XML Xpath parser** configure the following. Note that **original-field** and **nid** are the names of the labled I used in steps 6.1 and 7.1
+7. Under **XML Xpath parser** configure the following. Note that **original-field** and **nid** are the names of the labels I used in steps 6.1 and 7.1
    - **NAME** = VALUE
    - **Context** = `//node`
    - **original-field** = original-field
@@ -115,7 +115,7 @@ Now that we've successfully mapped data from the original field to the new field
      ![](/assets/images/posts/update-drupal-field-settings-fields-data-database/Screen-Shot-2016-02-11-at-5.49.09-AM.png)
    - **admin/reports/fields/views-fields**
      ![](/assets/images/posts/update-drupal-field-settings-fields-data-database/Screen-Shot-2016-02-11-at-5.43.30-AM_0.png)
-1. Look for any instance of the original field being used in content types and views (Note that since we are using the original field in the XML feed, it will appear in at least one view). This is so we can make sure we note the consequences of deleting the originl field. Make sure you add the new field to all content types that contain the original field, and replace the new original field with the new field in all views.
+1. Look for any instance of the original field being used in content types and views (Note that since we are using the original field in the XML feed, it will appear in at least one view). This is so we can make sure we note the consequences of deleting the original field. Make sure you add the new field to all content types that contain the original field, and replace the new original field with the new field in all views.
 1. Make a backup of the site.
 1. Run the following drush command to delete the field:
 

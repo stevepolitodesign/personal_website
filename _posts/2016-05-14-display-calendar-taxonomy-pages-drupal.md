@@ -35,7 +35,7 @@ In this tutorial, I will show you how to update the term page display to display
 
 ![](/assets/images/posts/display-calendar-taxonomy-pages-drupal/fin-2.png)
 
-> The above image shows the the same term display, this time in a calendar format.
+> The above image shows the same term display, this time in a calendar format.
 
 Before we start, make sure you have the following configured:
 

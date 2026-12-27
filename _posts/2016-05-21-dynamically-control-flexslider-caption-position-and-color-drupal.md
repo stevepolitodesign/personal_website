@@ -75,7 +75,7 @@ Allowed values: auto|length|initial|inherit<br>
 
    1. Show **content** of **Slides** sorted by **newest first**
    2. Create a **block** and set the **Display format** to **FlexSlider** of **fields**
-   3. Empty the I **tems per page** field, and disable **Use a pager**
+   3. Empty the **Items per page** field, and disable **Use a pager**
 
       ![](/assets/images/posts/dynamically-control-flexslider-caption-position-and-color-drupal/2.1_0.png)
 
@@ -125,7 +125,7 @@ Open your theme's custom script file, and add the following code.
 
 ```javascript
 $(document).ready(function () {
-  /* cycle through each caption, and set its data attributes as varibales */
+  /* cycle through each caption, and set its data attributes as variables */
   $(".caption-wrapper").each(function () {
     var topPos = $(this).attr("data-top");
     var rightPos = $(this).attr("data-right");

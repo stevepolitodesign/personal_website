@@ -134,9 +134,9 @@ All shortcodes are located in `wp-content/mu-plugins/custom-shortcodes.php`
 
 - `[menu_ad text="ad text" image-id="185"]`
   - This is used to display an ad in the main menu
-    - This only works becuase of the [shortcode-in-menus plugin](https://wordpress.org/plugins/shortcode-in-menus/)
+    - This only works because of the [shortcode-in-menus plugin](https://wordpress.org/plugins/shortcode-in-menus/)
     - User needs to add `menu-ad__link` class to link
-  - The `text` attribute is used to display the the ad text
+  - The `text` attribute is used to display the ad text
   - The `image-id` attribute is used to fetch media from the library and display in the ad
     - You will need to upload the media to the library first. This is needed to get the ID
 

@@ -367,7 +367,7 @@ Now that we've set up an architecture for our CSS, I like to add a typography sy
 
 If you run `npm start` and open your browser, you should see something like this.
 
-![tyebase.css default size](/assets/images/posts/modern-wordpress-theme-development-2019/6.1.png)
+![typebase.css default size](/assets/images/posts/modern-wordpress-theme-development-2019/6.1.png)
 
 The default size is usually too big for me, so I set `$baseFontSize:22 !default;` to `16` instead.
 

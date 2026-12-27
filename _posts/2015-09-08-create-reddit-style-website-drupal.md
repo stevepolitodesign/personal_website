@@ -146,7 +146,7 @@ Now we have everything we need to create a view that will display our content an
 
    ![](/assets/images/posts/create-reddit-style-website-drupal/Screen-Shot-2015-09-07-at-6.27.53-PM.png)
 
-7. Under Under **SORT CRITERIA** add **Content: Post date**
+7. Under **SORT CRITERIA** add **Content: Post date**
 
    1. Select **Expose this sort to visitors, to allow them to change it**
    2. Select **Sort descending**

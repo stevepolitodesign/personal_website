@@ -55,7 +55,7 @@ Under the **FIELD SETTINGS** configure the following:
 
 It's easy to enter the dates incorrectly, which in turn makes repeating dates display incorrectly.
 
-> Make sure your **End Date** reflects the the **time** your event ends. So, if you have a repeating date that starts at 12:00pm and ends at 12:30pm, make sure this is reflected in the end date. The date itself should be the same
+> Make sure your **End Date** reflects the **time** your event ends. So, if you have a repeating date that starts at 12:00pm and ends at 12:30pm, make sure this is reflected in the end date. The date itself should be the same
 
 ![](/assets/images/posts/correctly-display-repeating-dates-drupal/Screen-Shot-2016-02-17-at-7.36.29-AM.png)
 
@@ -77,7 +77,7 @@ The first thing we'll want to do is limit the view to only show upcoming repeati
 
 > In order to limit a view to only show upcoming repeating events, make sure you're displaying your data as fields, and not as content such as teasers.
 
-1. Under **FILTER CRITERIA** search for **Date: Date (node)** (note this this is different than the date field in your node)
+1. Under **FILTER CRITERIA** search for **Date: Date (node)** (note this is different than the date field in your node)
 
    ![](/assets/images/posts/correctly-display-repeating-dates-drupal/Screen-Shot-2016-02-17-at-7.44.02-AM.png)
 

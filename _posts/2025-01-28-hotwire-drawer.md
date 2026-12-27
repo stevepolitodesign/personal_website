@@ -310,7 +310,7 @@ animate.
 With that, our drawer animates in and out. You'll also note that it does not
 animate when there's a form error.
 
-![Drawer animating and and out of the page.](https://images.thoughtbot.com/3gmip0jrfavdjezt5l9xn2emeo5b_view_transitions.gif)
+![Drawer animating and out of the page.](https://images.thoughtbot.com/3gmip0jrfavdjezt5l9xn2emeo5b_view_transitions.gif)
 
 [ca]: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#customizing_your_animations
 
