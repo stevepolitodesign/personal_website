@@ -45,7 +45,7 @@ class BuildTest < IntegrationTestCase
   end
 
   def test_config
-    config = YAML.load(File.read("_config.yml"))
+    config = YAML.load_file("_config.yml")
 
     assert_equal "/", config["baseurl"]
     assert_equal "Steve Polito Design", config["title"]
