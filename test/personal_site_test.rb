@@ -1,4 +1,5 @@
 require "test_helper"
+require "tmpdir"
 
 class BuildTest < IntegrationTestCase
   def test_exluded_files
@@ -67,6 +68,18 @@ class BuildTest < IntegrationTestCase
 
   def test_ci_uses_the_version_files
     refute_match(/^\s*ruby-version:/, File.read(".github/workflows/ci.yml"))
+  end
+
+  # Netlify builds in production mode, but the other tests use a site built in test mode
+  def test_production_build
+    Dir.mktmpdir do |site|
+      env = {"JEKYLL_ENV" => "production"}
+
+      assert system(env, "bundle", "exec", "jekyll", "build", "-d", site, out: File::NULL), "jekyll build failed"
+      assert_path_exists File.join(site, "index.html")
+      refute_path_exists File.join(site, "open-graph")
+      refute_path_exists File.join(site, "fixtures")
+    end
   end
 end
 
