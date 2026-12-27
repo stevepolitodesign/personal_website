@@ -4,8 +4,9 @@
 //   bash scripts/lighthouse.sh                    every page
 //   bash scripts/lighthouse.sh /contact /tags/x   only these pages
 //
-// Performance varies between runs, so a page below 100 is measured again, up to
-// ATTEMPTS times, and each category keeps its best score.
+// Pages checked at the same time slow each other down, which lowers Performance.
+// So a page below 100 is measured again on its own once the others are done, up to
+// ATTEMPTS times in all, and each category keeps its best score.
 import { fork } from "node:child_process";
 import { createServer } from "node:http";
 import {
@@ -131,11 +132,13 @@ async function main() {
   );
 
   const done = [];
+  const retries = [];
   await Promise.all(
     Array.from({ length: Math.min(WORKERS, total) }, () =>
-      runWorker(queue, done, origin)
+      runWorker(queue, done, retries, origin)
     )
   );
+  if (retries.length) await runWorker(retries, done, retries, origin);
   server.close();
 
   if (done.length !== total) fail(`Only ${done.length} of ${total} finished.`);
@@ -159,7 +162,7 @@ async function main() {
   process.exitCode = failed.length ? 1 : 0;
 }
 
-function runWorker(queue, done, origin) {
+function runWorker(queue, done, retries, origin) {
   return new Promise((finish, abort) => {
     const child = fork(fileURLToPath(import.meta.url));
     let item;
@@ -172,7 +175,7 @@ function runWorker(queue, done, origin) {
       if (!ready) {
         record(item, lhr, error);
         const again = !passes(item) && item.attempt < ATTEMPTS;
-        if (again) queue.push({ ...item, attempt: item.attempt + 1 });
+        if (again) retries.push({ ...item, attempt: item.attempt + 1 });
         else done.push(item);
       }
       next();
