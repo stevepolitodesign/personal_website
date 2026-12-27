@@ -26,11 +26,8 @@ end
 
 module TestServer
   def kill_jekyll_test_server
-    process_ids = `pgrep jekyll`
-
-    process_ids&.split("\n")&.each do |process_id|
-      system("kill -9 #{process_id}")
-    end
+    # On Linux the process is named "bundle", so match the whole command
+    system("pkill", "-9", "-f", "jekyll serve --detach --port=1234")
   end
 
   def start_jekyll_test_server
