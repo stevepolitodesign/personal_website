@@ -1,11 +1,11 @@
 # Working on this site
 
 Run `bash scripts/check.sh` before you call something done. It lints, builds the
-site from scratch and runs the tests, and CI runs the same script. It needs Chrome.
+site from scratch, runs the tests and fails if any page scores below 100 in
+Lighthouse. CI runs the same script. It needs Chrome and takes several minutes.
 
-After that, run `bash scripts/lighthouse.sh`. It fails if any page in the built
-site scores below 100, takes a few minutes, and is a separate step in CI. Give it
-paths, such as `/contact`, to check only those pages.
+To check only some pages of the site it built, give their paths to Lighthouse,
+such as `bash scripts/lighthouse.sh /contact`.
 
 - Merging to `main` publishes the site through Netlify, so leave merging to Steve.
 - After adding a post, page, tag or category, commit the new image in

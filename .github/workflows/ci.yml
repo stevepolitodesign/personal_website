@@ -31,7 +31,3 @@ jobs:
         env:
           SE_BROWSER_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
           SE_DRIVER_PATH: ${{ steps.setup-chrome.outputs.chromedriver-path }}
-      - name: Check Lighthouse scores
-        run: bash scripts/lighthouse.sh
-        env:
-          SE_BROWSER_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}

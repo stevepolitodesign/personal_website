@@ -56,8 +56,8 @@ bundle exec rake
 ### CI
 
 GitHub Actions runs `scripts/check.sh`, which lints Ruby, Prettier formatting and
-Markdown, then builds the site and runs the test suite. Run it locally before
-opening a pull request.
+Markdown, builds the site, runs the test suite and checks Lighthouse scores. Run
+it locally before opening a pull request.
 
 ```sh
 bash scripts/check.sh
@@ -66,8 +66,8 @@ bash scripts/check.sh
 ### Lighthouse
 
 Every page has to score 100 for Performance, Accessibility, Best Practices and
-SEO. CI checks this after `scripts/check.sh`, using the site that it built. Posts
-that redirect to another site are skipped.
+SEO. `scripts/check.sh` checks this last, using the site that it built. Posts that
+redirect to another site are skipped.
 
 ```sh
 bash scripts/lighthouse.sh                    # Every page
