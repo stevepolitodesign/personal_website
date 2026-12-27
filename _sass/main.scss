@@ -66,3 +66,8 @@ pre code,
 a > code {
   color: $kbd-color;
 }
+
+// The link's own underline is too dark to see on $kbd-bg
+a code {
+  text-decoration: underline;
+}
