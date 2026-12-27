@@ -1,5 +1,6 @@
 /* PrismJS 1.29.0
-https://prismjs.com/download.html#themes=prism-tomorrow&languages=markup+css+clike+javascript+bash+diff+erb+markup-templating+php+ruby+scss+toml+yaml&plugins=line-highlight+line-numbers */
+https://prismjs.com/download.html#themes=prism-tomorrow&languages=markup+css+clike+javascript+bash+diff+erb+markup-templating+php+ruby+scss+toml+yaml&plugins=line-highlight+line-numbers
+Some token colors are lighter than the download, so they have enough contrast with $gray-800 */
 code[class*="language-"],
 pre[class*="language-"] {
   color: #ccc;
@@ -39,7 +40,7 @@ pre[class*="language-"] {
 .token.comment,
 .token.doctype,
 .token.prolog {
-  color: #adb5bd;
+  color: #b3b3b3;
 }
 .token.punctuation {
   color: #ccc;
@@ -48,7 +49,7 @@ pre[class*="language-"] {
 .token.deleted,
 .token.namespace,
 .token.tag {
-  color: #ea9396;
+  color: #eda0a2;
 }
 .token.function-name {
   color: #6196cc;
@@ -56,7 +57,7 @@ pre[class*="language-"] {
 .token.boolean,
 .token.function,
 .token.number {
-  color: #f08d49;
+  color: #f3a36c;
 }
 .token.class-name,
 .token.constant,
@@ -69,7 +70,7 @@ pre[class*="language-"] {
 .token.important,
 .token.keyword,
 .token.selector {
-  color: #cc99cd;
+  color: #d6acd7;
 }
 .token.attr-value,
 .token.char,
@@ -94,7 +95,7 @@ pre[class*="language-"] {
   cursor: help;
 }
 .token.inserted {
-  color: #7ec699;
+  color: #7ac97e;
 }
 pre[data-line] {
   position: relative;
@@ -174,7 +175,7 @@ pre[class*="language-"].line-numbers > code {
   left: -3.8em;
   width: 3em;
   letter-spacing: -1px;
-  border-right: 1px solid #adb5bd;
+  border-right: 1px solid #999;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -186,7 +187,7 @@ pre[class*="language-"].line-numbers > code {
 }
 .line-numbers-rows > span:before {
   content: counter(linenumber);
-  color: #adb5bd;
+  color: #b3b3b3;
   display: block;
   padding-right: 0.8em;
   text-align: right;

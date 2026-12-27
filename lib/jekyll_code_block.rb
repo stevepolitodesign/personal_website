@@ -14,7 +14,6 @@ module Jekyll
       doc.css("main pre > code[class*='language-']").each do |code|
         pre = code.parent
         pre.add_class("#{code["class"]} line-numbers")
-        pre["tabindex"] = "0"
         # Prism's line numbers would turn this newline into an extra blank line
         code.content = code.content.chomp
       end

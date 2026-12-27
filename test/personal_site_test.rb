@@ -544,3 +544,66 @@ class SystemTest < SystemTestCase
     end
   end
 end
+
+class AccessibilityTest < SystemTestCase
+  # Some violations, such as code that has to scroll, depend on the width
+  SCREENS = {"phone" => [375, 812], "desktop" => [1280, 900]}
+  BROWSERS = 4
+
+  def test_every_page_in_the_sitemap_is_audited
+    in_sitemap = YAML.load_file("_config.yml")["url"].then do |url|
+      read_sitemap.map { |loc| loc.delete_prefix(url) }
+    end
+    audited = built_pages.map { |path| path.delete_suffix("index.html").delete_suffix(".html") }
+
+    refute_empty in_sitemap
+    assert_empty in_sitemap - audited
+  end
+
+  def test_no_page_has_violations
+    pages = Queue.new(built_pages).close
+    failures = Queue.new
+
+    BROWSERS.times.map { Thread.new { audit_pages(pages, failures) } }.each(&:join)
+
+    messages = Array.new(failures.size) { failures.pop }.sort
+    assert messages.empty?, messages.join("\n\n")
+  end
+
+  private
+
+  # The sitemap leaves out some pages, such as the 404 page, so look at what was
+  # built. The open-graph pages are only used to take screenshots.
+  def built_pages
+    Dir.glob("**/*.html", base: "_site")
+      .reject { |file| file.start_with?("open-graph/") }
+      .map { |file| "/#{file}" }
+  end
+
+  def read_sitemap
+    Nokogiri::XML(File.read("_site/sitemap.xml")).remove_namespaces!.xpath("//loc").map(&:text)
+  end
+
+  def audit_pages(pages, failures)
+    browser = Capybara::Session.new(:selenium_chrome_headless_offline, BuiltSiteWithoutRedirects.new)
+
+    while (path = pages.pop)
+      browser.visit path
+      # Code is highlighted as it scrolls into view, or all at once for printing.
+      # Without this, the colors further down the page wouldn't be audited.
+      browser.execute_script("dispatchEvent(new Event('beforeprint'))")
+
+      SCREENS.each do |screen, (width, height)|
+        browser.driver.browser.execute_cdp(
+          "Emulation.setDeviceMetricsOverride", width: width, height: height, deviceScaleFactor: 1, mobile: false
+        )
+        result = audit(browser)
+
+        failures << "#{path} (#{screen}) #{result.failure_message}" unless result.passed?
+        failures << "#{path} went to #{browser.current_url}" unless browser.current_path == path
+      end
+    end
+  ensure
+    browser&.quit
+  end
+end

@@ -61,8 +61,13 @@ code {
   @include border-radius($border-radius-sm);
 }
 
-// Bootstrap makes these inherit the text or link color, which is too dark on $kbd-bg
-a > code,
-pre > code:not([class*="language-"]) {
+// Bootstrap makes these inherit a color that is too dark for $kbd-bg
+pre code,
+a > code {
   color: $kbd-color;
+}
+
+// The link's own underline is too dark to see on $kbd-bg
+a code {
+  text-decoration: underline;
 }
