@@ -63,6 +63,24 @@ opening a pull request.
 bash scripts/check.sh
 ```
 
+### Lighthouse
+
+Every page has to score 100 for Performance, Accessibility, Best Practices and
+SEO. CI checks this after `scripts/check.sh`, using the site that it built. Posts
+that redirect to another site are skipped.
+
+```sh
+node scripts/lighthouse.mjs                    # Every page
+node scripts/lighthouse.mjs /contact /blog     # Only these pages
+```
+
+A page that scores below 100 is measured up to three times, because Performance
+varies between runs. Set `LIGHTHOUSE_REPORTS` to a folder to keep the full
+reports, which open in the [Lighthouse viewer][4].
+
+A few old posts have a screenshot too small to look sharp on a phone. They are
+listed in `scripts/lighthouse.mjs` and are only allowed to fail that one audit.
+
 ## 🧼 Linting
 
 ### Prettier
@@ -107,3 +125,4 @@ Chrome.app/Contents/MacOS/Google Chrome
 [1]: https://github.com/stevepolitodesign/personal_website/commit/9d07b67204edbade29e6107da865905e6a504a13
 [2]: https://github.com/stevepolitodesign/personal_website/commit/4f8fa9cac62ae8c374d92cdbf21805eeef4da6d9
 [3]: https://github.com/stevepolitodesign/personal_website/commit/c7d43db794c9ef95e9c69a7127df438d296d3c8f
+[4]: https://googlechrome.github.io/lighthouse/viewer/
