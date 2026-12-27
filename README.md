@@ -81,6 +81,9 @@ Run `yarn cspell .` to check the spelling in every file, or
 Markdown files are skipped. It only knows words, not grammar, so it won't notice
 "a" where "an" should be.
 
+cspell needs Node 20.18 or later. It's an optional dependency, so that `yarn
+install` skips it on an older Node instead of failing and blocking a deploy.
+
 If it flags a word that's right, such as a name or a technical term:
 
 - Add it to `.cspell-words.txt` to allow it everywhere.
