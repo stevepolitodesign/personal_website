@@ -68,9 +68,9 @@ Below is what we will be creating.
 
 7. On the next screen, configure the tab using the following info.
 
-   | **Parent menu item** | **Title** | **Description** | **Menu**    |
-   | -------------------- | --------- | --------------- | ----------- | ---------- |
-   | Normal menu item     | Events    | Navigation      | Leave Blank | Navigation |
+   | **Parent menu item** | **Title** | **Description** | **Menu**   |
+   | -------------------- | --------- | --------------- | ---------- |
+   | Normal menu item     | Events    | Leave Blank     | Navigation |
 
 8. Under **Format** change the format from **Calendar** to **Unformatted list.** Make sure to to select **This page (override).**
 
