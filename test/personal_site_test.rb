@@ -2,7 +2,7 @@ require "test_helper"
 require "tmpdir"
 
 class BuildTest < IntegrationTestCase
-  def test_exluded_files
+  def test_excluded_files
     refute_exist("Rakefile")
     refute_exist("test")
     refute_exist("README.md")
@@ -37,6 +37,8 @@ class BuildTest < IntegrationTestCase
       /tags/blue-host /tags/bluehost
       /tags/flex-slider /tags/flexslider
       /tags/r-spec /tags/rspec
+      /blog/encrypy-files-with-ruby-and-active-support /blog/encrypt-files-with-ruby-and-active-support
+      /categories/artificle-intelligence /categories/artificial-intelligence
       /blog/use-htmlentities-to-format-alt-tags /blog/use-esc_attr-to-format-alt-tags
     TEXT
     actual = read_file("_redirects")
