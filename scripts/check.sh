@@ -21,10 +21,4 @@ echo "== Build and tests"
 rm -rf _site .jekyll-cache .jekyll-metadata
 bundle exec rake
 
-# Temporary: delete this step and test/acceptance after the Ruby upgrade is merged
-if ! grep -q '^ruby "3\.1\.2"' Gemfile; then
-  echo "== Ruby upgrade acceptance tests"
-  bundle exec ruby test/acceptance/ruby_upgrade.rb
-fi
-
 echo "== All checks passed"
