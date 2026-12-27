@@ -38,6 +38,7 @@ class BuildTest < IntegrationTestCase
       /tags/flex-slider /tags/flexslider
       /tags/r-spec /tags/rspec
       /blog/encrypy-files-with-ruby-and-active-support /blog/encrypt-files-with-ruby-and-active-support
+      /blog/encrypy-files-with-ruby-and-active-support.html /blog/encrypt-files-with-ruby-and-active-support
       /categories/artificle-intelligence /categories/artificial-intelligence
       /blog/use-htmlentities-to-format-alt-tags /blog/use-esc_attr-to-format-alt-tags
     TEXT
