@@ -2,7 +2,9 @@ require "minitest/autorun"
 require "minitest/hooks/test"
 require "minitest/rg"
 require "capybara/minitest"
+require "nokogiri"
 require "rack"
+require "selenium-webdriver"
 require "yaml"
 require "axe/matchers/be_axe_clean"
 
@@ -25,9 +27,39 @@ class BuiltSite
   end
 end
 
+# Posts with a canonical_url send the browser to another site straight away. This
+# serves them without that redirect, so that our page is audited and not theirs.
+# A redirect with a delay is an accessibility violation, so it's left for axe to find.
+class BuiltSiteWithoutRedirects < BuiltSite
+  REDIRECT = /<meta http-equiv="refresh" content="0;[^>]*>/
+
+  def call(env)
+    status, headers, body = super
+    return [status, headers, body] unless headers["content-type"].to_s.start_with?("text/html")
+
+    html = +""
+    body.each { |chunk| html << chunk }
+    body.close if body.respond_to?(:close)
+    [status, headers.except("content-length"), [html.sub(REDIRECT, "")]]
+  end
+end
+
 Capybara.app = BuiltSite.new
 Capybara.default_driver = :selenium_chrome_headless
 Capybara.server = :webrick
+
+# Blocks other sites, so that results don't depend on Google Fonts or YouTube
+Capybara.register_driver :selenium_chrome_headless_offline do |app|
+  options = Selenium::WebDriver::Chrome::Options.new
+  options.add_argument("--headless=new")
+  options.add_argument("--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1")
+  Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+end
+
+# Audit in the page itself. The default opens a new tab for each audit and looks
+# inside embedded videos, which we don't control.
+Axe::Configuration.instance.legacy_mode = true
+Axe::Configuration.instance.skip_iframes = true
 
 module Minitest::Assertions
   def assert_exist(filename, msg = nil)
@@ -119,8 +151,15 @@ class SystemTestCase < Minitest::Test
     visit_html_path("/fixtures/#{path}")
   end
 
-  def assert_accessible(page, matcher = Axe::Matchers::BeAxeClean.new.according_to(:wcag21aa, "best-practice"))
-    audit_result = matcher.audit(page)
-    assert(audit_result.passed?, audit_result.failure_message)
+  # axe tags each rule with the version of WCAG that added it, so WCAG 2.1 AA is all four
+  AXE_TAGS = [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa, "best-practice"]
+
+  def audit(page)
+    Axe::Matchers::BeAxeClean.new.according_to(*AXE_TAGS).with_options(iframes: false).audit(page)
+  end
+
+  def assert_accessible(page)
+    result = audit(page)
+    assert(result.passed?, result.failure_message)
   end
 end
