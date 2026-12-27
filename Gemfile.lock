@@ -42,6 +42,7 @@ GEM
     em-websocket (0.5.3)
       eventmachine (>= 0.12.9)
       http_parser.rb (~> 0)
+    fastimage (2.4.3)
     ffi (1.17.4)
     forwardable-extended (2.6.0)
     haml (6.1.1)
@@ -230,6 +231,7 @@ DEPENDENCIES
   capybara (~> 3.38)
   csv
   eventmachine!
+  fastimage (~> 2.4)
   jekyll
   jekyll-archives (~> 2.2)
   jekyll-feed (~> 0.17.0)
