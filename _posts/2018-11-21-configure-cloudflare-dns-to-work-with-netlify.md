@@ -34,7 +34,7 @@ Note that Netlify recommends you avoid adding an A record.
 
 ## 3. Update Cloudflare DNS, and Disable Cloudflare CDN
 
-Login to Cloudflare and make sure you have two **CNAME** records. One for the **WWW**, and one for the domain itself. There should be no A records.
+Log in to Cloudflare and make sure you have two **CNAME** records. One for the **WWW**, and one for the domain itself. There should be no A records.
 
 Finally, disable Cloudflare's CDN by clicking the orange cloud next to these records. It should now be gray.
 

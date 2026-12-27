@@ -27,7 +27,7 @@ However, doing so required a bit more work than I had planned for. Below are the
 
 ## 1. Add Your Domain Aliases To Netlify
 
-Before you can redirect your domain aliases to Netlify, you first need to add your domain aliases. [Login to Netlify](https://app.netlify.com/) and navigate to the **Domains** tab under **Domain Management**.
+Before you can redirect your domain aliases to Netlify, you first need to add your domain aliases. [Log in to Netlify](https://app.netlify.com/) and navigate to the **Domains** tab under **Domain Management**.
 
 From there, click the **Add domain alias** button. Add both the **naked domain** and the **www** domain. In my case I added **stevepolitodesign.com** and **www.stevepolitodesign.com**
 
@@ -59,7 +59,7 @@ In order to get the next step to work, I needed to use version `2.0.47`. This in
 
 ## 4. Use the createRedirect API to Redirect Domain Aliases
 
-Now that you've installed the Gatsby Netlify CMS Plugin, you need to tell Gatsby what redirects to create. [Login to Netlify](https://app.netlify.com/) and navigate to the **Domains** tab under **Domain Management**. Click **How to redirect domain aliases to your primary domain** to see the recommended redirect rules. In my case, Netlify gave me the following:
+Now that you've installed the Gatsby Netlify CMS Plugin, you need to tell Gatsby what redirects to create. [Log in to Netlify](https://app.netlify.com/) and navigate to the **Domains** tab under **Domain Management**. Click **How to redirect domain aliases to your primary domain** to see the recommended redirect rules. In my case, Netlify gave me the following:
 
 ```text
 # Redirect domain aliases to primary domain

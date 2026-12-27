@@ -237,7 +237,7 @@ Now we need to generate a `User` model. This model will eventually be associated
 
 ### Build a Header
 
-Now we need a way for users to login and out of our application. Don't get too bogged down on these steps, since they have less to do with React, and more to do with styling.
+Now we need a way for users to log in and out of our application. Don't get too bogged down on these steps, since they have less to do with React, and more to do with styling.
 
 1. In a terminal window run `mkdir app/views/shared`.
 2. Then run `touch app/views/shared/_flash.html.erb`.
@@ -359,7 +359,7 @@ Now we need a way for users to login and out of our application. Don't get too b
 
 ### Create Homepage for Authorized Users
 
-Now that we have a way to login and out of our application, let's add a homepage that only authentication users will see. This page will eventually display our React application.
+Now that we have a way to log in and out of our application, let's add a homepage that only authentication users will see. This page will eventually display our React application.
 
 1. Open up `config/routes.rb` and add the following:
 
@@ -925,7 +925,7 @@ Now we need a way to create `TodoItems` with our API.
 
    Since we don't have a front-end yet, there's no way for us to create a new `TodoItem` in the browser. However, we can still test that the `create` action is working by using the developer console.
 
-1. First, [login to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
+1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
 1. Open up the developer console and paste the following and hit enter.
 
@@ -1041,7 +1041,7 @@ Building our `update` action will be similar to the steps to updating our `creat
 
    Since we don't have a front-end yet, there's no way for us to update an existing `TodoItem` in the browser. However, we can still test that the `update` action is working by using the developer console.
 
-1. First, [login to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
+1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
 1. Open up the developer console and paste the following and hit enter. Make sure that [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1) exists first.
 
@@ -1138,7 +1138,7 @@ Now all we need to do is update our `destroy` action.
 
    Since we don't have a front-end yet, there's no way for us to destroy an existing `TodoItem` in the browser. However, we can still test that the `destroy` action is working by using the developer console.
 
-1. First, [login to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
+1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
 1. Open up the developer console and paste the following and hit enter. Make sure that [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1) exists first.
 

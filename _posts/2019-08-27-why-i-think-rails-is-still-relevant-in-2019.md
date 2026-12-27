@@ -66,7 +66,7 @@ Essentially this makes your application act like a SPA (single page app), but wi
 
 ![turbolinks demo](/assets/images/posts/why-i-think-rails-is-still-relevant-in-2019/turbolinks-demo.gif)
 
-## Rails Allows You to Build an Entire Full Stack Application Without Depending Upon a External APIs or Services
+## Rails Allows You to Build an Entire Full Stack Application Without Depending Upon External APIs or Services
 
 It took me a long time to truly understand the difference between front end, back end, and full stack. My problem was that I originally thought front end libraries like React also handled data persistence and authentication. However, this is not the case (duh). Since front end libraries are only concerned with rendering content in the browser, they need to be connected to services like [Firebase](https://firebase.google.com/) or [mongoDB](https://www.mongodb.com) to handle data persistence and authentication. This isn't inherently a bad thing, but it does mean that you are dependent upon a third party service for your back end. Rails however, handles the front end and back end for you through abstractions like [Active Record](https://guides.rubyonrails.org/active_record_basics.html). This means that both the front and back ends are in the same codebase.
 

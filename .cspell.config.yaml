@@ -54,6 +54,3 @@ overrides:
   # Quotes an error message with a random file name
   - filename: "_posts/2016-06-13-*.md"
     ignoreWords: [alhovrrd, flnnrv]
-  # Quotes an article's title
-  - filename: "_posts/2019-05-20-*.md"
-    ignoreWords: [bullst]
