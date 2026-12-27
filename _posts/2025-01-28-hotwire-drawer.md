@@ -193,7 +193,7 @@ interacting with drawers.
 Fortunately, we can leverage the [View Transition API][vt] to animate the drawer
 between page requests.
 
-<aside class="info">
+<aside class="info" role="note">
 <p>At the time of this writing, the View Transition API is <a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API#browser_compatibility">supported</a>
 in all browsers except Firefox.</p>
 </aside>

@@ -60,3 +60,14 @@ code {
   background-color: $kbd-bg;
   @include border-radius($border-radius-sm);
 }
+
+// Bootstrap makes these inherit a color that is too dark for $kbd-bg
+pre code,
+a > code {
+  color: $kbd-color;
+}
+
+// The link's own underline is too dark to see on $kbd-bg
+a code {
+  text-decoration: underline;
+}
