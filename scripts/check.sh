@@ -16,7 +16,7 @@ yarn install --frozen-lockfile
 echo "== Lint"
 bundle exec standardrb
 yarn --silent prettier --check .
-bundle exec mdl .
+bundle exec mdl *.md _posts _fixtures .claude/skills
 
 echo "== Build and tests"
 # Without this, tests could pass against a site built from older code
