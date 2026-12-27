@@ -81,7 +81,7 @@ The first thing we'll want to do is limit the view to only show upcoming repeati
 
    ![](/assets/images/posts/correctly-display-repeating-dates-drupal/Screen-Shot-2016-02-17-at-7.44.02-AM.png)
 
-2. For **Date selection form element, Filter granularity** and ** Starting year** you can use the default settings
+2. For **Date selection form element, Filter granularity** and **Starting year** you can use the default settings
 
    ![](/assets/images/posts/correctly-display-repeating-dates-drupal/Screen-Shot-2016-02-17-at-7.44.47-AM.png)
 

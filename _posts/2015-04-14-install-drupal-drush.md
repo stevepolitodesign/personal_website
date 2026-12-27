@@ -17,7 +17,9 @@ First, navigate to the directory you wish to unpack a new Drupal install. In my 
 
 Once inside the directory, run the following command:
 
-    drush dl drupal --drupal-project-rename=example
+```
+drush dl drupal --drupal-project-rename=example
+```
 
 This command downloads the latest stable version of Drupal into a directory called **example**. So, in my example I am in the **DEMOS** directory which now contains a new directory called **example**.
 
@@ -33,11 +35,15 @@ However, if you are doing this on a live server then you will need to check with
 
 The first thing we need to do is `cd` into the new directory we just created since we are still in its parent directory. In my example I need to do the following.
 
-    cd example
+```
+cd example
+```
 
 Then, run the following command.
 
-    drush si --db-url=mysql://[db_user]:[db_pass]@localhost/[db_name]
+```
+drush si --db-url=mysql://[db_user]:[db_pass]@localhost/[db_name]
+```
 
 You will need to replace the following with your own credentials​
 

@@ -60,7 +60,7 @@ Install [Faker](https://github.com/stympy/faker) and seed the database with samp
 
    ```ruby
    100.times { |i| Author.create(name: Faker::Name.name) }
-   
+
    Author.all.each { |author| author.books.create(name: Faker::Book.title) }
    ```
 
@@ -92,15 +92,15 @@ Install [Faker](https://github.com/stympy/faker) and seed the database with samp
    ```ruby
    ActiveRecord::Schema.define(version: 2018_11_22_151441) do
      # These are extensions that must be enabled in order to support this database
-   
+
      enable_extension "plpgsql"
-   
+
      create_table "authors", force: :cascade do |t|
        t.string "name"
        t.datetime "created_at", null: false
        t.datetime "updated_at", null: false
      end
-   
+
      create_table "books", force: :cascade do |t|
        t.string "name"
        t.bigint "author_id"
@@ -108,7 +108,7 @@ Install [Faker](https://github.com/stympy/faker) and seed the database with samp
        t.datetime "updated_at", null: false
        t.index ["author_id"], name: "index_books_on_author_id"
      end
-   
+
      add_foreign_key "books", "authors"
    end
    ```
@@ -147,7 +147,7 @@ At this point we have set up a simple `belongs_to` association. This will be the
        create_table :books_authors do |t|
          t.references :book, foreign_key: true
          t.references :author, foreign_key: true
-   
+
          t.timestamps
        end
        # populate join table with existing data
@@ -161,7 +161,7 @@ At this point we have set up a simple `belongs_to` association. This will be the
        puts "removing old association"
        remove_reference :books, :author, foreign_key: true
      end
-   
+
      def down # add reference column back
        add_reference :books, :author, foreign_key: true # Using a model after changing its table # https://api.rubyonrails.org/classes/ActiveRecord/Migration.html#class-ActiveRecord::Migration-label-Using+a+model+after+changing+its+table
        Book.reset_column_information # associate book with author, even though it will just be one.
@@ -182,21 +182,21 @@ At this point we have set up a simple `belongs_to` association. This will be the
    ```ruby
    ActiveRecord::Schema.define(version: 2018_11_22_151828) do
      # These are extensions that must be enabled in order to support this database
-   
+
      enable_extension "plpgsql"
-   
+
      create_table "authors", force: :cascade do |t|
        t.string "name"
        t.datetime "created_at", null: false
        t.datetime "updated_at", null: false
      end
-   
+
      create_table "books", force: :cascade do |t|
        t.string "name"
        t.datetime "created_at", null: false
        t.datetime "updated_at", null: false
      end
-   
+
      create_table "books_authors", force: :cascade do |t|
        t.bigint "book_id"
        t.bigint "author_id"
@@ -205,7 +205,7 @@ At this point we have set up a simple `belongs_to` association. This will be the
        t.index ["author_id"], name: "index_books_authors_on_author_id"
        t.index ["book_id"], name: "index_books_authors_on_book_id"
      end
-   
+
      add_foreign_key "books_authors", "authors"
      add_foreign_key "books_authors", "books"
    end
@@ -262,15 +262,15 @@ If you need to rollback the conversion, follow these steps.
    ```ruby
    ActiveRecord::Schema.define(version: 2018_11_22_151441) do
      # These are extensions that must be enabled in order to support this database
-   
+
      enable_extension "plpgsql"
-   
+
      create_table "authors", force: :cascade do |t|
        t.string "name"
        t.datetime "created_at", null: false
        t.datetime "updated_at", null: false
      end
-   
+
      create_table "books", force: :cascade do |t|
        t.string "name"
        t.datetime "created_at", null: false
@@ -278,7 +278,7 @@ If you need to rollback the conversion, follow these steps.
        t.bigint "author_id"
        t.index ["author_id"], name: "index_books_on_author_id"
      end
-   
+
      add_foreign_key "books", "authors"
    end
    ```

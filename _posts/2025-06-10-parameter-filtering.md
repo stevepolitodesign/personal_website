@@ -156,7 +156,7 @@ class ApplicationFormatter < Faraday::Logging::Formatter
 
   private
 
-  # Re-uses existing configuration from config/initializers/filter_parameter_logging.rb  
+  # Re-uses existing configuration from config/initializers/filter_parameter_logging.rb
   def filter_parameters
     @filter_parameters ||= Rails.configuration.filter_parameters
   end
@@ -260,7 +260,7 @@ INFO -- Response: {"args"=>{},
 
 Let's imagine we add a `name` column to the `users` table. Depending on the
 application, this could be considered sensitive information, but may not warrant
-encryption. 
+encryption.
 
 In this case, you'd need to remember to update
 `config/initializers/filter_parameter_logging.rb`. In my experience, this is

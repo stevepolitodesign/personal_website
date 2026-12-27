@@ -81,13 +81,13 @@ Now that we are programmatically assigning a `hashid` to our model, we need to u
      # ℹ️ Include FriendlyId macro
      extend FriendlyId
      friendly_id :hashid, use: :slugged
-   
+
      before_validation :set_hashid,
                        prepend: true,
                        if: Proc.new { |article| article.hashid.nil? }
-   
+
      private
-   
+
      def set_hashid
        self.hashid = SecureRandom.urlsafe_base64(5)
      end
@@ -99,9 +99,9 @@ Now that we are programmatically assigning a `hashid` to our model, we need to u
    ```ruby
    class ArticlesController < ApplicationController
      before_action :set_article, only: %i[show edit update destroy]
-   
+
      private
-   
+
      def set_article
        # ℹ️ Find the article by the slug
        @article = Article.friendly.find(params[:id])

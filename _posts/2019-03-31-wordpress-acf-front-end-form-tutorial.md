@@ -394,10 +394,10 @@ Now that we have a page template to load the form, we need to build the form.
    acf_form_head();
    get_header();
    ?>
-   
+
        <section id="primary" class="content-area">
        <main id="main" class="site-main">
-   
+
        /* Start the Loop */<?php while (have_posts()):
          the_post();
 
@@ -410,17 +410,17 @@ Now that we have a page template to load the form, we need to build the form.
        endwhile;
    // End of the loop.
    ?>
-   
+
        <?php $fields = [
          "field_5c9ca61a3a561", // image
          "field_5c9ca6543a562", // ingredients
          "field_5c9ca6723a563", // directions
          "field_5c9ca67d3a564", // category
        ]; ?>
-   
+
        </main><!-- #main -->
        </section><!-- #primary -->
-   
+
    <?php get_footer();
    ```
 
@@ -441,10 +441,10 @@ Now that we have a page template to load the form, we need to build the form.
    acf_form_head();
    get_header();
    ?>
-   
+
        <section id="primary" class="content-area">
        <main id="main" class="site-main">
-   
+
        /* Start the Loop */<?php while (have_posts()):
          the_post();
 
@@ -457,7 +457,7 @@ Now that we have a page template to load the form, we need to build the form.
        endwhile;
    // End of the loop.
    ?>
-   
+
        <?php
        $fields = [
          "field_5c9ca61a3a561", // image
@@ -483,10 +483,10 @@ Now that we have a page template to load the form, we need to build the form.
        // Load the form
        acf_form("new-recipe");
        ?>
-   
+
          </main><!-- #main -->
        </section><!-- #primary -->
-   
+
    <?php get_footer();
    ```
 

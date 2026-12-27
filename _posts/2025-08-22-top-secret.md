@@ -51,33 +51,33 @@ The exchange might look something like this.
 
 1. Caller sends filtered text
 
-    ```ruby
-    result = TopSecret::Text.filter("Ralph lives in Boston.")
+   ```ruby
+   result = TopSecret::Text.filter("Ralph lives in Boston.")
 
-    # Send this to the API
-    result.output # => [PERSON_1] lives in [LOCATION_1].
+   # Send this to the API
+   result.output # => [PERSON_1] lives in [LOCATION_1].
 
-    # Save the mapping to "restore" response
-    mapping = result.mapping # => { PERSON_1: "Ralph", LOCATION_1: "Boston" }
-    ```
+   # Save the mapping to "restore" response
+   mapping = result.mapping # => { PERSON_1: "Ralph", LOCATION_1: "Boston" }
+   ```
 
 2. API responds with filter
 
-    ```
-    "Hi [PERSON_1]! How is the weather in [LOCATION_1] today?"
-    ```
+   ```
+   "Hi [PERSON_1]! How is the weather in [LOCATION_1] today?"
+   ```
 
 3. Caller can "restore" from the mapping
 
-    ```ruby
-    response = "Hi [PERSON_1]! How is the weather in [LOCATION_1] today?"
+   ```ruby
+   response = "Hi [PERSON_1]! How is the weather in [LOCATION_1] today?"
 
-    # Restore the response from the mapping
-    result = TopSecret::FilteredText.restore(response, mapping: mapping)
+   # Restore the response from the mapping
+   result = TopSecret::FilteredText.restore(response, mapping: mapping)
 
-    result.output
-    # => Hi Ralph! How is the weather in Boston today?
-    ```
+   result.output
+   # => Hi Ralph! How is the weather in Boston today?
+   ```
 
 ### Filtering conversation history
 

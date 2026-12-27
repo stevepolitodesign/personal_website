@@ -65,7 +65,7 @@ Now that we have our dependencies installed, we can start building out our boile
    touch _includes/shared/header.njk
    ```
 
-2. Create a data file to store site variables at ` _data/site.json` by running the following commands. Note that it's [Eleventy Convention](https://www.11ty.io/docs/data-js/) to store site variables in a `_data` directory. In our case we're adding default `title` and `description` values to be loaded in the meta data of our site.
+2. Create a data file to store site variables at `_data/site.json` by running the following commands. Note that it's [Eleventy Convention](https://www.11ty.io/docs/data-js/) to store site variables in a `_data` directory. In our case we're adding default `title` and `description` values to be loaded in the meta data of our site.
 
 ```sh
 mkdir _data
@@ -217,18 +217,18 @@ Now that we have everything wired up, we can create a default layout to use thro
 
 2. Open `_includes/layouts/default.njk` and add the following:
 
-{% raw %}
+   {% raw %}
 
-    ```sh
-    {% include "shared/header.njk" %}
-    {{ content | safe }}
-    {% include "shared/footer.njk" %}
-    ```
+   ```sh
+   {% include "shared/header.njk" %}
+   {{ content | safe }}
+   {% include "shared/footer.njk" %}
+   ```
 
-    - `{% include ... %}` is a [supported template feature](https://www.11ty.io/docs/languages/nunjucks/#supported-features) of Nunjucks. This is how we include `shared/header.njk` and `shared/footer.njk` in the layout.
-    - `{{ content | safe }}` allows us to load [escaped layouts](https://www.11ty.io/docs/layouts/#prevent-double-escaping-in-layouts).
+   - `{% include ... %}` is a [supported template feature](https://www.11ty.io/docs/languages/nunjucks/#supported-features) of Nunjucks. This is how we include `shared/header.njk` and `shared/footer.njk` in the layout.
+   - `{{ content | safe }}` allows us to load [escaped layouts](https://www.11ty.io/docs/layouts/#prevent-double-escaping-in-layouts).
 
-{% endraw %}
+   {% endraw %}
 
 3. Create a [layout alias](https://www.11ty.io/docs/layouts/#layout-aliasing) by running `touch .eleventy.js`. Open `touch .eleventy.js` and add the following:
 

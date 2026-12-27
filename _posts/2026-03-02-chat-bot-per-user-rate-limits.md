@@ -18,10 +18,10 @@ A chat bot feature is unique in that it can quickly exhaust your organization's
 rate limits across multiple dimensions: requests per minute (RPM) and tokens per
 minute (TPM). This is because...
 
--   Chatting enables the user to send messages in rapid succession,
-    which increases RPM.
--   Messages can be long, contain attachments, and as the conversation
-    grows, so does the context window, which increases TPM.
+- Chatting enables the user to send messages in rapid succession,
+  which increases RPM.
+- Messages can be long, contain attachments, and as the conversation
+  grows, so does the context window, which increases TPM.
 
 Once a user hits the organization's limit, **everything** that uses OpenAI is
 affected, and will no longer work. In the case of my project, not only does that
@@ -216,10 +216,10 @@ Per-user limit = (Organization limit × buffer) / Expected concurrent users
 
 Below is what that looks like using the values in this demonstration.
 
-| Metric | Org Limit | Concurrent Users | Buffer | Per-user Limit     |
-| ------ | --------- | ---------------- | ------ | ------------------ |
-| RPM    | 125       | 10               | 0.8    | (125 \* 0.8) / 10       |
-| TPM    | 125,000   | 10               | 0.8    | (125,000 \* 0.8) / 10   |
+| Metric | Org Limit | Concurrent Users | Buffer | Per-user Limit        |
+| ------ | --------- | ---------------- | ------ | --------------------- |
+| RPM    | 125       | 10               | 0.8    | (125 \* 0.8) / 10     |
+| TPM    | 125,000   | 10               | 0.8    | (125,000 \* 0.8) / 10 |
 
 ## Additional considerations
 

@@ -516,7 +516,7 @@ Now we need to wire up our controller to our existing Turbo Frame.
 @@ -21,4 +21,4 @@
    </div>
  </div>
- 
+
 -<%= turbo_frame_tag :drawer %>
 +<%= turbo_frame_tag :drawer, data: {controller: "drawer", action: "turbo:before-frame-render->drawer#animate"} %>
 ```
@@ -539,7 +539,7 @@ attributes][da].
 +         data-transition-leave-start="opacity-100"
 +         data-transition-leave-end="opacity-0"
           aria-hidden="true"></div>
- 
+
      <div class="fixed inset-0 overflow-hidden">
        <div class="absolute inset-0 overflow-hidden">
          <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
@@ -565,7 +565,7 @@ And with that, our drawer now animates in and out of the current page.
 [tf]: https://turbo.hotwired.dev/handbook/frames
 [pr]: https://turbo.hotwired.dev/reference/streams#refresh
 [lc]: https://stimulus.hotwired.dev/reference/lifecycle-callbacks
-[pause]: https://turbo.hotwired.dev/handbook/frames#pausing-rendering 
+[pause]: https://turbo.hotwired.dev/handbook/frames#pausing-rendering
 [elt]: https://github.com/mmccall10/el-transition
 [event]: https://turbo.hotwired.dev/reference/events#turbo%3Abefore-frame-render
 [t]: https://stimulus.hotwired.dev/reference/targets

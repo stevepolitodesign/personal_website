@@ -95,7 +95,7 @@ Now that we have the content type configured, we need to add the ability for use
 
    ![](/assets/images/posts/create-reddit-style-website-drupal/Screen-Shot-2015-09-07-at-6.39.48-PM.png)
 
-6. Under **INTERACTION** set **Which rating should be displayed?** to **Average rating**. Set ** Which rating should be displayed when the user just voted?** to **Average rating**. Set S **hould a second click on the same button delete the vote?** to **No**.
+6. Under **INTERACTION** set **Which rating should be displayed?** to **Average rating**. Set **Which rating should be displayed when the user just voted?** to **Average rating**. Set **Should a second click on the same button delete the vote?** to **No**.
 
    ![](/assets/images/posts/create-reddit-style-website-drupal/Screen-Shot-2015-09-07-at-6.18.22-PM.png)
 
@@ -124,7 +124,7 @@ Now we have everything we need to create a view that will display our content an
 5. Under **FILTER CRITERIA** add a **Content: Post date** field.
 
    1. Select **Expose this filter to visitors, to allow them to change it**
-   2. Under **Filter type to expose** select ** Grouped filters**
+   2. Under **Filter type to expose** select **Grouped filters**
    3. Under **Widget type** chose **Select**
    4. Add the following filters
    5. Today, Is greater than or equal to, An offset from the current time, - 24 hours

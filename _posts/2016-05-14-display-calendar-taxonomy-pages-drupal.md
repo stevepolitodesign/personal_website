@@ -53,7 +53,9 @@ In this tutorial my content type is called **Date** the date field is called **f
 
 Update your path for the term being used in the term reference field to the following:
 
-    dates/[term:name]/month
+```
+dates/[term:name]/month
+```
 
 ![](/assets/images/posts/display-calendar-taxonomy-pages-drupal/2.1.png)
 

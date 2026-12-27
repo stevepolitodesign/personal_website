@@ -37,7 +37,7 @@ Since I found this process so valuable, I decided to make it part of my Rails
 workflow moving forward.
 
 If you're using Vim, or any editor that supports custom key mappings, you could
-make a mapping to `bin/rails runner lib/scratchpad.rb`. 
+make a mapping to `bin/rails runner lib/scratchpad.rb`.
 
 ```
 " ~/.vimrc
