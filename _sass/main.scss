@@ -60,3 +60,9 @@ code {
   background-color: $kbd-bg;
   @include border-radius($border-radius-sm);
 }
+
+// Bootstrap makes these inherit the text or link color, which is too dark on $kbd-bg
+a > code,
+pre > code:not([class*="language-"]) {
+  color: $kbd-color;
+}
