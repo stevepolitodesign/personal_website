@@ -1,0 +1,48 @@
+// The site's colors, type and spacing. Components use these instead of raw values.
+
+$color-page: #e9ecef;
+$color-surface: #ffffff;
+$color-text: #6c757d;
+$color-heading: #495057;
+$color-border: #dee2e6;
+
+$color-link: #084298;
+$color-link-hover: #0a58ca;
+
+$color-code-text: $color-page;
+$color-code-background: $color-heading;
+
+$color-quote-text: #052c65;
+$color-quote-background: #cfe2ff;
+
+$font-body: "Inter", sans-serif;
+$font-code: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+  "Courier New", monospace;
+
+// Headings grow with the screen until $breakpoint-xl. See the heading-size mixin.
+$heading-sizes: (
+  1: (
+    calc(1.375rem + 1.5vw),
+    2.5rem,
+  ),
+  2: (
+    calc(1.325rem + 0.9vw),
+    2rem,
+  ),
+  3: (
+    calc(1.3rem + 0.6vw),
+    1.75rem,
+  ),
+  4: (
+    calc(1.275rem + 0.3vw),
+    1.5rem,
+  ),
+);
+
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 1rem;
+$space-4: 1.5rem;
+$space-5: 3rem;
+
+$breakpoint-xl: 1200px;

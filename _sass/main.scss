@@ -1,5 +1,9 @@
 @import "mixins";
 @import "custom";
+
+@import "base/variables";
+@import "base/mixins";
+
 @import "prism";
 @import "syntax_highlight";
 
@@ -7,14 +11,24 @@
 @import "../node_modules/bootstrap/scss/mixins";
 @import "../node_modules/bootstrap/scss/root";
 
+@import "base/reset";
+@import "base/typography";
+@import "base/tables";
+
+// The only two classes the templates use from Bootstrap's type styles
+.h4 {
+  @extend h4;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
 @import "../node_modules/bootstrap/scss/utilities";
-@import "../node_modules/bootstrap/scss/reboot";
-@import "../node_modules/bootstrap/scss/type";
-@import "../node_modules/bootstrap/scss/images";
 @import "../node_modules/bootstrap/scss/containers";
 @import "../node_modules/bootstrap/scss/grid";
 @import "../node_modules/bootstrap/scss/helpers";
-@import "../node_modules/bootstrap/scss/tables";
 @import "../node_modules/bootstrap/scss/card";
 @import "../node_modules/bootstrap/scss/buttons";
 @import "../node_modules/bootstrap/scss/pagination";
@@ -23,51 +37,4 @@
 
 .long-shadow {
   @include long-shadow(text, $red-700, 400, false, false, left);
-}
-
-img {
-  @extend .img-fluid;
-}
-
-table {
-  @extend .table;
-}
-
-blockquote {
-  @extend .blockquote;
-  @extend .p-2;
-  @extend .bg-blue-100;
-  @extend .text-blue-800;
-  @extend .fs-6;
-  border-left-width: 5px;
-  border-left-color: $blue-800;
-  border-left-style: solid;
-}
-
-code {
-  padding: $kbd-padding-y $kbd-padding-x;
-  @include font-size($kbd-font-size);
-  color: $kbd-color;
-  background-color: $kbd-bg;
-  @include border-radius($border-radius-sm);
-}
-
-// Bootstrap makes these inherit a color that is too dark for $kbd-bg
-pre code,
-a > code {
-  color: $kbd-color;
-}
-
-// The link's own underline is too dark to see on $kbd-bg
-a code {
-  text-decoration: underline;
-}
-
-.highlighter-rouge pre {
-  @extend .p-3;
-}
-
-.highlighter-rouge code {
-  word-break: keep-all;
-  word-wrap: normal;
 }
