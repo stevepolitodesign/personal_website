@@ -9,28 +9,28 @@ below.
 
 You can also find me on [Twitter][] and [GitHub][].
 
-<form name="contact" data-netlify="true" method="POST" action="/thanks/" class="vstack gap-4">
-  <div class="row">
-    <div class="col-auto">
-      <label for="name" class="form-label">Name</label>
-      <input type="text" id="name" name="name" class="form-control">
+<form name="contact" data-netlify="true" method="POST" action="/thanks/" class="contact-form stack">
+  <div class="contact-form__row">
+    <div class="contact-form__field contact-form__field--narrow">
+      <label for="name" class="contact-form__label">Name</label>
+      <input type="text" id="name" name="name" class="contact-form__input">
     </div>
-    <div class="col-auto">
-      <label for="email" class="form-label">Email</label>
-      <input type="email" id="email" name="email" class="form-control" required>
-      <div class="form-text">Required</div>
-    </div>
-  </div>
-  <div class="row">
-    <div>
-      <label for="message" class="form-label">Message</label>
-      <textarea id="message" name="message" class="form-control" required></textarea>
-      <div class="form-text">Required</div>
+    <div class="contact-form__field contact-form__field--narrow">
+      <label for="email" class="contact-form__label">Email</label>
+      <input type="email" id="email" name="email" class="contact-form__input" required>
+      <div class="contact-form__hint">Required</div>
     </div>
   </div>
-  <div class="row">
-    <div class="col-auto">
-      <button type="submit" class="btn btn-primary">Send</button>
+  <div class="contact-form__row">
+    <div class="contact-form__field">
+      <label for="message" class="contact-form__label">Message</label>
+      <textarea id="message" name="message" class="contact-form__input" required></textarea>
+      <div class="contact-form__hint">Required</div>
+    </div>
+  </div>
+  <div class="contact-form__row">
+    <div class="contact-form__field contact-form__field--narrow">
+      <button type="submit" class="button button--primary">Send</button>
     </div>
   </div>
 </form>
