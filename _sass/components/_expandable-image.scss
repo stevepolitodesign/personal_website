@@ -1,0 +1,12 @@
+// lib/jekyll_image_link.rb wraps the images in posts with this
+.expandable-image {
+  display: block;
+  text-align: center;
+  border: 1px solid $color-border;
+}
+
+.expandable-image__caption {
+  display: block;
+  padding-top: $space-3;
+  padding-bottom: $space-3;
+}

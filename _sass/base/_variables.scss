@@ -3,6 +3,7 @@
 $color-page: #e9ecef;
 $color-surface: #ffffff;
 $color-text: #6c757d;
+$color-text-muted: rgba(33, 37, 41, 0.75);
 $color-surface-shaded: rgba($color-text, 0.03);
 $color-heading: #495057;
 $color-border: #dee2e6;
@@ -10,6 +11,7 @@ $color-border: #dee2e6;
 $color-link: #084298;
 $color-link-hover: #0a58ca;
 $color-focus: rgba(13, 110, 253, 0.25);
+$color-focus-border: #86b7fe;
 
 $color-accent: #dc3545;
 $color-accent-hover: #bb2d3b;
@@ -17,6 +19,13 @@ $color-accent-active: #b02a37;
 $color-accent-dark: #842029;
 $color-accent-focus: rgba(225, 83, 97, 0.5);
 $color-on-accent: #ffffff;
+
+$color-primary: #0d6efd;
+$color-primary-hover: #0b5ed7;
+$color-primary-active: #0a58ca;
+$color-primary-active-border: #0a53be;
+$color-primary-focus: rgba(49, 132, 253, 0.5);
+$color-on-primary: #ffffff;
 
 $color-code-text: $color-page;
 $color-code-background: $color-heading;
