@@ -1,4 +1,7 @@
 require "test_helper"
+require "fileutils"
+require "json"
+require "open3"
 require "tmpdir"
 
 class BuildTest < IntegrationTestCase
@@ -9,6 +12,7 @@ class BuildTest < IntegrationTestCase
     refute_exist("CLAUDE.md")
     refute_exist("REVIEW.md")
     refute_exist("bin")
+    refute_exist("biome.json")
     refute_exist("node_modules")
     refute_exist("package.json")
     refute_exist("yarn.lock")
@@ -82,6 +86,102 @@ class BuildTest < IntegrationTestCase
       assert_path_exists File.join(site, "index.html")
       refute_path_exists File.join(site, "open-graph")
       refute_path_exists File.join(site, "fixtures")
+    end
+  end
+end
+
+class ComponentStylesTest < Minitest::Test
+  VALID = <<~'SCSS'
+    .post-card {
+      color: $gray-700;
+      border-color: rgba($black, 0.5);
+      --accent: #{$red-500};
+
+      &:hover {
+        color: currentColor;
+      }
+
+      &__title {
+        color: var(--accent);
+      }
+
+      &--is-featured {
+        @media (min-width: 40rem) {
+          color: $red-500;
+        }
+      }
+    }
+
+    .post-card__title--large,
+    .post-card--is-featured .post-card__title {
+      color: $red-500;
+    }
+
+    .post-card__title {
+      &--small {
+        color: $red-500;
+      }
+    }
+  SCSS
+
+  # Each of these is one violation, on its own
+  INVALID = {
+    "another component's class" => ".header { color: $red; }",
+    "a block that starts with this one's name" => ".post-cards { color: $red; }",
+    "another component's class inside this one" => ".post-card { .header__nav { color: $red; } }",
+    "a class that isn't kebab-case" => ".post-card__mainTitle { color: $red; }",
+    "an element of an element" => ".post-card__title__link { color: $red; }",
+    "a nested name that isn't kebab-case" => ".post-card { &__mainTitle { color: $red; } }",
+    "a nested name that isn't BEM" => ".post-card { &-title { color: $red; } }",
+    "a nested element of an element" => ".post-card__title { &__link { color: $red; } }",
+    "a nested element of a modifier" => ".post-card--big { &__link { color: $red; } }",
+    "a nested modifier of a modifier" => ".post-card--big { &--red { color: $red; } }",
+    "an interpolated class" => ".post-card { \#{$self}__title { color: $red; } }",
+    "two levels of nesting" => ".post-card { &__title { &:hover { color: $red; } } }",
+    "@extend" => ".post-card { @extend %card; }",
+    "an ID" => "#post-card { color: $red; }",
+    "an element" => ".post-card > a { color: $red; }",
+    "!important" => ".post-card { color: $red !important; }",
+    "a hex color" => ".post-card { color: #fff; }",
+    "a named color" => ".post-card { border: 1px solid white; }",
+    "a color function" => ".post-card { color: rgb(0 0 0); }",
+    "a hex color in a custom property" => ".post-card { --accent: #fff; }",
+    "a named color in a custom property" => ".post-card { --accent: white; }",
+    "a color function in a custom property" => ".post-card { --accent: rgb(0 0 0); }"
+  }
+
+  def test_valid_component
+    assert_empty lint("components/_post-card.scss", VALID)
+  end
+
+  INVALID.each do |name, scss|
+    define_method("test_rejects_#{name.gsub(/\W+/, "_")}") do
+      assert_equal 1, lint("components/_post-card.scss", scss).size, "Expected one error for: #{scss}"
+    end
+  end
+
+  def test_rejects_a_file_name_that_is_not_kebab_case
+    refute_empty lint("components/_PostCard.scss", ".PostCard { color: $red; }")
+  end
+
+  def test_other_styles_are_exempt
+    assert_empty lint("_base.scss", "a { color: #fff; }")
+  end
+
+  private
+
+  # Lints a stylesheet with this site's rules, and returns the errors
+  def lint(path, scss)
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p File.join(dir, "lib")
+      FileUtils.cp "biome.json", dir
+      FileUtils.cp_r "lib/biome", File.join(dir, "lib")
+      file = File.join(dir, "_sass", path)
+      FileUtils.mkdir_p File.dirname(file)
+      File.write(file, scss)
+
+      output, _ = Open3.capture2(File.expand_path("node_modules/.bin/biome"), "lint", "--reporter=json", chdir: dir, err: File::NULL)
+      JSON.parse(output).fetch("diagnostics")
     end
   end
 end

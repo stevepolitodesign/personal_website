@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["_sass/**"] },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": { "rules": { "preset": "recommended" } },
+  "overrides": [
+    {
+      "includes": ["_sass/components/**"],
+      "plugins": [
+        "./lib/biome/bem.grit",
+        "./lib/biome/no-extend.grit",
+        "./lib/biome/no-raw-colors.grit",
+        "./lib/biome/one-level-of-nesting.grit"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": { "noImportantStyles": "error" },
+          "nursery": {
+            "noExcessiveSelectorComplexity": {
+              "level": "error",
+              "options": { "maxIds": 0, "maxTypes": 0 }
+            }
+          },
+          "style": { "noHexColors": "error" }
+        }
+      }
+    }
+  ]
+}
