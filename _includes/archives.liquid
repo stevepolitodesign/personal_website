@@ -1,8 +1,8 @@
 <h2 class="section-title">Archives</h2>
-<div class="card bg-white">
-  <div class="card-body">
-    <p class="card-title h4">Categories</p>
-    <ul class="list-unstyled card-text">
+<div class="card">
+  <div class="card__body">
+    <p class="card__title">Categories</p>
+    <ul class="card__list">
       {% assign categories = site.categories | sort %}
       {% for category in categories %}
         <li>
@@ -10,8 +10,8 @@
         </li>
       {% endfor %}
     </ul>
-    <p class="card-title h4">Tags</p>
-    <ul class="list-unstyled card-text">
+    <p class="card__title">Tags</p>
+    <ul class="card__list">
       {% assign tags = site.tags | sort %}
       {% for tag in tags %}
         <li>

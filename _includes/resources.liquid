@@ -1,7 +1,7 @@
-<div class="card bg-white">
-  <div class="card-body">
-    <p class="h4 card-title">References</p>
-    <ul class="card-text list-unstyled">
+<div class="card">
+  <div class="card__body">
+    <p class="card__title">References</p>
+    <ul class="card__list">
       {% for resource in page.resources %}
         <li>
           <a href="{{ resource.url }}">{{ resource.title }}</a>
