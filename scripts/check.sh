@@ -24,4 +24,7 @@ echo "== Build and tests"
 rm -rf _site .jekyll-cache .jekyll-metadata
 bundle exec rake
 
+echo "== Lighthouse"
+bash scripts/lighthouse.sh
+
 echo "== All checks passed"

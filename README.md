@@ -56,12 +56,30 @@ bundle exec rake
 ### CI
 
 GitHub Actions runs `scripts/check.sh`, which lints Ruby, Prettier formatting and
-Markdown, then builds the site and runs the test suite. Run it locally before
-opening a pull request.
+Markdown, builds the site, runs the test suite and checks Lighthouse scores. Run
+it locally before opening a pull request.
 
 ```sh
 bash scripts/check.sh
 ```
+
+### Lighthouse
+
+Every page has to score 100 for Performance, Accessibility, Best Practices and
+SEO. `scripts/check.sh` checks this last, using the site that it built. Posts that
+redirect to another site are skipped.
+
+```sh
+bash scripts/lighthouse.sh                    # Every page
+bash scripts/lighthouse.sh /contact /blog     # Only these pages
+```
+
+A page that scores below 100 is measured up to three times, because Performance
+varies between runs. Set `LIGHTHOUSE_REPORTS` to a folder to keep the full
+reports, which open in the [Lighthouse viewer][4].
+
+A few old posts have a screenshot too small to look sharp on a phone. They are
+listed in `scripts/lighthouse/run.mjs` and are only allowed to fail that one audit.
 
 ## 🧼 Linting
 
@@ -122,3 +140,4 @@ Chrome.app/Contents/MacOS/Google Chrome
 [1]: https://github.com/stevepolitodesign/personal_website/commit/9d07b67204edbade29e6107da865905e6a504a13
 [2]: https://github.com/stevepolitodesign/personal_website/commit/4f8fa9cac62ae8c374d92cdbf21805eeef4da6d9
 [3]: https://github.com/stevepolitodesign/personal_website/commit/c7d43db794c9ef95e9c69a7127df438d296d3c8f
+[4]: https://googlechrome.github.io/lighthouse/viewer/

@@ -8,6 +8,7 @@ gem "csv" # Jekyll needs this, and Ruby 3.4 no longer includes it by default
 # Jekyll needs this. 1.2.7, the latest release, does not compile on Ruby 4.1, but this commit does.
 # Remove this line once there is a newer release: https://github.com/eventmachine/eventmachine/issues/1032
 gem "eventmachine", github: "eventmachine/eventmachine", ref: "e4f55083c576148e97c50cfdb6714b32eff224f6"
+gem "fastimage", "~> 2.4"
 gem "jekyll"
 gem "mdl", "~> 0.12.0"
 gem "prettier", "~> 3.2"

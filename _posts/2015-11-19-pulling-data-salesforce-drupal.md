@@ -25,9 +25,9 @@ For those of you who didn't read my last tutorial, I will repeat a few crucial s
 
 If you don't already have a Salesforce account, you can create a free developer account by following the steps below.
 
-1. Go to [https://developer.salesforce.com/signup](https://developer.salesforce.com/signup) and apply for an account
+1. Go to the [Salesforce developer signup page](https://developer.salesforce.com/signup) and apply for an account
 2. Check your email for confirmation, and verify your account
-3. You can now access your account by going to [https://login.salesforce.com/](https://login.salesforce.com/)
+3. You can now access your account by going to the [Salesforce login page](https://login.salesforce.com/)
 
 ## Install and Enable Salesforce Suite Module
 
@@ -39,7 +39,7 @@ In order to connect your local Drupal install with your Salesforce account, you'
 
 In order to authenticate your Salesforce account with Drupal, you need to create a connected app in Salesforce. Follow these steps to create a connected app, and authenticate Salesforce with Drupal.
 
-1. Log in to your Salesforce account at [https://login.salesforce.com/](https://login.salesforce.com/)
+1. Log in to your Salesforce account on the [Salesforce login page](https://login.salesforce.com/)
 2. Under **Build** Click **Create \> Apps**
 3. Then under **Connected Apps** click **New**
    ![](/assets/images/posts/pulling-data-salesforce-drupal/connected-app.gif)\*\*
@@ -48,7 +48,7 @@ In order to authenticate your Salesforce account with Drupal, you need to create
    2. API Name
    3. Contact Email
    4. Select Enable OAuth Settings
-   5. The Callback URL will be [https://your-example-site/salesforce/oauth_callback](https://your-example-site/salesforce/oauth_callback). Note that you can find this at **admin/help/salesforce** on your local Drupal install
+   5. The Callback URL will be `https://your-example-site/salesforce/oauth_callback`. Note that you can find this at **admin/help/salesforce** on your local Drupal install
    6. Select **Perform requests on your behalf at any time** and add it to the **Selected OAuth Scopes** column
    7. I also needed to add **Full access (full)** to the **Selected OAuth Scopes** column  
       ![](/assets/images/posts/pulling-data-salesforce-drupal/Screen-Shot-2015-11-06-at-8.47.03-PM.jpg)  
@@ -61,7 +61,7 @@ In order to authenticate your Salesforce account with Drupal, you need to create
 7. Back on your local Drupal install go to the Salesforce Authorization page at **admin/config/salesforce/authorize**
    1. ​Add your consumer and secret key  
       ![](/assets/images/posts/pulling-data-salesforce-drupal/Screen-Shot-2015-11-06-at-8.51-blur.jpg)
-   2. Under advanced, add the Salesforce endpoint. This will be the domain you see in your address bar when logged into your Salesforce account. In my case it's [https://na34.salesforce.com](https://na34.salesforce.com)  
+   2. Under advanced, add the Salesforce endpoint. This will be the domain you see in your address bar when logged into your Salesforce account. In my case it's `https://na34.salesforce.com`  
       ![](/assets/images/posts/pulling-data-salesforce-drupal/Screen-Shot-2015-11-06-at-8.51.22-PM.jpg)
    3. Click **Authorize** and follow the prompts
 
