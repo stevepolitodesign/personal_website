@@ -55,8 +55,8 @@ bundle exec rake
 
 ### CI
 
-GitHub Actions runs `scripts/check.sh`, which lints Ruby, Prettier formatting and
-Markdown, builds the site, runs the test suite and checks Lighthouse scores. Run
+GitHub Actions runs `scripts/check.sh`, which lints Ruby, SCSS and Markdown, checks
+the formatting, builds the site, runs the test suite and checks Lighthouse scores. Run
 it locally before opening a pull request.
 
 ```sh
@@ -83,15 +83,6 @@ listed in `scripts/lighthouse/run.mjs` and are only allowed to fail that one aud
 
 ## 🧼 Linting
 
-### Prettier
-
-Run `npx prettier --write path/to/file` to format a specific file or files if
-using glob pattern matching. Run `npx prettier --check .` to check everything,
-which is what CI does. Files listed in `.prettierignore` are skipped.
-
-There's also a pre-commit hook via `./husky/pre-commit` that will lint any files
-that were just committed.
-
 ### Spelling
 
 Run `yarn cspell .` to check the spelling in every file, or
@@ -114,11 +105,20 @@ run as part of CI.
 
 ### Biome
 
-[Biome][5] lints the SCSS in `_sass`. Prettier still formats it.
+[Biome][5] formats the SCSS, Markdown, YAML, JSON and JavaScript, and lints the
+SCSS in `_sass`. It can't format Liquid.
 
 ```sh
+yarn biome format           # Check every file, as CI does
+yarn biome format --write   # Format them
 yarn biome lint --error-on-warnings
 ```
+
+There's also a pre-commit hook via `./husky/pre-commit` that formats the files
+being committed.
+
+`biome.json` skips the posts from before 2021. Biome removes the blank paragraphs
+in them, which would move the text on the page.
 
 Files in `_sass/components` have stricter rules, and the custom ones are in
 `lib/biome`:

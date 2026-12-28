@@ -1,9 +1,26 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "files": { "includes": ["_sass/**"] },
-  "formatter": { "enabled": false },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**",
+      "!assets/css/main.scss",
+      "!assets/js/prism.js",
+      "!_posts/201*",
+      "!_posts/2020*"
+    ]
+  },
+  "formatter": { "indentStyle": "space" },
+  "javascript": { "formatter": { "trailingCommas": "es5" } },
+  "markdown": {
+    "parser": { "frontmatter": true },
+    "formatter": { "formatEmbeds": false }
+  },
   "assist": { "enabled": false },
-  "linter": { "rules": { "preset": "recommended" } },
+  "linter": {
+    "includes": ["_sass/**"],
+    "rules": { "preset": "recommended" }
+  },
   "overrides": [
     {
       "includes": ["_sass/components/**"],

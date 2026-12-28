@@ -35,8 +35,14 @@ $color-quote-text: #052c65;
 $color-quote-background: #cfe2ff;
 
 $font-body: "Inter", sans-serif;
-$font-code: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-  "Courier New", monospace;
+$font-code:
+  SFMono-Regular,
+  Menlo,
+  Monaco,
+  Consolas,
+  "Liberation Mono",
+  "Courier New",
+  monospace;
 
 // Headings grow with the screen until $breakpoint-xl. See the heading-size mixin.
 $heading-sizes: (
