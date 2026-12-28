@@ -27,7 +27,7 @@ Snippets in Forestry are pre-defined chunks of text that can be inserted into yo
 
 ## 0. Prerequisites
 
-This tutorial assumes you have a site up and running on Forestry. I will be using Jekyll in this tutorial, but Forestry works with all major static site generators. Also note that the [responsive embed](https://getbootstrap.com/docs/4.3/utilities/embed/#example) works because of Bootstrap. I created a [Jekyll Boostrap Starter Theme](https://github.com/stevepolitodesign/jekyll-bootstrap-starter-theme) if you'd like to follow along.
+This tutorial assumes you have a site up and running on Forestry. I will be using Jekyll in this tutorial, but Forestry works with all major static site generators. Also note that the [responsive embed](https://getbootstrap.com/docs/4.3/utilities/embed/#example) works because of Bootstrap. I created a [Jekyll Bootstrap Starter Theme](https://github.com/stevepolitodesign/jekyll-bootstrap-starter-theme) if you'd like to follow along.
 
 ## 1. Creating a Custom Snippet
 

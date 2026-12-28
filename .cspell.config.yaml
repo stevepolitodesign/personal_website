@@ -1,0 +1,59 @@
+# Spell checker settings. See "Spelling" in README.md
+version: "0.2"
+language: en-US
+useGitignore: true
+enableGlobDot: true
+ignorePaths:
+  - .git/
+  - .cspell.config.yaml
+  - .cspell-words.txt
+  - "*.lock"
+  - "*.svg"
+  - package.json
+  - assets/js/prism.js
+
+dictionaryDefinitions:
+  - name: project
+    path: ./.cspell-words.txt
+dictionaries:
+  - project
+  - ruby
+  - node
+  - npm
+  - html
+  - css
+  - softwareTerms
+
+patterns:
+  # The closing fence has to match the opening one, so nested fences work
+  - name: fenced-code
+    pattern: "/^([ \\t>]*)(`{3,}|~{3,})[^\\n]*\\n[\\s\\S]*?^[ \\t>]*\\2[ \\t]*$/gm"
+  # Doesn't cross a blank line, so a stray backtick can't hide the rest of a post
+  - name: inline-code
+    pattern: "/(`+)(?:[^`\\n]|\\n(?!\\s*\\n))+?\\1/g"
+  - name: link-target
+    pattern: "/\\]\\([^)\\s]+/g"
+  - name: link-definition
+    pattern: "/^\\s*\\[[^\\]]+\\]:\\s*\\S+/gm"
+languageSettings:
+  - languageId: markdown
+    ignoreRegExpList:
+      - fenced-code
+      - inline-code
+      - link-target
+      - link-definition
+
+# Words that are only right in one place
+overrides:
+  # Old, misspelled URLs that redirect to the right ones
+  - filename: ["_redirects", "test/personal_site_test.rb"]
+    ignoreWords: [artificle, encrypy, mstack]
+  # Quotes a label in Drupal's admin
+  - filename: "_posts/2015-09-08-*.md"
+    ignoreWords: [Behaviour]
+  # Quotes an error message with a random file name
+  - filename: "_posts/2016-06-13-*.md"
+    ignoreWords: [alhovrrd, flnnrv]
+  # Part of a post's URL
+  - filename: "scripts/lighthouse/run.mjs"
+    ignoreWords: [drupals]

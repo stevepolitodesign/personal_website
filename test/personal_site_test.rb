@@ -5,7 +5,7 @@ require "open3"
 require "tmpdir"
 
 class BuildTest < IntegrationTestCase
-  def test_exluded_files
+  def test_excluded_files
     refute_exist("Rakefile")
     refute_exist("test")
     refute_exist("README.md")
@@ -41,6 +41,9 @@ class BuildTest < IntegrationTestCase
       /tags/blue-host /tags/bluehost
       /tags/flex-slider /tags/flexslider
       /tags/r-spec /tags/rspec
+      /blog/encrypy-files-with-ruby-and-active-support /blog/encrypt-files-with-ruby-and-active-support
+      /blog/encrypy-files-with-ruby-and-active-support.html /blog/encrypt-files-with-ruby-and-active-support
+      /categories/artificle-intelligence /categories/artificial-intelligence
       /blog/use-htmlentities-to-format-alt-tags /blog/use-esc_attr-to-format-alt-tags
     TEXT
     actual = read_file("_redirects")
@@ -325,7 +328,7 @@ class SystemTest < SystemTestCase
         og_image = page.find("meta[property='og:image']", visible: false)[:content]
         twitter_card = page.find("meta[property='twitter:card']", visible: false)[:content]
         twitter_title = page.find("meta[property='twitter:title']", visible: false)[:content]
-        canonical_url = page.find("link[rel='canonical']", visible: false)[:content]
+        canonical_url = page.find("link[rel='canonical']", visible: false)[:href]
 
         refute_empty description
         refute_empty title
@@ -372,7 +375,7 @@ class SystemTest < SystemTestCase
       visit_post "post_with_meta_data"
       description = page.find("meta[name='description']", visible: false)[:content]
       og_image = page.find("meta[property='og:image']", visible: false)[:content]
-      canonical_url = page.find("link[rel='canonical']", visible: false)[:content]
+      canonical_url = page.find("link[rel='canonical']", visible: false)[:href]
       title = page.find("title", visible: false).native.text
 
       assert_match "Custom excerpt", description
@@ -494,6 +497,49 @@ class SystemTest < SystemTestCase
       end
     end
 
+    def test_video_only_loads_the_player_when_played
+      visit_post "post_with_video"
+
+      placeholder = Nokogiri::HTML(page.find("iframe")[:srcdoc])
+      assert_equal "https://www.youtube.com/embed/123?rel=0&autoplay=1", placeholder.at("a")[:href]
+    end
+
+    def test_code_blocks_are_styled_before_they_are_highlighted
+      visit_post "post_with_code"
+
+      assert_selector "pre.language-ruby.line-numbers[tabindex='0'] > code.language-ruby", text: 'puts "<b>Hello</b>"'
+      assert_selector "script[src='/assets/js/prism.js']", visible: false
+      assert_selector "script[src='/assets/js/highlight.js']", visible: false
+    end
+
+    def test_code_blocks_are_highlighted_without_changing_height
+      visit "/fixtures/post_with_code.html"
+
+      assert_selector "pre .token.string"
+      heights = page.evaluate_script(<<~JS)
+        (() => {
+          const pre = document.querySelector("pre");
+          const highlighted = pre.offsetHeight;
+          const code = pre.querySelector("code");
+          code.textContent = code.textContent;
+          return [pre.offsetHeight, highlighted];
+        })()
+      JS
+      assert_equal(*heights)
+    end
+
+    def test_pages_without_code_do_not_load_prism
+      visit_post "post_with_video"
+
+      assert_no_selector "script", visible: false
+    end
+
+    def test_images_have_dimensions
+      visit "/worcester-turtle-boy-t-shirt.html"
+
+      assert_selector "main img[width='1374'][height='1294']"
+    end
+
     def test_no_resources
       visit_post "post_with_video"
 
@@ -556,7 +602,7 @@ class SystemTest < SystemTestCase
 
     def test_post_redirect
       visit_post "post_with_redirect"
-      canonical_url = page.find("link[rel='canonical']", visible: false)[:content]
+      canonical_url = page.find("link[rel='canonical']", visible: false)[:href]
 
       assert_selector "meta[http-equiv='refresh'][content='0;url=http://external.com']", visible: false
       assert_equal "http://external.com", canonical_url
@@ -646,6 +692,9 @@ class AccessibilityTest < SystemTestCase
 
     while (path = pages.pop)
       browser.visit path
+      # Code is highlighted as it scrolls into view, or all at once for printing.
+      # Without this, the colors further down the page wouldn't be audited.
+      browser.execute_script("dispatchEvent(new Event('beforeprint'))")
 
       SCREENS.each do |screen, (width, height)|
         browser.driver.browser.execute_cdp(

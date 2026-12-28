@@ -31,7 +31,7 @@ title of the page.
 ### 🔗 Linking to External Posts
 
 Sometimes I write for other blogs, but I want to share my work on my personal
-website. In theses cases I simply add a `canonical_url` key to the front matter
+website. In these cases I simply add a `canonical_url` key to the front matter
 of a blank post.
 
 ```yml
@@ -56,12 +56,30 @@ bundle exec rake
 ### CI
 
 GitHub Actions runs `scripts/check.sh`, which lints Ruby, Prettier formatting and
-Markdown, then builds the site and runs the test suite. Run it locally before
-opening a pull request.
+Markdown, builds the site, runs the test suite and checks Lighthouse scores. Run
+it locally before opening a pull request.
 
 ```sh
 bash scripts/check.sh
 ```
+
+### Lighthouse
+
+Every page has to score 100 for Performance, Accessibility, Best Practices and
+SEO. `scripts/check.sh` checks this last, using the site that it built. Posts that
+redirect to another site are skipped.
+
+```sh
+bash scripts/lighthouse.sh                    # Every page
+bash scripts/lighthouse.sh /contact /blog     # Only these pages
+```
+
+A page that scores below 100 is measured up to three times, because Performance
+varies between runs. Set `LIGHTHOUSE_REPORTS` to a folder to keep the full
+reports, which open in the [Lighthouse viewer][4].
+
+A few old posts have a screenshot too small to look sharp on a phone. They are
+listed in `scripts/lighthouse/run.mjs` and are only allowed to fail that one audit.
 
 ## 🧼 Linting
 
@@ -74,6 +92,21 @@ which is what CI does. Files listed in `.prettierignore` are skipped.
 There's also a pre-commit hook via `./husky/pre-commit` that will lint any files
 that were just committed.
 
+### Spelling
+
+Run `yarn cspell .` to check the spelling in every file, or
+`yarn cspell path/to/file` to check one. Code blocks, inline code and URLs in
+Markdown files are skipped. It only knows words, not grammar, so it won't notice
+"a" where "an" should be.
+
+cspell needs Node 20.18 or later. It's an optional dependency, so that `yarn
+install` skips it on an older Node instead of failing and blocking a deploy.
+
+If it flags a word that's right, such as a name or a technical term:
+
+- Add it to `.cspell-words.txt` to allow it everywhere.
+- Add it under `overrides` in `.cspell.config.yaml` to allow it in one file.
+
 ### Standard
 
 Run `bundle exec standardrb --fix` to fix any Ruby violations. This is currently
@@ -81,7 +114,7 @@ run as part of CI.
 
 ### Biome
 
-[Biome][4] lints the SCSS in `_sass`. Prettier still formats it.
+[Biome][5] lints the SCSS in `_sass`. Prettier still formats it.
 
 ```sh
 yarn biome lint --error-on-warnings
@@ -124,4 +157,5 @@ Chrome.app/Contents/MacOS/Google Chrome
 [1]: https://github.com/stevepolitodesign/personal_website/commit/9d07b67204edbade29e6107da865905e6a504a13
 [2]: https://github.com/stevepolitodesign/personal_website/commit/4f8fa9cac62ae8c374d92cdbf21805eeef4da6d9
 [3]: https://github.com/stevepolitodesign/personal_website/commit/c7d43db794c9ef95e9c69a7127df438d296d3c8f
-[4]: https://biomejs.dev/
+[4]: https://googlechrome.github.io/lighthouse/viewer/
+[5]: https://biomejs.dev/

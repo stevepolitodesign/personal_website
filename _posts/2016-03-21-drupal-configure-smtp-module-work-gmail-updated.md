@@ -58,8 +58,8 @@ At this point, there have been many great tutorials written about configuring Dr
 
 ## Update Gmail Account Settings
 
-1. Login to your Gmail account at [https://myaccount.google.com/](https://myaccount.google.com/)
-2. On the account homepage, click **Sign-in & security** or navigate to [https://myaccount.google.com/security](https://myaccount.google.com/security)
+1. Log in to your Gmail account on the [Google Account page](https://myaccount.google.com/)
+2. On the account homepage, click **Sign-in & security** or navigate to the [Google Account security page](https://myaccount.google.com/security)
 
    ![](/assets/images/posts/drupal-configure-smtp-module-work-gmail-updated/Screen-Shot-2016-03-21-at-7.48.41-AM.png)
 
@@ -67,7 +67,7 @@ At this point, there have been many great tutorials written about configuring Dr
 
    ![](/assets/images/posts/drupal-configure-smtp-module-work-gmail-updated/Screen-Shot-2016-03-21-at-7.51.35-AM.png)
 
-4. Now navigate to [https://accounts.google.com/DisplayUnlockCaptcha](https://accounts.google.com/DisplayUnlockCaptcha) and click **Continue**
+4. Now navigate to the [Display Unlock Captcha page](https://accounts.google.com/DisplayUnlockCaptcha) and click **Continue**
 
    ![](/assets/images/posts/drupal-configure-smtp-module-work-gmail-updated/Screen-Shot-2016-03-21-at-7.53.40-AM.png)
 

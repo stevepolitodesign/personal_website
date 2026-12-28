@@ -38,7 +38,7 @@ This module does exactly that. Instead of having to save your node, then manuall
 
 > _Linkit_ provides an **easy interface for internal and external linking** with editors and fields by using an **autocomplete field**.
 
-Until I knew this module existed, I would have to manually link internal pages. This caused a lot of issues for both me, and my clients. For starters, if I updated the title of a node I was linking to, the link would then break because the path changed. Also, clients didn't understand the concept of relative linking (and shouldn't have to.) So, they would use an absolute link to reference a in internal page. This would cause huge problems if the domain were to change, or if the site migrated. Luckily, Linkit takes care of these issues. All you need to do is just search for content on your site and save.
+Until I knew this module existed, I would have to manually link internal pages. This caused a lot of issues for both me, and my clients. For starters, if I updated the title of a node I was linking to, the link would then break because the path changed. Also, clients didn't understand the concept of relative linking (and shouldn't have to.) So, they would use an absolute link to reference an internal page. This would cause huge problems if the domain were to change, or if the site migrated. Luckily, Linkit takes care of these issues. All you need to do is just search for content on your site and save.
 
 ## Field as Block
 

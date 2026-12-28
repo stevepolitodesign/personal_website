@@ -72,11 +72,11 @@ Below is what we will be creating.
    | -------------------- | --------- | --------------- | ---------- |
    | Normal menu item     | Events    | Leave Blank     | Navigation |
 
-8. Under **Format** change the format from **Calendar** to **Unformatted list.** Make sure to to select **This page (override).**
+8. Under **Format** change the format from **Calendar** to **Unformatted list.** Make sure to select **This page (override).**
 
    ![](/assets/images/posts/create-list-tab-drupal-calendar/1.9.png)
 
-9. Under **Format** show **fields.** Make sure to to select **This page (override).**
+9. Under **Format** show **fields.** Make sure to select **This page (override).**
 
    ![](/assets/images/posts/create-list-tab-drupal-calendar/1.10.png)
 

@@ -169,7 +169,7 @@ Now that we have a base, we can import Bootstrap as our framework of choice. Sin
 
 10. Now that we have a file for Parcel to bundle, we need to load that file into our project. Open up `_includes/shared/footer.njk` we created earlier and add the following:
 
-    - I am getting this from [Parcel's Bootsrap Recipe.](https://parceljs.org/recipes.html#importing-bootstrap-with-precompiled-styles)
+    - I am getting this from [Parcel's Bootstrap Recipe.](https://parceljs.org/recipes.html#importing-bootstrap-with-precompiled-styles)
 
     ```html
     <script src="./assets/main.js"></script>

@@ -92,7 +92,7 @@ end
 
 ## Step 3: Prevent Duplicate SearchEntry Records
 
-1. Add a uniquness scope to the SearchEntry model.
+1. Add a uniqueness scope to the SearchEntry model.
 
 ```ruby
 # app/models/search_entry.rb

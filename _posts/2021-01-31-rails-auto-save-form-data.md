@@ -75,7 +75,7 @@ Next we'll want to save the form data to `localStorage` each time the form is up
      }
 
      getFormData() {
-       // Construct a set of of key/value pairs representing form fields and their values.
+       // Construct a set of key/value pairs representing form fields and their values.
        // https://developer.mozilla.org/en-US/docs/Web/API/FormData
        const form = new FormData(this.formTarget);
        let data = [];
@@ -141,7 +141,7 @@ Now that we're saving data into `localStorage` we need to populate the form with
       }
     
       getFormData() {
-        // Construct a set of of key/value pairs representing form fields and their values.
+        // Construct a set of key/value pairs representing form fields and their values.
         // https://developer.mozilla.org/en-US/docs/Web/API/FormData
         const form = new FormData(this.formTarget);
         let data = [];
@@ -220,7 +220,7 @@ Finally, we'll want to clear the form data from `localStorage` once the form sub
       }
     
       getFormData() {
-        // Construct a set of of key/value pairs representing form fields and their values.
+        // Construct a set of key/value pairs representing form fields and their values.
         // https://developer.mozilla.org/en-US/docs/Web/API/FormData
         const form = new FormData(this.formTarget);
         let data = [];

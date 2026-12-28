@@ -24,7 +24,7 @@ Memcached is described as a...
 
 ## Backup Your Server
 
-Full disclosure, I'm not a server guy. I know basic server configuration settings, and how to navigate the server through the command line. The next steps worked for me, but becuase I'm not a server expert, I recommend you make a full backup of your server before you continue on with this tutorial.
+Full disclosure, I'm not a server guy. I know basic server configuration settings, and how to navigate the server through the command line. The next steps worked for me, but because I'm not a server expert, I recommend you make a full backup of your server before you continue on with this tutorial.
 
 ## Install Memcached on a Media Temple DV Server
 
