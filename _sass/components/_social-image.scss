@@ -1,0 +1,28 @@
+// The Open Graph image. lib/jekyll_screenshot.rb takes a screenshot of it.
+.social-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 800px;
+  height: 400px;
+  padding: $space-3 $space-5;
+  overflow: hidden;
+  background-color: $color-accent;
+}
+
+.social-image__title {
+  margin: 0;
+  color: $color-on-accent;
+}
+
+.social-image__footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: $space-3 $space-5;
+}
+
+.social-image__site {
+  color: $color-on-accent;
+}

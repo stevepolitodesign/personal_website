@@ -9,6 +9,13 @@ $color-border: #dee2e6;
 $color-link: #084298;
 $color-link-hover: #0a58ca;
 
+$color-accent: #dc3545;
+$color-accent-hover: #bb2d3b;
+$color-accent-active: #b02a37;
+$color-accent-dark: #842029;
+$color-accent-focus: rgba(225, 83, 97, 0.5);
+$color-on-accent: #ffffff;
+
 $color-code-text: $color-page;
 $color-code-background: $color-heading;
 
@@ -45,4 +52,11 @@ $space-3: 1rem;
 $space-4: 1.5rem;
 $space-5: 3rem;
 
+// Half the space between columns, and the space at the edges of the page
+$gutter: 0.75rem;
+
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
 $breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;

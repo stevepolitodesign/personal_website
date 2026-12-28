@@ -1,0 +1,15 @@
+.page-title {
+  margin-bottom: $space-4;
+  overflow: hidden;
+  background-color: $color-accent;
+}
+
+.page-title__inner {
+  padding-top: $space-5;
+  padding-bottom: $space-5;
+}
+
+.page-title__heading {
+  margin: 0;
+  color: $color-on-accent;
+}

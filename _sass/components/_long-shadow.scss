@@ -1,0 +1,4 @@
+// The slanted shadow behind white text. Its parent needs overflow: hidden.
+.long-shadow {
+  @include long-shadow(text, $color-accent-dark, 400, false, false, left);
+}

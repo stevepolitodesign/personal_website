@@ -10,18 +10,10 @@
     {{ page.styles }}
   </style>
   <body>
-    <div
-      id="open-graph"
-      style="width:800px;height:400px;"
-      class="
-        bg-red-500
-        overflow-hidden d-flex px-5 py-3 align-items-center justify-content-center
-        position-relative
-      "
-    >
-      <h1 class="m-0 long-shadow text-white">{{ page.title }}</h1>
-      <div class="position-absolute bottom-0 start-0 px-5 py-3">
-        <span class="text-white long-shadow">stevepolito.design</span>
+    <div id="open-graph" class="social-image">
+      <h1 class="social-image__title long-shadow">{{ page.title }}</h1>
+      <div class="social-image__footer">
+        <span class="social-image__site long-shadow">stevepolito.design</span>
       </div>
     </div>
   </body>
