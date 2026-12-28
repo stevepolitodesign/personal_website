@@ -1,0 +1,10 @@
+// Level is a key of $heading-sizes
+@mixin heading-size($level) {
+  $sizes: map-get($heading-sizes, $level);
+
+  font-size: nth($sizes, 1);
+
+  @media (min-width: $breakpoint-xl) {
+    font-size: nth($sizes, 2);
+  }
+}

@@ -1,0 +1,39 @@
+table {
+  width: 100%;
+  margin-bottom: 1rem;
+  caption-side: bottom;
+  border-collapse: collapse;
+  // On phones, wide tables overflow their white card onto the darker page
+  color: $color-heading;
+  vertical-align: top;
+  border-color: $color-border;
+}
+
+th {
+  text-align: left;
+}
+
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th {
+  border-color: inherit;
+  border-style: solid;
+  border-width: 0;
+}
+
+thead {
+  vertical-align: bottom;
+}
+
+tbody {
+  vertical-align: inherit;
+}
+
+td,
+th {
+  padding: $space-2;
+  border-bottom-width: 1px;
+}
