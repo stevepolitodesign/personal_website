@@ -1,0 +1,40 @@
+.site-header {
+  padding-top: $space-4;
+  padding-bottom: $space-4;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__logo {
+  display: block;
+  background-color: $color-surface;
+}
+
+.site-header__logo-image {
+  height: 3rem;
+}
+
+.site-header__nav {
+  display: flex;
+  flex-direction: row;
+  gap: $space-3;
+  align-items: center;
+  align-self: stretch;
+}
+
+.site-header__button {
+  overflow: hidden;
+}
+
+.site-header__icon-link {
+  color: $color-accent;
+
+  &:hover,
+  &:focus {
+    color: $color-accent-active;
+  }
+}

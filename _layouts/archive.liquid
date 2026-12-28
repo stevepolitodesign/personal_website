@@ -6,13 +6,13 @@
     <main>
       {% include page_title.liquid %}
       <div class="container">
-        <div class="row">
+        <div class="page-layout">
           <section
             role="region"
             aria-labelledby="latest-posts"
-            class="vstack gap-4 col col-sm-8"
+            class="page-layout__main stack"
           >
-            <h2 id="latest-posts" class="border-bottom border-gray-100">Latest Posts</h2>
+            <h2 id="latest-posts" class="section-title">Latest Posts</h2>
             {% for post in page.posts %}
               {% capture title %} {{ post.title }} {% endcapture %}
               {% capture excerpt %} {{ post.excerpt }} {% endcapture %}
@@ -21,7 +21,7 @@
               {% include article.liquid title=title excerpt=excerpt url=url canonical_url=canonical_url %}
             {% endfor %}
           </section>
-          <aside class="col col-sm-4 vstack gap-4">
+          <aside class="page-layout__sidebar stack">
             {% include archives.liquid %}
           </aside>
         </div>

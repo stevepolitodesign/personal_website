@@ -6,8 +6,8 @@
     <main>
       {% include page_title.liquid %}
       <div class="container">
-        <div class="row mb-4">
-          <section class="vstack gap-4 col col-sm-8">
+        <div class="page-layout page-layout--spaced">
+          <section class="page-layout__main stack">
             <div class="card bg-white">
               <div class="card-body">
                 {% if page.canonical_url %}
@@ -56,7 +56,7 @@
               {% endif %}
             </div>
           </section>
-          <aside class="vstack gap-4 col col-sm-4">
+          <aside class="page-layout__sidebar stack">
             {% if page.resources != null %}
               {% include resources.liquid %}
             {% endif %}
