@@ -15,32 +15,24 @@
 @import "base/typography";
 @import "base/tables";
 
-// The only two classes the templates use from Bootstrap's type styles
-.h4 {
-  @extend h4;
-}
-
-.list-unstyled {
-  padding-left: 0;
-  list-style: none;
-}
-
 @import "../node_modules/bootstrap/scss/utilities";
 @import "../node_modules/bootstrap/scss/grid";
 @import "../node_modules/bootstrap/scss/helpers";
-@import "../node_modules/bootstrap/scss/card";
 @import "../node_modules/bootstrap/scss/buttons";
-@import "../node_modules/bootstrap/scss/pagination";
 @import "../node_modules/bootstrap/scss/forms";
 @import "../node_modules/bootstrap/scss/utilities/api";
 
 @import "components/button";
+@import "components/card";
 @import "components/container";
 @import "components/long-shadow";
 @import "components/page-layout";
 @import "components/page-title";
+@import "components/post-navigation";
+@import "components/read-more";
 @import "components/section-title";
 @import "components/site-header";
 @import "components/social-image";
 @import "components/stack";
 @import "components/view-all";
+@import "components/visually-hidden";

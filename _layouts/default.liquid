@@ -8,8 +8,8 @@
       <div class="container">
         <div class="page-layout page-layout--spaced">
           <section class="page-layout__main stack">
-            <div class="card bg-white">
-              <div class="card-body">
+            <div class="card">
+              <div class="card__body">
                 {% if page.canonical_url %}
                   <p>
                     You are being redirected to
@@ -21,15 +21,13 @@
                 {{ content }}
               </div>
               {% if page.previous.url or page.next.url %}
-                <div class="card-footer">
+                <div class="card__footer">
                   <nav aria-label="Post navigation">
-                    <ul
-                      class="pagination pagination-sm justify-content-between mb-0"
-                    >
+                    <ul class="post-navigation">
                       {% if page.previous.url %}
-                        <li class="page-item">
+                        <li class="post-navigation__item">
                           <a
-                            class="page-link border-0 bg-transparent"
+                            class="post-navigation__link"
                             aria-label="Previous"
                             href="{{page.previous.url}}"
                           >
@@ -39,9 +37,9 @@
                         </li>
                       {% endif %}
                       {% if page.next.url %}
-                        <li class="page-item">
+                        <li class="post-navigation__item">
                           <a
-                            class="page-link border-0 bg-transparent"
+                            class="post-navigation__link"
                             aria-label="Next"
                             href="{{page.next.url}}"
                           >

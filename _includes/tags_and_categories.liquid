@@ -1,8 +1,8 @@
-<div class="card bg-white">
-  <div class="card-body">
+<div class="card">
+  <div class="card__body">
     {% if page.categories.size > 0 %}
-      <p class="card-title h4">Categories</p>
-      <ul class="list-unstyled card-text">
+      <p class="card__title">Categories</p>
+      <ul class="card__list">
         {% assign categories = page.categories | sort %}
         {% for category in categories %}
           <li>
@@ -12,8 +12,8 @@
       </ul>
     {% endif %}
     {% if page.tags.size > 0 %}
-      <p class="card-title h4">Tags</p>
-      <ul class="list-unstyled card-text">
+      <p class="card__title">Tags</p>
+      <ul class="card__list">
         {% assign tags = page.tags | sort %}
         {% for tag in tags %}
           <li>

@@ -3,11 +3,13 @@
 $color-page: #e9ecef;
 $color-surface: #ffffff;
 $color-text: #6c757d;
+$color-surface-shaded: rgba($color-text, 0.03);
 $color-heading: #495057;
 $color-border: #dee2e6;
 
 $color-link: #084298;
 $color-link-hover: #0a58ca;
+$color-focus: rgba(13, 110, 253, 0.25);
 
 $color-accent: #dc3545;
 $color-accent-hover: #bb2d3b;
