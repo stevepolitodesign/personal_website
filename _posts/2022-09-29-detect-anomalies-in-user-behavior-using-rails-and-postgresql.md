@@ -29,7 +29,7 @@ ActiveRecord::Base.connection.exec_query(
 # => [{"total_sign_ups"=>99, "date"=>"2022-07-15"}, ...]
 ```
 
-<aside class="info" role="note">
+<aside role="note">
 💡 You’ll note that we need to <a href="https://www.postgresql.org/docs/14/sql-expressions.html#SQL-SYNTAX-TYPE-CASTS">type cast</a> the <strong>created_at</strong> column from a <strong>datetime</strong> to a <strong>date</strong>. Otherwise, users will be grouped by the exact second they were created.
 </aside>
 

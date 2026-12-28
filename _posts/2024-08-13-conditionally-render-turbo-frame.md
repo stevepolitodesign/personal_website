@@ -239,7 +239,7 @@ but with a query string of `?variant=inline`.
 This means that when the request is made, we'll have the additional context
 about how we want to render this response.
 
-<aside class="info" role="note">
+<aside role="note">
  Note that we can call our parameter anything we want. It does not need to be
 <code>variant</code>.
 </aside>

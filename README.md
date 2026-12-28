@@ -129,6 +129,10 @@ Files in `_sass/components` have stricter rules, and the custom ones are in
 - Colors come from variables.
 - No `@extend`, `!important`, IDs or element selectors.
 
+Element styles, colors, type and spacing are in `_sass/base`. The tests fail if a
+page uses a class that isn't in `_sass/components`, so there are no utility
+classes. Use a layout component such as `stack` instead.
+
 ### Markdown
 
 Run `./bin/mdl path/to/markdown/file` to lint a specific file or files if using

@@ -57,7 +57,7 @@ The first thing we'll want to do is install the [scenic][] gem. Although this is
 not required to create a [database view][] in Rails, it improves the developer
 experience.
 
-<aside class="info" role="note">
+<aside role="note">
     If you want to learn more about scenic, we have an <a
 href="https://thoughtbot.com/upcase/videos/database-views-with-scenic">Upcase
 tutorial</a> you might enjoy.
