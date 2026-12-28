@@ -30,7 +30,7 @@ Luckily, there are two Drupal modules that make linking to content easy, and con
 
 ## CKEditor Link Tutorial
 
-If you're using a WYSIWYG editor, then [CKEditor Link](https://www.drupal.org/project/ckeditor_link) is a must have. It links to the internal Drupal path (ex. /node/1) of each piece of content, rather than the the Pathauto path. It also has a nifty auto complete feature that makes finding the content easy.
+If you're using a WYSIWYG editor, then [CKEditor Link](https://www.drupal.org/project/ckeditor_link) is a must have. It links to the internal Drupal path (ex. /node/1) of each piece of content, rather than the Pathauto path. It also has a nifty auto complete feature that makes finding the content easy.
 
 First, you will need to have a WYSIWYG editor installed. I prefer using [WYSIWYG](https://www.drupal.org/project/wysiwyg) with [CKEditor](http://ckeditor.com/). Then, install [CKEditor Link](https://www.drupal.org/project/ckeditor_link).
 

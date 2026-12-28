@@ -267,7 +267,7 @@ http://localhost:3000/mailer_subscription_unsubcribes/abc123...?mailer=Marketing
 >
 > - We create an endpoint that will automatically unsubscribe a user from a particular mailer. This is a little unconventional since we're creating a record on a GET request (instead of a POST request). We're forced to do this because a user will be clicking a link from an email to unsubscribe. If emails supported forms, we could create a POST request.
 > - We add a button on that page that will allow the user to resubscribe to the mailer. Note that we don't redirect back to the `show` action because that would end up unsubscribing the user from the mailer again.
-> - We find the user through their GlobalID in the URL which makes the URLs difficult to discover. Otherwise the URL would just accept the user's ID which is much easier to guess. This will prevent a bad actor from from unsubscribing a user from a mailer.
+> - We find the user through their GlobalID in the URL which makes the URLs difficult to discover. Otherwise the URL would just accept the user's ID which is much easier to guess. This will prevent a bad actor from unsubscribing a user from a mailer.
 
 ## Step 4: Build a Page for User to Update Their Email Preferences
 
@@ -425,7 +425,7 @@ http://localhost:3000/mailer_subscriptions
    >
    > - We add several [action mailer callbacks](https://guides.rubyonrails.org/action_mailer_basics.html#action-mailer-callbacks) to the `ApplicationMailer` in order for this logic to be shared across all mailers.
    > - We call `prevent_delivery_if_recipient_opted_out` which will conditionally prevent the mailer from being sent if the user is not subscribed to that mailer. This is accomplished by setting `mail.perform_deliveries` to `true` or `false` based on the return value of `@user.subscribed_to_mailer? self.class.to_s`. Note that calling `self.class.to_s` will return the name of the mailer (i.e. MarketingMailer).
-   > - We call `@user.to_sgid.to_s` to ensure the the URL is unique and does not contain the user's id. Otherwise a bad actor could unsubscribe any user from a mailer.
+   > - We call `@user.to_sgid.to_s` to ensure the URL is unique and does not contain the user's id. Otherwise a bad actor could unsubscribe any user from a mailer.
    > - We conditionally call these callbacks with `should_unsubscribe?` to ensures we've passed a user to the mailer.
 
 1. Conditionally render unsubscribe links in mailer layouts.

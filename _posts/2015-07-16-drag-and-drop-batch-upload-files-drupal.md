@@ -79,7 +79,7 @@ Now navigate the edit tab for that field **admin/structure/types/manage/article/
 
 ![](/assets/images/posts/drag-and-drop-batch-upload-files-drupal/Screen-Shot-2015-07-15-at-7.14.21-PM.png)
 
-Navigate back to the edit page **dmin/structure/types/manage/article/fields/field_image**. Under **DRAG & DROP UPLOAD SETTINGS** make sure **Show Browse button** and **Allow multiupload** are checked off. Click save.
+Navigate back to the edit page **admin/structure/types/manage/article/fields/field_image**. Under **DRAG & DROP UPLOAD SETTINGS** make sure **Show Browse button** and **Allow multiupload** are checked off. Click save.
 
 ![](/assets/images/posts/drag-and-drop-batch-upload-files-drupal/Screen-Shot-2015-07-15-at-7.14.09-PM.png)
 

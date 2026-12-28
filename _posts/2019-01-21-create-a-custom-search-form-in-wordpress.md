@@ -86,7 +86,7 @@ What's happening here? The **query_vars** filter allows you to register new cust
 
 ## 2. Override The Archive Query Served By WordPress
 
-In my example, we are going to add a search form to the **archive** of a **custom post type**. I'm doing this because I personally thinks its a cleaner solution because...
+In my example, we are going to add a search form to the **archive** of a **custom post type**. I'm doing this because I personally think it's a cleaner solution because...
 
 1. By default, WordPress automatically generates an archive page.
 1. The URL structure is clean. In my example, the archive url is **/movie/**. That means that when I append the URL, it will look like this **/movie/?rating=3**
@@ -438,7 +438,7 @@ get_query_var("director_id", false)
 
 Go ahead and make a search. You should see the **custom query_vars** appended to the URL.
 
-![url with custom custom query_vars](/assets/images/posts/create-a-custom-search-form-in-wordpress/3.1.png)
+![url with custom query_vars](/assets/images/posts/create-a-custom-search-form-in-wordpress/3.1.png)
 
 ![search form that sets custom query_vars](/assets/images/posts/create-a-custom-search-form-in-wordpress/3.2.png)
 
@@ -446,7 +446,7 @@ It's important to note that I updated the markup for my loop to be in a table fo
 
 > Pro Tip: Add `<?php global $wp_query; print_r($wp_query); ?>` to the page in order to inspect a the actual query. This is helpful when debugging.
 
-![inspecting a Wordress query](/assets/images/posts/create-a-custom-search-form-in-wordpress/3.3.png)
+![inspecting a WordPress query](/assets/images/posts/create-a-custom-search-form-in-wordpress/3.3.png)
 
 ## TL;DR
 

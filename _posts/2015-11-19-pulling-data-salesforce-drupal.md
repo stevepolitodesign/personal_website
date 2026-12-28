@@ -39,7 +39,7 @@ In order to connect your local Drupal install with your Salesforce account, you'
 
 In order to authenticate your Salesforce account with Drupal, you need to create a connected app in Salesforce. Follow these steps to create a connected app, and authenticate Salesforce with Drupal.
 
-1. Login to your Salesforce account on the [Salesforce login page](https://login.salesforce.com/)
+1. Log in to your Salesforce account on the [Salesforce login page](https://login.salesforce.com/)
 2. Under **Build** Click **Create \> Apps**
 3. Then under **Connected Apps** click **New**
    ![](/assets/images/posts/pulling-data-salesforce-drupal/connected-app.gif)\*\*

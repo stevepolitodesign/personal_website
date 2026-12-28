@@ -58,7 +58,7 @@ I know many existing tutorials explain how to install Bootstrap 4 on a Rails 6 a
 
    Next, I renamed `app/assets/stylesheets/application.css` to `app/assets/stylesheets/application.scss`, and imported the styles into that file. That worked, but it meant that the Asset Pipeline was responsible for my styles. This isn't necessarily a bad thing, but I wanted Webpacker to be responsible for all of my front-end code.
 
-   Also, by using a `.scss` file, you can easily [override Bootstrap's default variales](https://getbootstrap.com/docs/4.5/getting-started/theming/#variable-defaults)
+   Also, by using a `.scss` file, you can easily [override Bootstrap's default variables](https://getbootstrap.com/docs/4.5/getting-started/theming/#variable-defaults)
 
 4. `mkdir app/javascript/`
 5. `touch app/javascript/stylesheets/application.scss`

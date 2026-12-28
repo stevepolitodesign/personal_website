@@ -236,7 +236,7 @@ If you navigate to `http://localhost:3000/lazy_load/users` you should see that t
 
 If you open the network tab you will see that the server responded with raw HTML without a layout.
 
-![Newtork response](/assets/images/posts/lazy-load-content-in-rails-from-scratch/network_response.png)
+![Network response](/assets/images/posts/lazy-load-content-in-rails-from-scratch/network_response.png)
 
 ### Step 2: Build a Stimulus Controller
 

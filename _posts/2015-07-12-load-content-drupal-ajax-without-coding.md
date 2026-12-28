@@ -37,7 +37,7 @@ The **Valid jQuery Classes/IDs to trigger TB Modal via Ajax (One per line)** fie
 
 The **A valid jQuery ID where AJAX callback will be rendered** field is where you define an ID that will be used on an element to display the node content. You can only define one ID, so we will use the default `#jquery_ajax_load_target`.
 
-I kept **Check if you want link to act as toggle buttom** and **Check if you want link to use jQuery show and hide effects** checked be default, but these are not crucial to loading content via AJAX.
+I kept **Check if you want link to act as toggle button** and **Check if you want link to use jQuery show and hide effects** checked be default, but these are not crucial to loading content via AJAX.
 
 Now navigate to a content type configuration page **(admin/structure/types)**, and click **mange display** next to the content type(s) you wish to load via AJAX.
 

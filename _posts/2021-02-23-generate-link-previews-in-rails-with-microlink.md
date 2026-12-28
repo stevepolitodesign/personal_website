@@ -176,7 +176,7 @@ In this tutorial I'll show you how to leverage the Microlink API to generate lin
 
    ```erb
    <%= form_with(model: link, data: { controller: "microlink" }) do |form| %>
-     <%# ℹ️ Render the preview parial %>
+     <%# ℹ️ Render the preview partial %>
      <%= render "preview" %>
    <% end %>
    ```
@@ -189,7 +189,7 @@ In this tutorial I'll show you how to leverage the Microlink API to generate lin
      <strong>Url:</strong>
      <%= @link.url %>
    </p>
-   <%# ℹ️ Render the preview parial %>
+   <%# ℹ️ Render the preview partial %>
    <%= link_to @link.url, target: "_blank" do %>
      <%= render "preview" %>
    <% end %>

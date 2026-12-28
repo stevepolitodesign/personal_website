@@ -67,10 +67,10 @@ end
    >
    > When we hit this endpoint we return the form partial as response from the server. The form partial already handles the logic needed to render errors.
    >
-   > - We have access to `post_params` becuase we inherit from `PostsController`
+   > - We have access to `post_params` because we inherit from `PostsController`
    > - We call [assign_attributes](https://api.rubyonrails.org/classes/ActiveModel/AttributeAssignment.html#method-i-assign_attributes) in the `update` action because we don't actually want to update the record in the database. We just want to update the record in memory so that we can have it validated.
    > - We call `@post.valid?` and `@post.validate` in the `update` and `create` actions respectively to ensure any validation errors get sent to the partial.
-   > - We respond `text` and not `json` because we would need to format the response with a `key` to hold the markup. This way is easier. We pass `formats: [:html]` to ensure the correct partial is rendered. Othwerwise Rails would look for `_form.text.erb`.
+   > - We respond `text` and not `json` because we would need to format the response with a `key` to hold the markup. This way is easier. We pass `formats: [:html]` to ensure the correct partial is rendered. Otherwise Rails would look for `_form.text.erb`.
 
 3. Create a namespaced route for the endpoints.
 
@@ -87,7 +87,7 @@ end
 
 > **What's Going On?**
 >
-> We don't have to namespace this controller and route, but it keeps things organized. This will make it easier to create additional enpoints for other forms. There's probably an opportunity to use metaprogramming and concerns, but for now this works.
+> We don't have to namespace this controller and route, but it keeps things organized. This will make it easier to create additional endpoints for other forms. There's probably an opportunity to use metaprogramming and concerns, but for now this works.
 
 ## Step 4: Create Stimulus Controller
 
@@ -120,10 +120,10 @@ end
    > This Stimulus Controller simply hits the endpoint we created and updates the DOM with the response.
    >
    > - We import `Rails` in order to use `Rails.ajax`
-   > - We set the `url` to the value we will pass to `data-form-validation-url-value` keepig thing flexible.
-   > - We set the `type` to `POST` to ensure we're always make a `POST` request to the endpoint.
-   > - We set the `data` to `new FormData(this.formTarget)` wich simply takes all the values from the form.
-   >   - Note that this includes the hidden [method](https://guides.rubyonrails.org/form_helpers.html#how-do-forms-with-patch-put-or-delete-methods-work-questionmark) input which will account for `PATCH` requsts. This is why we need to have `create` and `update` actions on our controller.
+   > - We set the `url` to the value we will pass to `data-form-validation-url-value` keeping things flexible.
+   > - We set the `type` to `POST` to ensure we always make a `POST` request to the endpoint.
+   > - We set the `data` to `new FormData(this.formTarget)` which simply takes all the values from the form.
+   >   - Note that this includes the hidden [method](https://guides.rubyonrails.org/form_helpers.html#how-do-forms-with-patch-put-or-delete-methods-work-questionmark) input which will account for `PATCH` requests. This is why we need to have `create` and `update` actions on our controller.
 
 2. Update markup.
 
@@ -225,7 +225,7 @@ export default class extends Controller {
 
 > **What's Going On?**
 >
-> Over server is hit everytime someone types into this form unless we debounce these requests. By debouncing these requests we reduce the load on the server, and also reduce some jank on the form.
+> Our server is hit every time someone types into this form unless we debounce these requests. By debouncing these requests we reduce the load on the server, and also reduce some jank on the form.
 >
 > If you open your browser and navigate to `http://localhost:3000/posts/new` you can inspect the response from the server and see that only one request was made instead of one per keystroke.
 
@@ -282,7 +282,7 @@ export default class extends Controller {
 > **What's Going On?**
 >
 > - We store the focused `input` as a variable by calling `let input = event.target`.
-> - We do this because the form's makrup get's replaced after the request to the server is made. This allows is to still reference the `input` later by calling `input = document.getElementById(input.id);`. There's probably a better way to do this, but it works.
+> - We do this because the form's markup gets replaced after the request to the server is made. This allows us to still reference the `input` later by calling `input = document.getElementById(input.id);`. There's probably a better way to do this, but it works.
 > - We can't just call [focus()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLOrForeignElement/focus) on the `input` because it will place the cursor at the beginning. Fortunately a quick internet search lead me to [this solution](https://css-tricks.com/snippets/javascript/move-cursor-to-end-of-input/).
 > - Note that I added `element.focus();` after `typeof element.selectionStart == "number"`.
 

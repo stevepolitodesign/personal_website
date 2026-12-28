@@ -1,7 +1,7 @@
 ---
 title: "Forestry CMS Blocks Field Demo"
 excerpt:
-  Foresty CMS allows content editors to easily manage a staticly generated site
+  Forestry CMS allows content editors to easily manage a statically generated site
   without needing to know markdown or HTML. This works really well if you’re just
   editing a page with a title and a body, but sometimes you need to offer more
   diversity. Luckily Forestry has a Block Field which allows a content editor to
@@ -28,7 +28,7 @@ date: 2019-11-17
 
 {% youtube "https://www.youtube.com/embed/TToomEilKs8" %}
 
-Foresty CMS allows content editors to easily manage a staticly generated site without needing to know markdown or HTML. This works really well if you're just editing a page with a title and a body, but sometimes you need to offer more diversity. Luckily Forestry has a [Block Field](https://forestry.io/docs/settings/fields/blocks/) which allows a content editor to easily add robust content to a page. The example below shows how we can create a block field that displays highlights anywhere on a page.
+Forestry CMS allows content editors to easily manage a statically generated site without needing to know markdown or HTML. This works really well if you're just editing a page with a title and a body, but sometimes you need to offer more diversity. Luckily Forestry has a [Block Field](https://forestry.io/docs/settings/fields/blocks/) which allows a content editor to easily add robust content to a page. The example below shows how we can create a block field that displays highlights anywhere on a page.
 
 ![forestry block field example](/assets/images/posts/forestry-cms-blocks-field-demo/1.png)
 
@@ -164,7 +164,7 @@ This repository demonstrates how to use Forestry's [Blocks Field](https://forest
 
 ```
 
-You'll also notice a `.forestry/front_matter/templates/highlights.yml` and `.forestry/front_matter/templates/page.yml` files. These were created by Foresty when we created our Front Matter templates. We could have created these files manually, but it's easier to make them with the Forestry GUI.
+You'll also notice a `.forestry/front_matter/templates/highlights.yml` and `.forestry/front_matter/templates/page.yml` files. These were created by Forestry when we created our Front Matter templates. We could have created these files manually, but it's easier to make them with the Forestry GUI.
 
 ```yml
 # .forestry/front_matter/templates/highlights.yml

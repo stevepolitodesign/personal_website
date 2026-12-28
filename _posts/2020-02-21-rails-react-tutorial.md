@@ -237,7 +237,7 @@ Now we need to generate a `User` model. This model will eventually be associated
 
 ### Build a Header
 
-Now we need a way for users to login and out of our application. Don't get too bogged down on these steps, since they have less to do with React, and more to do with styling.
+Now we need a way for users to log in and out of our application. Don't get too bogged down on these steps, since they have less to do with React, and more to do with styling.
 
 1. In a terminal window run `mkdir app/views/shared`.
 2. Then run `touch app/views/shared/_flash.html.erb`.
@@ -359,7 +359,7 @@ Now we need a way for users to login and out of our application. Don't get too b
 
 ### Create Homepage for Authorized Users
 
-Now that we have a way to login and out of our application, let's add a homepage that only authentication users will see. This page will eventually display our React application.
+Now that we have a way to log in and out of our application, let's add a homepage that only authentication users will see. This page will eventually display our React application.
 
 1. Open up `config/routes.rb` and add the following:
 
@@ -925,7 +925,7 @@ Now we need a way to create `TodoItems` with our API.
 
    Since we don't have a front-end yet, there's no way for us to create a new `TodoItem` in the browser. However, we can still test that the `create` action is working by using the developer console.
 
-1. First, [login to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
+1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
 1. Open up the developer console and paste the following and hit enter.
 
@@ -1039,9 +1039,9 @@ Building our `update` action will be similar to the steps to updating our `creat
 
    If the request is `authorized?`, we then try to post the record to the database. If the item successfully saves, we pass the updated `@todo_item` into `app/views/api/v1/todo_items/show.json.jbuilder` and which will return the updated `@todo_item`. Note that we also return a `status` of `ok`. If the `@todo_item` does not save, we render the errors, and return a `status` of `unprocessable_entity`.
 
-   Since we don't have a front-end yet, there's no way for us to update a existing `TodoItem` in the browser. However, we can still test that the `update` action is working by using the developer console.
+   Since we don't have a front-end yet, there's no way for us to update an existing `TodoItem` in the browser. However, we can still test that the `update` action is working by using the developer console.
 
-1. First, [login to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
+1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
 1. Open up the developer console and paste the following and hit enter. Make sure that `http://localhost:3000/api/v1/todo_items/1` exists first.
 
@@ -1138,7 +1138,7 @@ Now all we need to do is update our `destroy` action.
 
    Since we don't have a front-end yet, there's no way for us to destroy an existing `TodoItem` in the browser. However, we can still test that the `destroy` action is working by using the developer console.
 
-1. First, [login to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
+1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
 1. Open up the developer console and paste the following and hit enter. Make sure that `http://localhost:3000/api/v1/todo_items/1` exists first.
 
@@ -1720,7 +1720,7 @@ Since our application requires us to pass a `csrf-token` into the `header` of an
    ```
 
    - First we search for the `meta` tag that contains the `csrf-token` and save it to `csrfToken`.
-   - If the page doesn't contain a `csrf-token`, we stop the function. Otherwise, we see if the the `csrf-token` has a `content` key, and use that value in our `header`.
+   - If the page doesn't contain a `csrf-token`, we stop the function. Otherwise, we see if the `csrf-token` has a `content` key, and use that value in our `header`.
 
 2. Next, open `app/javascript/packs/components/TodoForm.jsx` and add the following.
 
@@ -1813,7 +1813,7 @@ Now that we're able to add `TodoItems`, let's create the ability to have them re
    - Then we bind `handleDestroy` in order for the keyword `this` to work when called in the Delete `button`.
    - We store the API endpoint of the `TodoItem` in `this.path` within the `constructor` function. This will be helpful later when we need to update our `TodoItems`.
    - We create a `handleDestroy` method that sends a `delete` request to the API. If the request is successful, then we render the `TodoItems`. Note that we need to add the `getTodoItems` `prop` to our component.
-   - To avoid the user accidently deleting a `TodoItem`, we add a confirmation message first.
+   - To avoid the user accidentally deleting a `TodoItem`, we add a confirmation message first.
    - Finally, we require that the `getTodoItems` prop is set. Note that we still need to do this.
 
 2. Next, open `app/javascript/packs/components/TodoApp.jsx` and add the following.
@@ -1938,7 +1938,7 @@ Now that we're able to create and destroy `TodoItems`, let's add the ability to 
    </pre>
 
    - First, we bind `handleChange` and `updateTodoItem` in order for the keyword `this` to work in any callbacks.
-   - Then we create a [ref](https://reactjs.org/docs/refs-and-the-dom.html#creating-refs) to the inout and checkbox field via `this.inputRef = React.createRef();` and `this.completedRef = React.createRef();`. This is used to get the values from these fields.
+   - Then we create a [ref](https://reactjs.org/docs/refs-and-the-dom.html#creating-refs) to the input and checkbox field via `this.inputRef = React.createRef();` and `this.completedRef = React.createRef();`. This is used to get the values from these fields.
      - Note that we also add `ref={this.inputRef}` and `ref={this.inputRef}` to the `input` and `checkbox` respectively.
    - Then we build the `updateTodoItem` method.
      - We immediately update `state` if the `checkbox` is changed via `this.setState({ complete: this.completedRef.current.checked });`. This is because we need to immediately toggle the `TodoItem` depending on whether or not it's complete.
@@ -2006,7 +2006,7 @@ One way to solve this is to [debounce](https://css-tricks.com/debouncing-throttl
 
 ### Filtering TodoItems
 
-Now that we can successfully create, update, an delete `TodoItems`, let's add the ability to filter them.
+Now that we can successfully create, update, and delete `TodoItems`, let's add the ability to filter them.
 
 1. Open up `app/javascript/packs/components/TodoItems.jsx` and add the following.
 
@@ -2050,7 +2050,7 @@ Now that we can successfully create, update, an delete `TodoItems`, let's add th
    </pre>
 
    - First we import `PropTypes` so that we can handle [typechecking](https://reactjs.org/docs/typechecking-with-proptypes.html), and ensure the `<TodoItems/>` component receives the correct `props`.
-     - We declare the what value are required, and their type in the `TodoItems.propTypes` assignment at at the bottom of the file.
+     - We declare the what value are required, and their type in the `TodoItems.propTypes` assignment at the bottom of the file.
    - Then we bind `handleClick` in order for the keyword `this` to work when `onClick` event is fired.
    - Next we create the `handleClick` function which will call `toggleCompletedTodoItems`.
      - Note that this function has not been created yet, but it will update the `state` in `<TodoApp/>`, which can be passed down as `props`.
@@ -2154,7 +2154,7 @@ If you [login](http://localhost:3000/users/sign_in) to the application and visit
 
 ### Display a Spinner When App is Loading
 
-Right now our application loads very quickly, and it's hard to notice that the screen is ever blank before we pull from our API. However, if there was a network issue, then users might think the application was broken. In order to improve the UI, let's a a loading graphic.
+Right now our application loads very quickly, and it's hard to notice that the screen is ever blank before we pull from our API. However, if there was a network issue, then users might think the application was broken. In order to improve the UI, let's add a loading graphic.
 
 #### Create Spinner Component
 
@@ -2704,6 +2704,6 @@ As you can see, there's a lot to consider when building a full-stack web applica
 
 If you decide to deploy with [Heroku](https://www.heroku.com/home), you'll want to use the **nodejs** and **ruby** [buildpacks](https://elements.heroku.com/buildpacks)
 
-![nodejs and ruby buildbacks](/assets/images/posts/rails-react-tutorial/8.0.png)
+![nodejs and ruby buildpacks](/assets/images/posts/rails-react-tutorial/8.0.png)
 
 Finally, you'll want to write tests for your application. Writing tests was beyond the scope of this tutorial, but you can see [the tests I wrote](https://github.com/stevepolitodesign/rails-react-example/tree/master/spec), or clone the [repo](https://github.com/stevepolitodesign/rails-react-example) and run the tests locally.

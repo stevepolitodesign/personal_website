@@ -38,12 +38,12 @@ In this tutorial I will show how to change a block's positions for a mobile layo
 
 1. First we will need to install [Breakpoint](https://www.drupal.org/project/breakpoints).
 2. Once installed, navigate to the settings page at **admin/config/media/breakpoints.** The following configuration is just an example. You can use breakpoints that best fit your theme.
-   1. Add a breakpiont for mobile screens called **Mobile** and set it to **(max-width: 480px)**
-   2. Add a breakpiont for desktop screens called **Desktop** and set it to **(min-width: 481px)​** ![](/assets/images/posts/move-block-different-region-mobile-layouts-drupal/Screen-Shot-2015-09-18-at-7.33.48-PM.png)
+   1. Add a breakpoint for mobile screens called **Mobile** and set it to **(max-width: 480px)**
+   2. Add a breakpoint for desktop screens called **Desktop** and set it to **(min-width: 481px)​** ![](/assets/images/posts/move-block-different-region-mobile-layouts-drupal/Screen-Shot-2015-09-18-at-7.33.48-PM.png)
 
 ## Configure Your Site's Performance
 
-[Context Breakpoint](https://www.drupal.org/project/context_breakpoint) has caching limitations as documented in [its README](http://cgit.drupalcode.org/context_breakpoint/tree/README.txt?id=refs/heads;id2=7.x-1.x). However, there are a few work arounds. Performance is a very important issue when it comes to web development, so make sure you enable **Cache pages for anonymous users** and **Cache blocks.**
+[Context Breakpoint](https://www.drupal.org/project/context_breakpoint) has caching limitations as documented in [its README](http://cgit.drupalcode.org/context_breakpoint/tree/README.txt?id=refs/heads;id2=7.x-1.x). However, there are a few workarounds. Performance is a very important issue when it comes to web development, so make sure you enable **Cache pages for anonymous users** and **Cache blocks.**
 
 ![](/assets/images/posts/move-block-different-region-mobile-layouts-drupal/Screen-Shot-2015-09-18-at-7.36.56-PM.png)
 
@@ -58,7 +58,7 @@ Because we enabled page caching on our site, any block in a context breakpoint c
 
 ## Configure Blocks
 
-Navigate to **admin/structure/block** and disable the block(s) you wish to cahnge regions. For this tutorial, I disabled the **User login** block.
+Navigate to **admin/structure/block** and disable the block(s) you wish to change regions. For this tutorial, I disabled the **User login** block.
 
 ![](/assets/images/posts/move-block-different-region-mobile-layouts-drupal/Screen-Shot-2015-09-18-at-7.34.33-PM.png)
 

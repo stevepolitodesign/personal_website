@@ -19,7 +19,7 @@ I recently worked on a project where the site's URL structure was going to chang
 
 If you have [Redirect](https://www.drupal.org/project/redirect) enabled and you manually update a node's URL, the module will automatically create a redirect from the old URL to the new URL. However, since I would be updating hundred of nodes I needed an automated process. Below are the steps I took to bulk update redirects after changing a URL pattern.
 
-1. First, update your URL pattern by going to **admin/config/search/path/patterns**. In my case, I updated the patten for Articles. I changed it from **news/[node:title]** to **blog/[node:title]**.
+1. First, update your URL pattern by going to **admin/config/search/path/patterns**. In my case, I updated the pattern for Articles. I changed it from **news/[node:title]** to **blog/[node:title]**.
 
    ![](/assets/images/posts/bulk-update-redirects-after-changing-url-pattern-drupal/Screen-Shot-2015-08-15-at-8.21.58-AM.png)
 
@@ -40,7 +40,7 @@ If you have [Redirect](https://www.drupal.org/project/redirect) enabled and you 
 
    ![](/assets/images/posts/bulk-update-redirects-after-changing-url-pattern-drupal/Screen-Shot-2015-08-15-at-9.23.04-PM.png)
 
-6. Save the view and go the the page you just created to run the operation.
+6. Save the view and go to the page you just created to run the operation.
 
    ![](/assets/images/posts/bulk-update-redirects-after-changing-url-pattern-drupal/Screen-Shot-2015-08-15-at-8.31.23-AM.png)
 

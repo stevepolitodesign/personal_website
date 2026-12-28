@@ -290,9 +290,9 @@ In order to fix the error add the following to `app/views/articles/_article.html
 > PaperTrail does not waste space storing a version of the object as it currently stands
 
 - We wrap our partial in a conditional that checks to see if the current version is simply the creation of the record by checking the [event](https://github.com/paper-trail-gem/paper_trail#the-versionsevent-column) value.
-  - Note that we we also run `article.try(:event)` incase the record being passed into the partial is not a `PaperTrail::Version` instance.
+  - Note that we also run `article.try(:event)` in case the record being passed into the partial is not a `PaperTrail::Version` instance.
 - We conditionally load the `title` and `body` using a call to [reify](https://github.com/paper-trail-gem/paper_trail/blob/2cdfb525d070c1f8cb1ba389cfcd1c14957731dc/lib/paper_trail/reifier.rb#L12). Reify simply deserializes the value stored in the `object` column on a `PaperTrail::Version` instance. This value is a serialized version of the **Article**.
-  - Note that we we also run `article.try` incase the record being passed into the partial is not a `PaperTrail::Version` instance.
+  - Note that we also run `article.try` in case the record being passed into the partial is not a `PaperTrail::Version` instance.
 
 This seems to have fixed the problem. However, if you visit the `versions` path for an `article` you will see any `version` where the action was `destroy`. For example, if you visit `http://localhost:3000/articles/4/versions` you should see the following:
 
@@ -632,7 +632,7 @@ Now, open up `app/views/articles/deleted.html.erb` and add the following:
 <%= link_to 'Back', articles_path %>
 ```
 
-- Note that all we change is the page tilte.
+- Note that all we change is the page title.
 
 ### Refactor Deleted Action
 
@@ -704,7 +704,7 @@ Open up the rails console and by running `rails c -s`
 > => [#<Article id: 3, title: "Deleted Article 2 Version 2", body: "Est aut ex. Ea sit ipsam. Tempora dolorem fuga.", created_at: "2020-04-20 14:34:39", updated_at: "2020-04-20 14:34:39">, #<Article id: 3, title: "Deleted Article 2 Version 1", body: "Est aut ex. Ea sit ipsam. Tempora dolorem fuga.", created_at: "2020-04-20 14:34:39", updated_at: "2020-04-20 14:34:39">, #<Article id: 2, title: "Deleted Article 1 Version 2", body: "Quaerat praesentium sint. Repudiandae explicabo no", created_at: "2020-04-20 14:34:39", updated_at: "2020-04-20 14:34:39">, #<Article id: 2, title: "Deleted Article 1 Version 1", body: "Quaerat praesentium sint. Repudiandae explicabo no", created_at: "2020-04-20 14:34:39", updated_at: "2020-04-20 14:34:39">]
 ```
 
-- By addng a call to [map](https://ruby-doc.org/core-2.7.1/Array.html#method-i-map), we can return an array of `Article` instances, and not `PaperTrail::Version` instances.
+- By adding a call to [map](https://ruby-doc.org/core-2.7.1/Array.html#method-i-map), we can return an array of `Article` instances, and not `PaperTrail::Version` instances.
 - This will allow us to have access to columns on the `Article` class.
 
 ##### .uniq(&:id)

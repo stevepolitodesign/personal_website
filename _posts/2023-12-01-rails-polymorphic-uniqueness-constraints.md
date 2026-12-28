@@ -1,6 +1,6 @@
 ---
 title: Are your polymorphic relationships correctly enforced?
-exceprt: Learn how to strike a balance between flexibility and data integrity with a partial index and validations.
+excerpt: Learn how to strike a balance between flexibility and data integrity with a partial index and validations.
 categories: ["Ruby on Rails"]
 tags: ["PostgreSQL", "Active Record"]
 canonical_url: https://thoughtbot.com/blog/rails-polymorphic-uniqueness-constraints
