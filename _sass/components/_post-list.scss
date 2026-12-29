@@ -1,4 +1,4 @@
-// Posts grouped by year
+// Posts grouped by year. The years are as big as the headings in posts.
 .post-list__year {
   margin-bottom: 66px;
 
@@ -12,8 +12,8 @@
 }
 
 .post-list__title {
-  @include pixel-text(44px, 55px);
-  @include red-bar(28px, 40px);
+  @include pixel-text(33px, 40px);
+  @include red-bar(22px, 33px);
 
   display: flex;
   gap: 22px;
@@ -21,8 +21,8 @@
   margin: 0 0 22px;
 
   @media (min-width: $breakpoint-lg) {
-    @include pixel-size(66px, 77px);
-    @include red-bar(44px, 72px);
+    @include pixel-size(44px, 53px);
+    @include red-bar(28px, 50px);
   }
 }
 
