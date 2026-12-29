@@ -1,70 +1,53 @@
-// The hover, active and focus colors belong to each modifier
 .button {
+  @include pixel-text(22px, 22px);
+  @include dither("button-red", 16px, 44px, bottom left, repeat-x);
+
   display: inline-block;
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-  text-align: center;
+  padding: 11px 18px;
+  color: $color-on-accent;
   text-decoration: none;
-  vertical-align: middle;
-  cursor: pointer;
-  user-select: none;
-  border: 1px solid transparent;
+  background-color: $color-accent;
+  border: 0;
   transition:
-    color 0.15s ease-in-out,
-    background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
+    transform 0.08s steps(2),
+    box-shadow 0.08s steps(2);
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
 
-  &:focus-visible {
-    outline: 0;
+  &:hover {
+    box-shadow:
+      2px 2px 0 $color-button-shadow,
+      4px 4px 0 $color-button-shadow,
+      6px 6px 0 $color-button-shadow,
+      8px 8px 0 $color-button-shadow;
+    transform: translate(-4px, -4px);
   }
-}
 
-.button--accent {
-  font-weight: 700;
-  color: $color-on-accent;
-  background-color: $color-accent;
-  border: 0;
-
-  &:hover,
   &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
     color: $color-on-accent;
-    background-color: $color-accent-hover;
-  }
-
-  &:focus-visible {
-    box-shadow: 0 0 0 0.25rem $color-accent-focus;
-  }
-
-  &:active {
-    background-color: $color-accent-active;
+    background-color: $color-active;
+    background-image: none;
+    box-shadow: none;
+    transform: none;
   }
 }
 
-.button--primary {
-  color: $color-on-primary;
-  background-color: $color-primary;
-  border-color: $color-primary;
+.button--gray {
+  @include dither("button-gray", 16px, 44px, bottom left, repeat-x);
 
-  &:hover,
-  &:focus-visible {
-    color: $color-on-primary;
-    background-color: $color-primary-hover;
-    border-color: $color-primary-active;
-  }
-
-  &:focus-visible {
-    box-shadow: 0 0 0 0.25rem $color-primary-focus;
-  }
+  background-color: $color-line;
 
   &:active {
-    background-color: $color-primary-active;
-    border-color: $color-primary-active-border;
+    background-color: $color-darker;
   }
+}
+
+.button--large {
+  padding: 14px 28px;
 }

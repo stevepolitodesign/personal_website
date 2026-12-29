@@ -1,3 +1,14 @@
+<footer class="site-footer" data-pixels="dark">
+  <canvas class="site-footer__canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <nav class="site-footer__nav" aria-label="Footer" data-ink>
+      <a class="site-footer__link" href="/blog">Blog</a>
+      <a class="site-footer__link" href="/contact">Contact</a>
+      <a class="site-footer__link" href="https://github.com/stevepolitodesign">GitHub</a>
+      <a class="site-footer__link" href="/feed.xml">RSS</a>
+    </nav>
+  </div>
+</footer>
 {% if content contains '<pre><code class="language-' %}
   <script
     src="{{ '/assets/js/prism.js' | relative_url }}"

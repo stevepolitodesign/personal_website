@@ -1,28 +1,13 @@
-// Centers its content and limits how wide it gets
+// Centers its content, limits how wide it gets and keeps it off the sides of the screen
 .container {
   width: 100%;
+  max-width: $width-page + 2 * $gutter;
   padding-right: $gutter;
   padding-left: $gutter;
   margin-right: auto;
   margin-left: auto;
+}
 
-  @media (min-width: $breakpoint-sm) {
-    max-width: 540px;
-  }
-
-  @media (min-width: $breakpoint-md) {
-    max-width: 720px;
-  }
-
-  @media (min-width: $breakpoint-lg) {
-    max-width: 960px;
-  }
-
-  @media (min-width: $breakpoint-xl) {
-    max-width: 1140px;
-  }
-
-  @media (min-width: $breakpoint-xxl) {
-    max-width: 1320px;
-  }
+.container--narrow {
+  max-width: $width-article + 2 * $gutter;
 }
