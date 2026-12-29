@@ -24,6 +24,16 @@
     type="font/woff2"
     crossorigin
   >
+  {% comment %} Otherwise it loads after the images, and moves the code when it arrives {% endcomment %}
+  {% if content contains '<pre' %}
+    <link
+      rel="preload"
+      href="{{ '/assets/fonts/geist-mono-500.woff2' | relative_url }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+  {% endif %}
   {% comment %} Not in main.scss, because the social images also use that and load Inter themselves {% endcomment %}
   <style>
     @font-face {
