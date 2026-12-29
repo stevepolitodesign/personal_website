@@ -117,9 +117,6 @@ yarn biome lint --error-on-warnings
 There's also a pre-commit hook via `./husky/pre-commit` that formats the files
 being committed.
 
-`biome.json` skips the posts from before 2021. Biome removes the blank paragraphs
-in them, which would move the text on the page.
-
 Files in `_sass/components` have stricter rules, and the custom ones are in
 `lib/biome`:
 
