@@ -376,7 +376,7 @@ class SystemTest < SystemTestCase
       end
     end
 
-    # The image is a screenshot of this page, so it has to look the same however it's opened
+    # The images are screenshots of these pages
     def test_background_is_drawn
       ["/open-graph/index.html", "/open-graph/blog/top-secret.html"].each do |path|
         visit path
@@ -580,6 +580,14 @@ class SystemTest < SystemTestCase
   end
 
   class BlogTest < SystemTest
+    # All tests share one browser, so undo the window sizes and print mode that some of these set
+    def teardown
+      super
+      browser = Capybara.current_session.driver.browser
+      browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+      browser.execute_cdp("Emulation.setEmulatedMedia", media: "")
+    end
+
     def test_blog
       visit "blog.html"
 
