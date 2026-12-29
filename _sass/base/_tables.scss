@@ -1,39 +1,47 @@
+// A block, so that a wide table scrolls instead of the page. lib/jekyll_focusable_code.rb
+// makes them focusable, to scroll them with the keyboard.
 table {
-  width: 100%;
-  margin-bottom: 1rem;
-  caption-side: bottom;
+  display: block;
+  width: fit-content;
+  min-width: unquote("min(100%, 24em)");
+  max-width: 100%;
+  margin: 1.5em 0 0;
+  overflow-x: auto;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
   border-collapse: collapse;
-  // On phones, wide tables overflow their white card onto the darker page
-  color: $color-heading;
-  vertical-align: top;
-  border-color: $color-border;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
 }
 
+td,
 th {
+  min-width: 4em;
+  padding: 12px 22px 12px 14px;
   text-align: left;
+  overflow-wrap: normal;
 }
 
-thead,
-tbody,
-tfoot,
-tr,
-td,
 th {
-  border-color: inherit;
-  border-style: solid;
-  border-width: 0;
-}
+  @include pixel-text(22px, 28px);
+  @include dither("table-header", 16px, 52px, bottom left, repeat-x);
 
-thead {
+  color: $color-on-dark;
   vertical-align: bottom;
+  background-color: $color-line;
+
+  strong {
+    font-weight: 400;
+  }
 }
 
-tbody {
-  vertical-align: inherit;
+tbody tr:nth-child(even) {
+  background-color: $color-shaded;
 }
 
-td,
-th {
-  padding: $space-2;
-  border-bottom-width: 1px;
+tbody tr:last-child td {
+  border-bottom: 4px solid $color-line;
 }

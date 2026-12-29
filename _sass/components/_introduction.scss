@@ -1,0 +1,33 @@
+// The opening line, in large letters
+.introduction {
+  @include pixel-text(33px, 44px);
+  @include red-bar(28px, 40px);
+
+  margin-top: 22px;
+  margin-bottom: 1.2em;
+  text-wrap: pretty;
+
+  @media (min-width: $breakpoint-lg) {
+    @include pixel-size(55px, 66px);
+    @include red-bar(44px, 72px);
+
+    margin-top: 33px;
+  }
+}
+
+.introduction--long {
+  @include pixel-size(22px, 33px);
+
+  @media (min-width: $breakpoint-lg) {
+    @include pixel-size(33px, 44px);
+  }
+}
+
+// With less space before the text after it
+.introduction--close {
+  margin-bottom: 33px;
+
+  & + * {
+    margin-top: 0;
+  }
+}

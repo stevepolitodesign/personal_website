@@ -1,0 +1,13 @@
+// lib/jekyll_anchor_link.rb adds this to the headings in posts
+.heading-link {
+  color: $gray-600;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-link;
+  }
+
+  &:active {
+    color: $color-active;
+  }
+}

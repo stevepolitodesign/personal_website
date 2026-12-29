@@ -1,9 +1,9 @@
 require "nokogiri"
 
 module Jekyll
-  # The YouTube player costs about a megabyte, so show its thumbnail and only load
-  # the player when someone presses play. srcdoc replaces src in the frame until
-  # its link is followed.
+  # The YouTube player costs about a megabyte, so only load it when someone presses
+  # play. srcdoc replaces src in the frame until its link is followed. The site's
+  # stylesheet doesn't reach inside the frame, so this repeats what .button looks like.
   class VideoPlaceholder
     def initialize(jekyll_document)
       @jekyll_document = jekyll_document
@@ -27,14 +27,16 @@ module Jekyll
     attr_reader :jekyll_document
 
     def placeholder(src)
-      id = src[%r{/embed/([\w-]+)}, 1]
-
       <<~HTML
         <style>
-          a { position: absolute; inset: 0; display: grid; place-items: center; text-decoration: none; background: #212529 url(https://i.ytimg.com/vi/#{id}/hqdefault.jpg) center / cover; }
-          span { padding: 0.5em 1em; background: #b02a37; color: #fff; font: bold 1.25rem sans-serif; }
+          @font-face { font-family: "Departure Mono"; src: url(/assets/fonts/departure-mono-400.woff2) format("woff2"); }
+          body { display: grid; place-items: center; height: 100vh; margin: 0; background: #212529 url(/assets/images/dither/video.png) bottom left / 16px 360px repeat-x; image-rendering: pixelated; }
+          a { padding: 11px 18px; color: #fff; font: 22px/22px "Departure Mono", monospace; -webkit-font-smoothing: none; text-decoration: none; background: #dc3545 url(/assets/images/dither/button-red.png) bottom left / 16px 44px repeat-x; }
+          a:hover { transform: translate(-4px, -4px); box-shadow: 2px 2px #868e96, 4px 4px #868e96, 6px 6px #868e96, 8px 8px #868e96; }
+          a:focus-visible { outline: 4px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 4px #121416; }
+          a:active { transform: none; box-shadow: none; background: #961c2a; }
         </style>
-        <a href="#{src}&amp;autoplay=1"><span>&#9654; Play video</span></a>
+        <a href="#{src}&amp;autoplay=1">&#9654; Play video</a>
       HTML
     end
   end
