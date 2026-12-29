@@ -1,10 +1,44 @@
-// Level is a key of $heading-sizes
-@mixin heading-size($level) {
-  $sizes: map-get($heading-sizes, $level);
+// Departure Mono is drawn on an 11px grid, so any size that isn't a multiple of 11
+// blurs it. That's also why these are pixels.
+@mixin pixel-size($size, $line-height) {
+  font-size: $size;
+  line-height: $line-height;
+}
 
-  font-size: nth($sizes, 1);
+@mixin pixel-text($size: 22px, $line-height: 33px) {
+  @include pixel-size($size, $line-height);
 
-  @media (min-width: $breakpoint-xl) {
-    font-size: nth($sizes, 2);
-  }
+  font-family: $font-pixel;
+  font-weight: 400;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+}
+
+// The images in assets/images/dither have one pixel for each 2px cell on screen, so
+// $width and $height are always twice the size of the image
+@mixin dither($image, $width, $height, $position: 0 0, $repeat: repeat-y) {
+  background-image: url("../images/dither/#{$image}.png");
+  background-repeat: $repeat;
+  background-position: $position;
+  background-size: $width $height;
+  image-rendering: pixelated;
+}
+
+// The red bar beside headings. $width is 16px, 22px, 28px or 44px.
+@mixin red-bar($width, $padding) {
+  @include dither("bar-#{$width}", $width, 16px);
+
+  padding-left: $padding;
+}
+
+@mixin focus-ring {
+  outline: 4px solid $color-focus;
+  outline-offset: 4px;
+}
+
+// The dark gap keeps the ring apart from the dither
+@mixin focus-ring-on-dither {
+  outline: 4px solid $white;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px $color-darker;
 }

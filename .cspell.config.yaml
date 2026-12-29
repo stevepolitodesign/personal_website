@@ -11,6 +11,7 @@ ignorePaths:
   - "*.svg"
   - package.json
   - assets/js/prism.js
+  - assets/fonts/
 
 dictionaryDefinitions:
   - name: project

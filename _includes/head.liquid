@@ -12,6 +12,13 @@
   {% endif %}
   <link
     rel="preload"
+    href="{{ '/assets/fonts/departure-mono-400.woff2' | relative_url }}"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  >
+  <link
+    rel="preload"
     href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}"
     as="font"
     type="font/woff2"
@@ -19,6 +26,19 @@
   >
   {% comment %} Not in main.scss, because the social images also use that and load Inter themselves {% endcomment %}
   <style>
+    @font-face {
+      font-family: "Departure Mono";
+      font-style: normal;
+      font-weight: 400;
+      src: url("{{ '/assets/fonts/departure-mono-400.woff2' | relative_url }}") format("woff2");
+    }
+    @font-face {
+      font-family: "Geist Mono";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("{{ '/assets/fonts/geist-mono-500.woff2' | relative_url }}") format("woff2");
+    }
     @font-face {
       font-family: "Inter";
       font-style: normal;
@@ -44,6 +64,10 @@
     <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% endif %}
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+  {% if page.layout == 'blog' %}
+    {% include topic_styles.liquid %}
+  {% endif %}
+  <script src="{{ '/assets/js/pixels.js' | relative_url }}" defer></script>
   {% if page.type == 'category' %}
     <meta
       name="description"

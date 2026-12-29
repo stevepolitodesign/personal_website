@@ -1,80 +1,61 @@
 // The site's colors, type and spacing. Components use these instead of raw values.
 
-$color-page: #e9ecef;
-$color-surface: #ffffff;
-$color-text: #6c757d;
-$color-text-muted: rgba(33, 37, 41, 0.75);
-$color-surface-shaded: rgba($color-text, 0.03);
-$color-heading: #495057;
-$color-border: #dee2e6;
+$white: #ffffff;
+$gray-100: #f1f3f5;
+$gray-300: #ced4da;
+$gray-400: #adb5bd;
+$gray-500: #868e96;
+$gray-600: #6c757d;
+$gray-700: #495057;
+$gray-800: #343a40;
+$gray-900: #212529;
+$gray-950: #121416;
+
+$color-page: $white;
+$color-text: $gray-800;
+$color-text-muted: $gray-700;
+$color-shaded: $gray-100;
+$color-line: $gray-800;
 
 $color-link: #084298;
-$color-link-hover: #0a58ca;
-$color-focus: rgba(13, 110, 253, 0.25);
-$color-focus-border: #86b7fe;
+$color-focus: $color-link;
+$color-active: #961c2a;
 
+// The banner and buttons. pixels.js draws the banner with the same red.
 $color-accent: #dc3545;
-$color-accent-hover: #bb2d3b;
-$color-accent-active: #b02a37;
-$color-accent-dark: #842029;
-$color-accent-focus: rgba(225, 83, 97, 0.5);
-$color-on-accent: #ffffff;
+$color-on-accent: $white;
+$color-button-shadow: $gray-500;
 
-$color-primary: #0d6efd;
-$color-primary-hover: #0b5ed7;
-$color-primary-active: #0a58ca;
-$color-primary-active-border: #0a53be;
-$color-primary-focus: rgba(49, 132, 253, 0.5);
-$color-on-primary: #ffffff;
+// The footer, Vim screen and code blocks
+$color-dark: $gray-900;
+$color-darker: $gray-950;
+$color-on-dark: $white;
+$color-on-dark-muted: $gray-300;
 
-$color-code-text: $color-page;
-$color-code-background: $color-heading;
-$color-code-block-background: #343a40;
+$color-code-text: #f8f9fa;
+$color-code-comment: $gray-400;
+$color-code-keyword: #ea868f;
+$color-code-string: #9ec5fe;
+$color-code-added: #a3cfbb;
+$color-code-highlight: rgba($white, 0.13);
 
-$color-quote-text: #052c65;
-$color-quote-background: #cfe2ff;
+// Only the social images use this
+$color-social-shadow: #842029;
 
 $font-body: "Inter", sans-serif;
-$font-code:
-  SFMono-Regular,
-  Menlo,
-  Monaco,
-  Consolas,
-  "Liberation Mono",
-  "Courier New",
-  monospace;
+$font-pixel: "Departure Mono", ui-monospace, monospace;
+$font-code: "Geist Mono", ui-monospace, monospace;
+$font-code-inline: ui-monospace, Menlo, Consolas, monospace;
 
-// Headings grow with the screen until $breakpoint-xl. See the heading-size mixin.
-$heading-sizes: (
-  1: (
-    calc(1.375rem + 1.5vw),
-    2.5rem,
-  ),
-  2: (
-    calc(1.325rem + 0.9vw),
-    2rem,
-  ),
-  3: (
-    calc(1.3rem + 0.6vw),
-    1.75rem,
-  ),
-  4: (
-    calc(1.275rem + 0.3vw),
-    1.5rem,
-  ),
-);
+// The space at the sides of the screen
+$gutter: 20px;
+$width-article: 880px;
+// Relative to the text size of .article, whatever the size of the text in the list
+$list-indent: calc(1.3 * var(--text));
+$width-page: 1100px;
 
-$space-1: 0.25rem;
-$space-2: 0.5rem;
-$space-3: 1rem;
-$space-4: 1.5rem;
-$space-5: 3rem;
-
-// Half the space between columns, and the space at the edges of the page
-$gutter: 0.75rem;
-
-$breakpoint-sm: 576px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 992px;
-$breakpoint-xl: 1200px;
-$breakpoint-xxl: 1400px;
+$breakpoint-xs: 360px;
+$breakpoint-sm: 600px;
+$breakpoint-md: 760px;
+$breakpoint-lg: 900px;
+$breakpoint-xl: 1240px;
