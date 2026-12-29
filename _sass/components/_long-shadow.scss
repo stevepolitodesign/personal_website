@@ -1,5 +1,0 @@
-// The slanted shadow behind white text in the social images. Its parent needs
-// overflow: hidden.
-.long-shadow {
-  @include long-shadow(text, $color-social-shadow, 400, false, false, left);
-}
