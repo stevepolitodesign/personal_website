@@ -4,7 +4,5 @@
 {% endcomment %}
 {% assign introduction = page.excerpt | strip %}
 {% unless introduction == '' or introduction contains '</' %}
-  <p class="introduction{% if introduction.size > 160 %} introduction--long{% endif %}">
-    {{- introduction | smartify -}}
-  </p>
+  <p class="introduction">{{ introduction | smartify }}</p>
 {% endunless %}

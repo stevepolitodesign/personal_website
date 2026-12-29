@@ -734,13 +734,20 @@ class SystemTest < SystemTestCase
     def test_introduction
       visit_post "post_with_meta_data"
 
-      assert_selector "main .introduction:not(.introduction--long)", exact_text: "Custom excerpt", count: 1
+      assert_selector "main .introduction", exact_text: "Custom excerpt", count: 1
     end
 
-    def test_long_introduction
-      visit_post "kitchen_sink"
+    def test_introduction_is_never_bigger_than_the_headings
+      font_size = "return parseFloat(getComputedStyle(document.querySelector(arguments[0])).fontSize)"
+      visit "/fixtures/kitchen_sink.html"
 
-      assert_selector "main .introduction.introduction--long", count: 1
+      # Window width => sizes of the introduction, h2 and h3
+      {1280 => [33, 44, 33], 700 => [33, 33, 22], 390 => [22, 33, 22], 320 => [22, 22, 22]}.each do |width, expected|
+        resize_to width
+
+        sizes = ["main .introduction", "main h2", "main h3"].map { |element| page.execute_script(font_size, element) }
+        assert_equal expected, sizes, "#{width}px"
+      end
     end
 
     # Jekyll makes the excerpt from the first paragraph, which would be there twice

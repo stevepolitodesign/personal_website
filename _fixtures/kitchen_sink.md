@@ -1,6 +1,6 @@
 ---
 title: "Kitchen sink"
-excerpt: "Every element that posts use, taken from real posts. Look at this page after changing styles. The tests check it for accessibility problems, and it's never published. This summary is over 160 characters long, so it's in the smaller size."
+excerpt: "Every element that posts use, taken from real posts. Look at this page after changing styles. The tests check it for accessibility problems, and it's never published."
 date: 2022-01-03
 categories: ["Ruby on Rails", "Ruby"]
 tags: ["Tutorial", "Web Development"]

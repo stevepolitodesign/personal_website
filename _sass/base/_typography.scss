@@ -36,13 +36,9 @@ h2 {
     @include pixel-size(33px, 40px);
   }
 
-  @media (min-width: $breakpoint-sm) {
-    @include pixel-size(44px, 53px);
-  }
-
   @media (min-width: $breakpoint-lg) {
-    @include pixel-size(66px, 79px);
-    @include red-bar(44px, 72px);
+    @include pixel-size(44px, 53px);
+    @include red-bar(28px, 50px);
   }
 }
 
