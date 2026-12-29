@@ -83,7 +83,6 @@ function register_social_media_menu()
 
 3. Navigate back to the menu you create in step **3.1**
 4. Add a **Custom Link** to the menu, ensuring you use `<span class="dashicons dashicons-facebook"></span>` as the **Link Text**
-
    - To be accessible, add `<span class="screen-reader-text">Facebook</span>`. It should now render `<span class="dashicons dashicons-facebook"><span class="screen-reader-text">Facebook</span></span>`.
      - Make sure your theme has a `screen-reader-text` class as outlined in [The CSS class screen-reader-text](https://make.wordpress.org/accessibility/handbook/markup/the-css-class-screen-reader-text/)
 

@@ -36,7 +36,6 @@ Below is what we will be creating.
 ## Add a New Tab to the Calendar to List All Events
 
 1. First, let's update the path for all the displays (Month, Week, Day and Year). By default it's set to use the field name. Let's update it to use **events.** Below are my final paths.
-
    1. **Month:** events/month
    2. **Week:** events/week
    3. **Day:** events/day

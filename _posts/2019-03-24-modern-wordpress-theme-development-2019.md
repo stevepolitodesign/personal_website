@@ -383,7 +383,6 @@ I highly recommend using [Semantic UI Container](https://semantic-ui.com/element
 1. Run `touch assets/css/layouts/_grid.scss`.
 1. Copy the contents from [grid.css](https://raw.githubusercontent.com/Semantic-Org/UI-Grid/master/grid.css) and paste into `/assets/css/layouts/_grid.scss`.
 1. Open up `/assets/css/base/_var.scss` and add the following SASS variables:
-
    - These are the breakpoints defined in the [Semantic UI Container](https://semantic-ui.com/elements/container.html). Adding these breakpoints as variables is useful when writing custom media queries for your theme.
 
    ```scss

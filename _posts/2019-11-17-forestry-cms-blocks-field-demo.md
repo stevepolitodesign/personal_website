@@ -242,7 +242,6 @@ fields:
 Now that we have our block field data stored in front matter, we need to have it displayed on the page.
 
 1. Add the following code to your layout.
-
    - This code loops through all items stored in the `page_sections` key on the front matter.
    - It then looks at what template that particular page section is using, and conditionally loads the corresponding partial.
    - We can DRY things up by using the template name in the name of the include by writing `include blocks_{{template}}.html` instead of `include blocks_highlights.html`
@@ -260,7 +259,6 @@ Now that we have our block field data stored in front matter, we need to have it
    ```
 
 2. Create a `blocks_highlights.html` partial.
-
    - This is loaded via the `{% include blocks_{{template}}.html %}` line.
 
    ```html

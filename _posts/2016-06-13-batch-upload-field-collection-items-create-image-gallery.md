@@ -89,7 +89,6 @@ In this tutorial we are going to go an extra step and have our images appear in 
    | Caption       | Above      | \<Hidden\> |
 
 6. Format the **Gallery Image** field Colorbox display like this:
-
    1. **Content image style** = Medium (220x20)
    1. **Content image style for first image** = No special style.
    1. **Colorbox image style** = None (original image)

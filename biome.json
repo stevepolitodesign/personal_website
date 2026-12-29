@@ -2,13 +2,7 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": [
-      "**",
-      "!assets/css/main.scss",
-      "!assets/js/prism.js",
-      "!_posts/201*",
-      "!_posts/2020*"
-    ]
+    "includes": ["**", "!assets/css/main.scss", "!assets/js/prism.js"]
   },
   "formatter": { "indentStyle": "space" },
   "javascript": { "formatter": { "trailingCommas": "es5" } },

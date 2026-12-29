@@ -72,7 +72,6 @@ When you upload a video to Drupal from YouTube or Vimeo, an automatically genera
 ## Add a New View Mode for the Video File Type
 
 1. Add a new entity view mode for the video file type by going to **/admin/config/system/entity-view-modes/add/file**
-
    - **Label** = Video Thumbnail
    - **Use custom display settings** = enabled
    - **Enable this view mode for the following types** = Video
@@ -115,7 +114,6 @@ When you upload a video to Drupal from YouTube or Vimeo, an automatically genera
    ![](/assets/images/posts/customize-video-thumbnail-drupal/5.2.png)
 
 3. Add a **Overlay (watermark)** effect and set it to the following:
-
    - **X offset** = center
    - **Y offset** = center
    - **opacity** = 100%

@@ -167,7 +167,6 @@ In my example, we are going to add a search form to the **archive** of a **custo
    So, what's going on with this function?
 
 1. First, we make sure this function will only run on the **movie** archive page. We also make sure this query does not affect admin pages by adding **!is_admin()** to the conditional.
-
    - You can update this conditional to meet your needs. Make sure to reference the [pre_get_posts action API](https://codex.wordpress.org/Plugin_API/Action_Reference/pre_get_posts).
 
    ```php
@@ -175,7 +174,6 @@ In my example, we are going to add a search form to the **archive** of a **custo
    ```
 
 1. Next, we save the **query_vars** passed into the URL.
-
    - We use the [get_query_var function](https://codex.wordpress.org/Function_Reference/get_query_var) to get the value of each **custom query_vars** passed into the URL. I set the second parameter of the function to **FALSE** in order to conditionally set a **meta_query** later in the function.
 
    ```php
@@ -188,7 +186,6 @@ In my example, we are going to add a search form to the **archive** of a **custo
    ```
 
 1. Next, we conditionally build a [meta_query](https://www.advancedcustomfields.com/resources/query-posts-custom-fields/) to search against the custom fields.
-
    - What we do here is see if either the **director_id** or **rating** **custom query_vars** exist in the URL. If they do, we append them to the **$meta_query_array** array.
    - Advanced Custom Fields allows you to easily [Query relationship fields](https://www.advancedcustomfields.com/resources/querying-relationship-fields/)
    - The **meta_query** is not specific to Advanced Custom Fields, but this is a common pattern.
@@ -220,7 +217,6 @@ In my example, we are going to add a search form to the **archive** of a **custo
    ```
 
 1. Following a similar pattern to step 2.3, we conditionally build a [tax_query](https://codex.wordpress.org/Class_Reference/WP_Query#Taxonomy_Parameters).
-
    - What we do here is see if the **category** **custom query_vars** exist in the URL. If it does, we append the values to the **$tax_query_array** array.
    - I chose to use a **'relation' => 'OR'** to make searches more broad. This means that a user can select multiple terms, and any post assigned to those terms will appear. If we set **'relation' => 'AND'** a post would only appear if it was assigned to ALL selected terms.
 
@@ -335,7 +331,6 @@ get_query_var("director_id", false)
 At first it seems like there is a lot going on, but it's actually fairly simple.
 
 - First, I make sure to set the form **method** to **GET** and the form **action** to `<?php echo get_post_type_archive_link('movie'); ?>`. This ensures the form will update the URL parameters on the correct page.
-
   - The form **action** is specific to this tutorial. You will need to adjust this URL on your site.
 
 - Next, we create two loops. One **$directors** and the other **$categories**. This is simply to dynamically create the **options** and **checkboxes** for the **Director** select list, and the **Category** checkboxes.

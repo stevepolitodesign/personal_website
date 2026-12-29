@@ -55,7 +55,6 @@ Before we can create a dynamic link for each month in Drupal's calendar, we need
    ![](/assets/images/posts/dynamically-link-each-month-drupals-calendar/1.2.png)
 
 3. Update the path for all the displays (Month, Week, Day and Year). By default it's set to use the field name. Let's update it to use **events**. Below are my final paths.
-
    1. **Month:** events/month
    2. **Week:** events/week
    3. **Day:** events/day
@@ -71,7 +70,6 @@ Before we can create a dynamic link for each month in Drupal's calendar, we need
 
 2. Add a new link to the calendar for January by navigating to **/admin/structure/menu/manage/menu-calendar/add**
 3. Configure the link as follows:
-
    1. **Path** = events/[current-date:custom:Y-01]
    2. **Use tokens in title and in path** = enabled
    3. Save
