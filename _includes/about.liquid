@@ -1,0 +1,54 @@
+<section class="about" data-pixels="about" aria-labelledby="about-me">
+  <canvas class="about__canvas" aria-hidden="true"></canvas>
+  <div class="about__tabs">
+    <div class="container">
+      <h2 id="about-me" class="about__tab">About me</h2>
+    </div>
+  </div>
+  <div class="about__file container">
+    <p class="about__line" data-ink>Add about me section to homepage</p>
+    <p class="about__line" aria-hidden="true"></p>
+    <p class="about__line">
+      Let people know that I’m currently employed at
+      <a class="about__link" href="https://thoughtbot.com">thoughtbot</a>, where I help maintain
+      <a class="about__link" href="https://github.com/thoughtbot/suspenders">Suspenders</a> and
+      <a class="about__link" href="https://github.com/thoughtbot/top_secret">Top Secret</a>.
+    </p>
+    <p class="about__line" aria-hidden="true"></p>
+    <p class="about__line">
+      Also highlight that I’ve
+      <a
+        class="about__link"
+        href="https://github.com/rails/rails/pulls?q=is%3Apr+state%3Aclosed+author%3Astevepolitodesign"
+        >contributed to Rails</a
+      >.
+    </p>
+    <p class="about__line" aria-hidden="true"></p>
+    <p class="about__line">
+      Finally, let people know that I have an <a class="about__link" href="/blog">active blog</a>.
+    </p>
+    <p class="about__line" aria-hidden="true"></p>
+    {% comment %} These keep their spaces, so each has to stay on one line {% endcomment %}
+    <p class="about__line about__line--comment"># Please enter the commit message for your changes. Lines starting</p>
+    <p class="about__line about__line--comment"># with '#' will be ignored, and an empty message aborts the commit.</p>
+    <p class="about__line about__line--comment">#</p>
+    <p class="about__line about__line--comment"># On branch <span class="about__value">main</span></p>
+    <p class="about__line about__line--comment"># Changes to be committed:</p>
+    <p class="about__line about__line--comment">#       <span class="about__value">modified:   _layouts/home.liquid</span></p>
+    <p class="about__line about__line--comment">#</p>
+    <div class="about__rest" aria-hidden="true">
+      {% for row in (1..60) %}<span class="about__empty">~</span>{% endfor %}
+    </div>
+  </div>
+  <div class="about__status" aria-hidden="true">
+    <div class="about__status-inner container">
+      <span><span class="about__detail">.git/</span>COMMIT_EDITMSG</span>
+      <span class="about__detail about__detail--type">gitcommit</span>
+      <span class="about__position">1,1</span>
+      <span class="about__detail">All</span>
+    </div>
+  </div>
+  <div class="about__command">
+    <div class="container">:wq<span class="about__cursor"></span></div>
+  </div>
+</section>

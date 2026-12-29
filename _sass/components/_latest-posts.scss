@@ -1,0 +1,50 @@
+// The newest posts, at the bottom right of the home page's banner. pixels.js sets
+// --news, which keeps the list inside the title's shadow.
+.latest-posts {
+  @include pixel-text(22px, 28px);
+
+  align-self: flex-end;
+  max-width: var(--news, 20rem);
+  text-align: right;
+}
+
+.latest-posts__title {
+  margin: 0;
+}
+
+.latest-posts__list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.latest-posts__item {
+  margin-top: 12px;
+  text-wrap: balance;
+}
+
+// Keeps words such as "AI-assisted" on one line
+.latest-posts__word {
+  white-space: nowrap;
+}
+
+.latest-posts__link {
+  color: $color-on-accent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+
+  &:focus-visible {
+    @include focus-ring-on-dither;
+  }
+
+  &:active {
+    color: $color-active;
+    text-decoration: none;
+    background-color: $color-on-accent;
+  }
+}

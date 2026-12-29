@@ -1,0 +1,16 @@
+{% comment %} The newest post with a featured_line in its front matter {% endcomment %}
+{% assign post = site.posts | where_exp: 'post', 'post.featured_line' | first %}
+{% if post %}
+  <section class="featured-post" data-pixels="pale" aria-labelledby="featured-post">
+    <canvas class="featured-post__canvas" aria-hidden="true"></canvas>
+    <div class="featured-post__inner container">
+      <p class="featured-post__label">Featured post</p>
+      <p class="featured-post__line" data-ink>{{ post.featured_line }}</p>
+      <div>
+        <h2 id="featured-post" class="featured-post__title">{{ post.title | smartify }}</h2>
+        <p class="featured-post__summary">{{ post.excerpt | strip_html }}</p>
+        <a class="button" href="{{ post.canonical_url | default: post.url }}">Read the post</a>
+      </div>
+    </div>
+  </section>
+{% endif %}
