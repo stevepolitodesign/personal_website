@@ -18,6 +18,11 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+// It only gets focus from the banner's link, which skips to it
+main:focus {
+  outline: 0;
+}
+
 img,
 svg {
   vertical-align: middle;
@@ -26,14 +31,31 @@ svg {
 img {
   max-width: 100%;
   height: auto;
+  // Dithered elements are pixelated, and what's inside them inherits that
+  image-rendering: auto;
 }
 
-iframe {
+// pixels.js draws the letters of a title for the width of the screen, so on paper they
+// would be beside the real ones
+@media print {
+  canvas {
+    display: none;
+  }
+}
+
+iframe,
+fieldset {
+  padding: 0;
+  margin: 0;
   border: 0;
 }
 
-label {
-  display: inline-block;
+fieldset {
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
 }
 
 input,
@@ -53,10 +75,6 @@ button {
 
   &:not(:disabled) {
     cursor: pointer;
-  }
-
-  &:focus:not(:focus-visible) {
-    outline: 0;
   }
 }
 

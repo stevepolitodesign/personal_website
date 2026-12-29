@@ -1,0 +1,8 @@
+{% comment %}
+  Jekyll makes an excerpt from the first paragraph when a post doesn't have one. Showing
+  that would repeat the paragraph. It's HTML, and the ones in front matter are plain text.
+{% endcomment %}
+{% assign introduction = page.excerpt | strip %}
+{% unless introduction == '' or introduction contains '</' %}
+  <p class="introduction">{{ introduction | smartify }}</p>
+{% endunless %}

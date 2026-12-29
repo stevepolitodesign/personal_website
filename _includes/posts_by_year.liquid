@@ -1,0 +1,53 @@
+{% comment %}
+  posts: the posts to list
+  topics: true to add a count for each topic, which _includes/topic_styles.liquid shows
+{% endcomment %}
+{% assign years = include.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+<div class="post-list">
+  {% for year in years %}
+    <section class="post-list__year" aria-labelledby="year-{{ year.name }}">
+      <h2 id="year-{{ year.name }}" class="post-list__title">
+        {{ year.name }}
+        <span class="post-list__count">
+          {{- year.items.size }} post{% if year.items.size != 1 %}s{% endif -%}
+        </span>
+        {% if include.topics %}
+          {% for category in site.categories %}
+            {% assign count = 0 %}
+            {% for post in year.items %}
+              {% if post.categories contains category[0] %}{% assign count = count | plus: 1 %}{% endif %}
+            {% endfor %}
+            {% if count > 0 %}
+              <span
+                class="post-list__count post-list__count--topic"
+                data-topics="{{ category[0] | slugify }}"
+              >
+                {{- count }} post{% if count != 1 %}s{% endif -%}
+              </span>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </h2>
+      <ul class="post-list__posts">
+        {% for post in year.items %}
+          <li
+            class="post-list__post"
+            data-topics="{% for category in post.categories %}{{ category | slugify }} {% endfor %}"
+          >
+            <a class="post-list__link" href="{{ post.canonical_url | default: post.url }}">
+              <time class="post-list__date" datetime="{{ post.date | date: '%Y-%m-%d' }}">
+                {{- post.date | date: '%b %-d' -}}
+              </time>
+              <span>
+                <span class="post-list__name">{{ post.title | smartify }}</span>
+                {% if post.categories.size > 0 %}
+                  <span class="post-list__topic">{{ post.categories | join: ', ' }}</span>
+                {% endif %}
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>

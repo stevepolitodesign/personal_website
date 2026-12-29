@@ -216,10 +216,51 @@ class ComponentStylesTest < Minitest::Test
 end
 
 class SystemTest < SystemTestCase
+  # The front matter of every post, newest first
+  def posts
+    @posts ||= Dir["_posts/*.md"].map { |path|
+      front_matter = YAML.safe_load(File.read(path)[/\A---\n(.+?)^---$/m, 1], permitted_classes: [Date, Time])
+      name = File.basename(path, ".md")
+      front_matter["categories"] ||= front_matter["category"]
+      front_matter.merge("date" => (front_matter["date"] || name[0, 10]).to_s[0, 10], "slug" => name[11..])
+    }.sort_by { |post| post["date"] }.reverse
+  end
+
+  def link_to(post)
+    post["canonical_url"] || "/blog/#{post["slug"]}"
+  end
+
+  # Titles and summaries have curly quotes on the page, but not in front matter
+  def straight_quotes(text)
+    text.tr("‘’“”", "''\"\"")
+  end
+
+  # Checks which posts are visible, and the total for each year
+  def assert_lists_by_year(expected)
+    years = expected.group_by { |post| post["date"][0, 4] }
+
+    assert_equal years.map { |year, items| "#{year} #{items.size} post#{"s" if items.size != 1}" },
+      page.all("main section h2").map { |heading| heading.text.split.join(" ") }
+    assert_equal expected.map { |post| link_to(post) }.sort,
+      page.all("main section li a").map { |link| link[:href].delete_prefix(page.server_url) }.sort
+  end
+
+  # Only images on this site, because the browser in this test can't open other sites
   def test_image_paths
+    checked = 0
+
     visit_all_paths do |path|
-      check_for_broken_images(current_url)
+      page_url = current_url
+      paths = page.all("img").map { |img| img[:src] }.grep(%r{\A/(?!/)})
+
+      paths.each do |image|
+        visit image
+        assert_equal 200, page.status_code, "Expected image #{image} to exist on #{page_url}"
+      end
+      checked += paths.size
     end
+
+    assert_operator checked, :>, 100
   end
 
   def test_contact_form
@@ -334,6 +375,25 @@ class SystemTest < SystemTestCase
         assert_equal 200, page.status_code
       end
     end
+
+    # The images are screenshots of these pages
+    def test_background_is_drawn
+      ["/open-graph/index.html", "/open-graph/blog/top-secret.html"].each do |path|
+        visit path
+
+        assert_selector "#open-graph canvas[style*='width']"
+        assert page.evaluate_script("document.fonts.check('22px \"Departure Mono\"')")
+      end
+    end
+
+    def test_image_sizes
+      visit_all_paths do |path|
+        og_image = page.find("meta[property='og:image']", visible: false)[:content].split("https://stevepolito.design").last
+
+        # A PNG has its width and height at byte 16
+        assert_equal [1600, 800], File.binread("_site#{og_image}", 8, 16).unpack("NN"), og_image
+      end
+    end
   end
 
   class MetaDataTest < SystemTest
@@ -415,9 +475,10 @@ class SystemTest < SystemTestCase
 
     def test_page_titles
       visit_all_paths do |path|
-        title = page.find("main h1.long-shadow").text
+        title = page.find("body > header[role='banner'] h1").text
 
         refute_empty title
+        assert_no_selector "main h1"
       end
     end
   end
@@ -428,24 +489,45 @@ class SystemTest < SystemTestCase
 
       assert_accessible page
       assert_equal "Steve Polito is a full stack web developer in the Boston Area", page.title
-      within "main" do
-        page.assert_selector "h1", text: "Steve Polito is a full stack web developer in the Boston Area"
+      within "header[role='banner']" do
+        page.assert_selector "h1", text: "Steve Polito is a full stack web developer in the Boston Area", count: 1
       end
     end
 
     def test_latest_posts
       visit "/"
+      newest = posts.first(3)
 
-      within "main section[role='region'][aria-labelledby='latest-posts']" do
-        page.assert_selector "h2", text: "Latest Posts", id: "latest-posts"
-        page.assert_selector "article", count: 3
-        assert_link "View All Posts", href: "/blog"
+      within "header[role='banner'] ul[aria-labelledby='latest-posts']" do
+        page.assert_selector "li", count: 3
 
-        within "article:first-of-type" do
-          page.assert_selector "header h2"
-          page.assert_selector "header h2 ~ p", count: 1
-          page.assert_selector "header h2 ~ a", count: 1, text: "Read More"
+        newest.zip(page.all("li a")).each do |post, link|
+          assert_equal post["title"], straight_quotes(link.text)
+          assert_equal link_to(post), link[:href].delete_prefix(page.server_url)
         end
+      end
+      assert_selector "#latest-posts", text: "Latest"
+    end
+
+    def test_about_me
+      visit "/"
+
+      within "main section[aria-labelledby='about-me']" do
+        assert_selector "h2#about-me", text: "About me"
+        assert_text "Add about me section to homepage"
+        assert_link "thoughtbot"
+      end
+    end
+
+    def test_featured_post
+      visit "/"
+      post = posts.find { |front_matter| front_matter["featured_line"] }
+
+      within "main section[aria-labelledby='featured-post']" do
+        assert_selector "p", exact_text: post["featured_line"]
+        assert_selector "h2#featured-post", text: post["title"]
+        assert_includes straight_quotes(text), post["excerpt"]
+        assert_link "Read the post", href: link_to(post)
       end
     end
   end
@@ -459,37 +541,82 @@ class SystemTest < SystemTestCase
         within "body header[role='banner'] nav" do
           assert_link "Blog", href: "/blog"
           assert_link "Contact", href: "/contact"
-          assert_selector "a[aria-label='Twitter'][href='https://twitter.com/stevepolitodsgn']"
-          assert_selector "a[aria-label='GitHub'][href='https://github.com/stevepolitodesign']"
-          assert_selector "a[aria-label='RSS'][href*='feed.xml']"
+          assert_link "GitHub", href: "https://github.com/stevepolitodesign"
+          assert_link "RSS", href: "/feed.xml"
+          assert_selector "a", count: 4
         end
       end
     end
 
-    def test_sidebar
+    def test_footer
+      visit_all_paths do |path|
+        within "body > footer nav[aria-label='Footer']" do
+          assert_link "Blog", href: "/blog"
+          assert_link "Contact", href: "/contact"
+          assert_link "GitHub", href: "https://github.com/stevepolitodesign"
+          assert_link "RSS", href: "/feed.xml"
+          assert_selector "a", count: 4
+        end
+      end
+    end
+
+    def test_pages_that_are_not_posts_have_no_post_details
       visit "contact.html"
 
-      within "main aside" do
-        page.assert_selector "p", text: "References", count: 0
+      within "main" do
+        assert_selector "h2", text: "Want to get in touch?"
+        assert_no_selector "time"
+        assert_no_text "References"
+        assert_no_selector "h2", text: "Tags"
       end
+    end
+
+    def test_link_to_the_content
+      visit "/blog/rails-setup-script-improvements.html"
+
+      assert_selector "header[role='banner'] a[href='#content']", text: "Read the article"
+      assert_selector "main#content"
     end
   end
 
   class BlogTest < SystemTest
+    # All tests share one browser, so undo the window sizes and print mode that some of these set
+    def teardown
+      super
+      browser = Capybara.current_session.driver.browser
+      browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+      browser.execute_cdp("Emulation.setEmulatedMedia", media: "")
+    end
+
     def test_blog
       visit "blog.html"
 
       assert_accessible page
       assert_equal "Latest posts from Steve Polito", page.title
-      within "main section[role='region'][aria-labelledby='latest-posts']" do
-        page.assert_selector "h2", text: "Latest Posts", id: "latest-posts"
+      assert_lists_by_year posts
+    end
 
-        within "article:first-of-type" do
-          page.assert_selector "header h2"
-          page.assert_selector "header h2 ~ p", count: 1
-          page.assert_selector "header h2 ~ a", count: 1, text: "Read More"
-        end
+    # The rules that hide posts are written for each category, in _includes/topic_styles.liquid
+    def test_topics
+      visit "blog.html"
+      topics = posts.flat_map { |post| post["categories"] || [] }.tally
+
+      within("fieldset") do
+        assert_selector "legend", text: "Topics"
+        assert_equal ["Everything (#{posts.size})"] + topics.map { |topic, count| "#{topic} (#{count})" }.sort,
+          page.all("label").map(&:text).then { |first, *others| [first] + others.sort }
+        assert page.find("label", text: "Everything").find("input", visible: :all).checked?
       end
+
+      topics.each_key do |topic|
+        page.all("fieldset label").find { |label| label.text.start_with?("#{topic} (") }.click
+
+        assert_lists_by_year posts.select { |post| post["categories"]&.include?(topic) }
+      end
+
+      page.find("fieldset label", text: "Everything").click
+
+      assert_lists_by_year posts
     end
 
     def test_video
@@ -505,10 +632,10 @@ class SystemTest < SystemTestCase
     def test_resources
       visit_post "post_with_resources"
 
-      within "main aside" do
-        page.assert_selector "p", text: "References"
+      within "main" do
+        assert_selector "h2", text: "References", count: 1
 
-        within "ul li" do
+        within "h2 + ul li" do
           assert_link "Resource One", href: "https://example.com"
         end
       end
@@ -517,10 +644,10 @@ class SystemTest < SystemTestCase
     def test_resources_as_json
       visit_post "post_with_resources_as_json"
 
-      within "main aside" do
-        page.assert_selector "p", text: "References"
+      within "main" do
+        assert_selector "h2", text: "References", count: 1
 
-        within "ul li" do
+        within "h2 + ul li" do
           assert_link "Resource One", href: "https://example.com"
         end
       end
@@ -560,7 +687,7 @@ class SystemTest < SystemTestCase
     def test_pages_without_code_do_not_load_prism
       visit_post "post_with_video"
 
-      assert_no_selector "script", visible: false
+      assert_equal ["/assets/js/pixels.js"], page.all("script", visible: false).map { |script| script[:src] }
     end
 
     def test_images_have_dimensions
@@ -572,36 +699,94 @@ class SystemTest < SystemTestCase
     def test_no_resources
       visit_post "post_with_video"
 
-      within "main aside" do
-        page.assert_selector "p", text: "References", count: 0
+      within "main" do
+        assert_no_text "References"
+        assert_no_selector "h2 + ul"
       end
     end
 
     def test_tags_and_categories
       visit_post "post_with_tags"
 
-      within "main aside" do
+      within "main" do
+        assert_selector "p", text: "Jan 3, 2022 in Ruby on Rails"
         assert_link "Ruby on Rails", href: "/categories/ruby-on-rails"
-        assert_link "Tutorial", href: "/tags/tutorial"
+        assert_selector "h2", text: "Tags", count: 1
+
+        within "h2 + ul li" do
+          assert_link "Tutorial", href: "/tags/tutorial"
+        end
       end
     end
 
-    def test_tags_and_categories_on_post
-      visit "blog.html"
-
-      within "main aside" do
-        assert_selector "p", text: "Categories"
-        assert_selector "p", text: "Tags"
-        assert_selector "ul li"
-        assert_link "Ruby on Rails", href: "/categories/ruby-on-rails"
-        assert_link "Tutorial", href: "/tags/tutorial"
-      end
-    end
-
-    def test_post_navigation
+    def test_no_tags
       visit_post "post_with_no_meta_data"
 
-      assert_selector "nav[aria-label='Post navigation']"
+      assert_no_selector "main h2"
+    end
+
+    def test_navigation_on_posts
+      visit_post "post_with_no_meta_data"
+
+      assert_equal ["Main", "Footer"], page.all("nav").map { |nav| nav["aria-label"] }
+    end
+
+    def test_introduction
+      visit_post "post_with_meta_data"
+
+      assert_selector "main .introduction", exact_text: "Custom excerpt", count: 1
+    end
+
+    def test_introduction_is_never_bigger_than_the_headings
+      font_size = "return parseFloat(getComputedStyle(document.querySelector(arguments[0])).fontSize)"
+      visit "/fixtures/kitchen_sink.html"
+
+      # Window width => sizes of the introduction, h2 and h3
+      {1280 => [33, 44, 33], 700 => [33, 33, 22], 390 => [22, 33, 22], 320 => [22, 22, 22]}.each do |width, expected|
+        resize_to width
+
+        sizes = ["main .introduction", "main h2", "main h3"].map { |element| page.execute_script(font_size, element) }
+        assert_equal expected, sizes, "#{width}px"
+      end
+    end
+
+    # Jekyll makes the excerpt from the first paragraph, which would be there twice
+    def test_generated_excerpts_are_not_introductions
+      visit_post "post_with_no_meta_data"
+
+      assert_no_selector ".introduction"
+      assert_selector "main p", exact_text: "Post with no meta data", count: 1
+    end
+
+    def test_tables_can_be_scrolled_with_the_keyboard
+      visit_post "kitchen_sink"
+
+      assert_selector "main table", count: 3
+      assert_no_selector "main table:not([tabindex='0'])"
+    end
+
+    def test_layout_of_every_element
+      visit "/fixtures/kitchen_sink.html"
+
+      [320, 390, 820, 1280].each do |width|
+        resize_to width
+        before = layout
+        page.execute_script("dispatchEvent(new Event('beforeprint'))")
+        assert_selector "pre .token.string"
+
+        assert_equal before["window_width"], before["page_width"], "Scrolls sideways at #{width}px"
+        assert_equal [[0, before["page_width"]]], before["code"].uniq, "Code doesn't reach both edges at #{width}px"
+        assert_equal before, layout, "Highlighting moves the page at #{width}px"
+        assert page.evaluate_script(<<~JS), "A copy button isn't inside its code at #{width}px"
+          [...document.querySelectorAll(".code-toolbar")].every((block) => {
+            const code = block.querySelector("pre").getBoundingClientRect();
+            const button = block.querySelector("button").getBoundingClientRect();
+            return button.top > code.top && button.bottom < code.bottom;
+          })
+        JS
+
+        page.refresh
+      end
     end
 
     def test_image_links
@@ -640,6 +825,61 @@ class SystemTest < SystemTestCase
         assert_selector "a[href='http://external.com']"
       end
     end
+
+    def test_code_gets_narrower_with_the_window
+      scroll_widths = 'return [...document.querySelectorAll("pre")].map((pre) => pre.scrollWidth)'
+      highlight = "dispatchEvent(new Event('beforeprint'))"
+      visit "/fixtures/kitchen_sink.html"
+      resize_to 390
+      page.execute_script(highlight)
+      assert_selector ".line-highlight", count: 2
+      expected = page.execute_script(scroll_widths)
+
+      resize_to 1280
+      page.refresh
+      page.execute_script(highlight)
+      assert_selector ".line-highlight", count: 2
+      resize_to 390
+
+      assert_equal expected, page.execute_script(scroll_widths)
+    end
+
+    # They have the letters of the title in them, which would be printed twice
+    def test_dithered_backgrounds_are_not_printed
+      visit "/fixtures/kitchen_sink.html"
+      assert_selector "canvas"
+
+      page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", media: "print")
+
+      assert_no_selector "canvas"
+    end
+
+    private
+
+    def resize_to(width)
+      page.driver.browser.execute_cdp(
+        "Emulation.setDeviceMetricsOverride", width: width, height: 900, deviceScaleFactor: 1, mobile: false
+      )
+      # The browser tells the page about its new size just before it draws the next frame
+      page.evaluate_async_script("requestAnimationFrame(() => requestAnimationFrame(arguments[0]))")
+    end
+
+    # Where everything on the page is, in whole pixels. Prism wraps code in a div, so that's left out.
+    def layout
+      page.evaluate_script(<<~JS)
+        (() => {
+          const box = (element) => element.getBoundingClientRect();
+          return {
+            window_width: document.documentElement.clientWidth,
+            page_width: document.documentElement.scrollWidth,
+            page_height: document.body.scrollHeight,
+            code: [...document.querySelectorAll("pre")].map((pre) => [Math.round(box(pre).left), Math.round(box(pre).width)]),
+            tops: [...document.querySelectorAll("main :is(h2, h3, h4, h5, p, pre, li, table, blockquote)")]
+              .map((element) => Math.round(box(element).top + scrollY)),
+          };
+        })()
+      JS
+    end
   end
 
   class ArchiveTest < SystemTest
@@ -648,15 +888,7 @@ class SystemTest < SystemTestCase
 
       assert_accessible page
       assert_equal "Latest Ruby on Rails posts from Steve Polito", page.title
-      within "main section[role='region'][aria-labelledby='latest-posts']" do
-        page.assert_selector "h2", text: "Latest Posts", id: "latest-posts"
-
-        within "article:first-of-type" do
-          page.assert_selector "header h2"
-          page.assert_selector "header h2 ~ p", count: 1
-          page.assert_selector "header h2 ~ a", count: 1, text: "Read More"
-        end
-      end
+      assert_lists_by_year posts.select { |post| post["categories"]&.include?("Ruby on Rails") }
     end
 
     def test_tag
@@ -664,15 +896,7 @@ class SystemTest < SystemTestCase
 
       assert_accessible page
       assert_equal "Latest Opinion posts from Steve Polito", page.title
-      within "main section[role='region'][aria-labelledby='latest-posts']" do
-        page.assert_selector "h2", text: "Latest Posts", id: "latest-posts"
-
-        within "article:first-of-type" do
-          page.assert_selector "header h2"
-          page.assert_selector "header h2 ~ p", count: 1
-          page.assert_selector "header h2 ~ a", count: 1, text: "Read More"
-        end
-      end
+      assert_lists_by_year posts.select { |post| post["tags"]&.include?("Opinion") }
     end
   end
 end

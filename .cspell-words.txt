@@ -26,6 +26,7 @@ dashicons
 digg
 downvote
 drush
+editmsg
 emph
 endcapture
 endcomment
@@ -34,6 +35,7 @@ endraw
 eventmachine
 fastimage
 flexslider
+forloop
 frontmatter
 geofield
 gnar
@@ -76,6 +78,7 @@ selinger
 setiawan
 shrinktheweb
 smacss
+smartify
 smartqueue
 smartqueues
 sqids

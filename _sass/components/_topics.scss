@@ -1,0 +1,77 @@
+// The buttons that filter the blog page. Which posts each one shows is in
+// _includes/topic_styles.liquid, because that depends on the categories.
+.topics {
+  margin-bottom: 66px;
+}
+
+.topics__title {
+  @include pixel-text;
+
+  margin-bottom: 12px;
+}
+
+.topics__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  @media (min-width: $breakpoint-sm) {
+    gap: 11px;
+  }
+}
+
+.topics__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.topics__count {
+  // With the 14px space before it, this makes 11px
+  margin-left: -3px;
+  color: $color-text-muted;
+}
+
+.topics__button {
+  @include pixel-text(22px, 22px);
+
+  position: relative;
+  padding: 6px 9px;
+  cursor: pointer;
+  border: 2px solid $color-line;
+
+  @media (min-width: $breakpoint-sm) {
+    padding: 9px 12px;
+  }
+
+  &:has(:checked) {
+    @include dither("button-red", 16px, 44px, bottom left, repeat-x);
+
+    color: $color-on-accent;
+    background-color: $color-accent;
+    border-color: $color-active;
+  }
+
+  &:hover {
+    color: $color-on-dark;
+    background: $color-line;
+  }
+
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+
+  &:active {
+    color: $color-on-accent;
+    background: $color-active;
+    border-color: $color-active;
+  }
+
+  &:has(:checked) .topics__count,
+  &:hover .topics__count,
+  &:active .topics__count {
+    color: inherit;
+  }
+}

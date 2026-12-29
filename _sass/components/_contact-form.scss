@@ -1,58 +1,58 @@
-.contact-form__row {
-  display: flex;
-  flex-wrap: wrap;
-  margin-right: -$gutter;
-  margin-left: -$gutter;
+.contact-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  justify-items: start;
+  margin-top: 44px;
+
+  @media (min-width: $breakpoint-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .contact-form__field {
-  flex-shrink: 0;
   width: 100%;
-  max-width: 100%;
-  padding-right: $gutter;
-  padding-left: $gutter;
 }
 
-// As wide as what's in it, so that two can share a row
-.contact-form__field--narrow {
-  width: auto;
+.contact-form__field--wide {
+  grid-column: 1 / -1;
 }
 
 .contact-form__label {
-  margin-bottom: $space-2;
+  @include pixel-text;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.contact-form__hint {
+  color: $color-text-muted;
 }
 
 .contact-form__input {
   display: block;
   width: 100%;
-  padding: 0.375rem 0.75rem;
-  font-size: 1rem;
-  font-weight: 400;
+  padding: 12px 14px;
+  margin-top: 6px;
+  font-size: 1.25rem;
   line-height: 1.5;
-  color: $color-text;
+  color: $gray-900;
   appearance: none;
-  background-color: $color-surface;
-  background-clip: padding-box;
-  border: 1px solid $color-border;
+  background-color: $color-page;
+  border: 2px solid $color-line;
   border-radius: 0;
-  transition:
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
 
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+  &:hover {
+    box-shadow: inset 0 0 0 2px $color-line;
   }
 
   &:focus {
-    background-color: $color-page;
-    border-color: $color-focus-border;
-    outline: 0;
-    box-shadow: 0 0 0 0.25rem $color-focus;
+    outline: 4px solid $color-focus;
+    outline-offset: 0;
+    box-shadow: none;
   }
 }
 
-.contact-form__hint {
-  margin-top: $space-1;
-  font-size: 0.875em;
-  color: $color-text-muted;
+.contact-form__input--tall {
+  height: 178px;
 }

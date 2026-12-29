@@ -1,0 +1,175 @@
+// "About me" on the home page, which looks like a commit message open in Vim.
+// pixels.js draws the dither on the canvas.
+.about {
+  @include pixel-text(22px, 28px);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  color: $color-on-dark;
+  background-color: $color-dark;
+}
+
+.about__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.about__tabs,
+.about__status,
+.about__command {
+  position: relative;
+}
+
+.about__tabs {
+  line-height: 33px;
+  background-color: $color-darker;
+}
+
+.about__tab {
+  @include pixel-text;
+
+  display: inline-block;
+  padding: 0 14px;
+  margin: 0 0 0 -14px;
+  vertical-align: top;
+  color: $color-darker;
+  background: $color-on-dark;
+}
+
+.about__file {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 18px;
+  counter-reset: line;
+}
+
+.about__line {
+  position: relative;
+  min-height: 28px;
+  margin: 0;
+  text-wrap: pretty;
+  counter-increment: line;
+
+  // There's only room for line numbers beside the text on wide screens
+  &::before {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    display: none;
+    width: 3ch;
+    margin-right: 14px;
+    text-align: right;
+    text-indent: 0;
+    color: $color-on-dark-muted;
+    content: counter(line);
+
+    @media (min-width: $breakpoint-xl) {
+      display: block;
+    }
+  }
+}
+
+.about__line--comment {
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  color: $color-on-dark-muted;
+}
+
+.about__value {
+  color: $color-on-dark;
+}
+
+.about__link {
+  color: $color-on-dark;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+
+  &:focus-visible {
+    @include focus-ring-on-dither;
+  }
+
+  &:active {
+    color: $color-darker;
+    text-decoration: none;
+    background-color: $color-on-dark;
+  }
+}
+
+// Fills the rest of the screen with ~. The ones that don't fit wrap into columns
+// off to the side, where they're cut off.
+.about__rest {
+  display: flex;
+  flex: 1 1 0;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  min-height: 56px;
+  overflow: hidden;
+  color: $color-on-dark-muted;
+
+  @media (min-width: $breakpoint-xl) {
+    margin-left: -42px;
+  }
+}
+
+.about__empty {
+  width: 100%;
+  height: 28px;
+}
+
+.about__status {
+  line-height: 33px;
+  color: $color-darker;
+  background-color: $color-on-dark;
+}
+
+.about__status-inner {
+  display: flex;
+  gap: 28px;
+}
+
+.about__position {
+  margin-left: auto;
+
+  @media (min-width: 701px) {
+    margin-left: 0;
+  }
+}
+
+.about__detail {
+  display: none;
+
+  @media (min-width: 701px) {
+    display: inline;
+  }
+}
+
+.about__detail--type {
+  margin-left: auto;
+}
+
+.about__command {
+  line-height: 40px;
+  background-color: $color-darker;
+}
+
+.about__cursor {
+  display: inline-block;
+  width: 14px;
+  height: 24px;
+  vertical-align: -5px;
+  background-color: $color-on-dark;
+}

@@ -1,0 +1,95 @@
+// Code blocks reach both edges of the screen, and their text starts at the left edge
+// of the article. .article sets --edge, the space beside its text. In a list, a block
+// also has to get past the list's indent.
+//
+// Prism puts a div.code-toolbar around a block when it highlights it. Everything here
+// has to look the same with and without it, or the page moves as you scroll.
+pre {
+  --indent: 0px;
+  --space: 48px;
+
+  width: 100cqw;
+  padding: var(--space) var(--edge);
+  margin: 2em 0 0 calc(-1 * (var(--edge) + var(--indent)));
+  overflow-x: auto;
+  font-family: $font-code;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: $color-code-text;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  background-color: $color-dark;
+
+  // pixels.js replaces this with a pattern that fits the block
+  @include dither("code-fallback", 16px, 128px, bottom left, repeat-x);
+
+  @media (min-width: $breakpoint-lg) {
+    --space: 72px;
+
+    margin-top: 56px;
+    font-size: 22px;
+  }
+
+  // As wide as its longest line, so that there's space after it when it's scrolled
+  > code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 0;
+    font: inherit;
+    background: none;
+  }
+}
+
+// :where makes the second selector as weak as the first
+pre + *,
+div:where(.code-toolbar) + * {
+  margin-top: 2em;
+
+  @media (min-width: $breakpoint-lg) {
+    margin-top: 56px;
+  }
+}
+
+pre + h2,
+div:where(.code-toolbar) + h2 {
+  margin-top: 2em;
+}
+
+li pre {
+  --indent: #{$list-indent};
+  --space: 28px;
+
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+li > pre + *,
+li > div:where(.code-toolbar) + * {
+  margin-top: 0;
+}
+
+li li pre {
+  --indent: calc(2 * #{$list-indent});
+}
+
+li > p + pre,
+li > p + div:where(.code-toolbar) > pre {
+  margin-top: 0.6em;
+}
+
+li li li pre {
+  --indent: calc(3 * #{$list-indent});
+}
+
+// Inside, so that the block doesn't cut it off
+pre:focus-visible {
+  outline: 4px solid $white;
+  outline-offset: -8px;
+}
+
+li > pre:last-child,
+li > div:where(.code-toolbar):last-child > pre {
+  margin-bottom: 0;
+}

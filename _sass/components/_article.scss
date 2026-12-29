@@ -1,0 +1,61 @@
+// A centered column of text. --text is its size and --edge is the space beside it,
+// which base/_code.scss uses to take code blocks to the edges of the screen.
+.article {
+  --text: 1.25rem;
+  --edge: max(#{$gutter}, calc(50cqw - #{$width-article / 2}));
+
+  padding-top: 56px;
+  padding-bottom: 88px;
+  margin-bottom: 64px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+
+  @media (min-width: 481px) {
+    margin-bottom: 88px;
+  }
+
+  @media (min-width: $breakpoint-sm) {
+    --text: 1.5rem;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    --text: 1.75rem;
+
+    padding-top: 88px;
+    padding-bottom: 132px;
+  }
+}
+
+// On pages that aren't posts
+.article--page {
+  margin-bottom: 0;
+}
+
+.article__body {
+  font-size: var(--text);
+  line-height: 1.65;
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+.article__meta {
+  @include pixel-text;
+}
+
+.article__section-title {
+  @include pixel-text;
+  @include red-bar(22px, 40px);
+
+  margin-top: 66px;
+
+  @media (min-width: $breakpoint-lg) {
+    @include pixel-size(33px, 44px);
+  }
+
+  & + * {
+    margin-top: 22px;
+  }
+}

@@ -1,0 +1,62 @@
+// The home page's featured post. pixels.js draws the dither on the canvas.
+.featured-post {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: $gray-100;
+}
+
+.featured-post__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.featured-post__inner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.featured-post__label {
+  @include pixel-text;
+
+  margin: 0;
+}
+
+.featured-post__line {
+  @include pixel-text(33px, 48px);
+
+  max-width: 14em;
+  padding: 32px 0;
+  margin: auto 0;
+
+  @media (min-width: 701px) {
+    font-size: 66px;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 1101px) {
+    font-size: 88px;
+  }
+}
+
+.featured-post__title {
+  @include pixel-text;
+  @include red-bar(22px, 33px);
+
+  margin: 0;
+}
+
+.featured-post__summary {
+  max-width: 640px;
+  margin: 8px 0 28px;
+  font-size: 1.25rem;
+}

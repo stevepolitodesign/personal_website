@@ -1,29 +1,27 @@
-@import "mixins";
-
 @import "base/variables";
 @import "base/mixins";
 
-@import "prism";
-@import "syntax_highlight";
-
+// The order matters: later files change the space around elements in earlier ones
 @import "base/reset";
-@import "base/typography";
 @import "base/tables";
+@import "base/typography";
+@import "base/code";
+@import "prism";
 
+@import "components/about";
+@import "components/article";
 @import "components/button";
-@import "components/card";
-@import "components/container";
 @import "components/contact-form";
+@import "components/container";
 @import "components/expandable-image";
-@import "components/long-shadow";
-@import "components/page-layout";
-@import "components/page-title";
-@import "components/post-navigation";
-@import "components/read-more";
-@import "components/section-title";
+@import "components/featured-post";
+@import "components/heading-link";
+@import "components/introduction";
+@import "components/latest-posts";
+@import "components/post-list";
+@import "components/site-footer";
 @import "components/site-header";
 @import "components/social-image";
-@import "components/stack";
+@import "components/tag-list";
+@import "components/topics";
 @import "components/video";
-@import "components/view-all";
-@import "components/visually-hidden";

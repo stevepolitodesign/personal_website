@@ -1,0 +1,24 @@
+{% comment %} Sorts by the number of posts, which has to be the same length for each to sort as text {% endcomment %}
+{% assign topics = '' | split: '' %}
+{% for category in site.categories %}
+  {% assign count = category[1].size | prepend: '0000' | slice: -4, 4 %}
+  {% assign topic = count | append: category[0] %}
+  {% assign topics = topics | push: topic %}
+{% endfor %}
+{% assign topics = topics | sort | reverse %}
+<fieldset class="topics">
+  <legend class="topics__title">Topics</legend>
+  <div class="topics__list">
+    <label class="topics__button">
+      <input class="topics__input" type="radio" name="topic" id="topic-everything" checked>
+      Everything <span class="topics__count">({{ site.posts.size }})</span>
+    </label>
+    {% for topic in topics %}
+      {% assign name = topic | slice: 4, topic.size %}
+      <label class="topics__button">
+        <input class="topics__input" type="radio" name="topic" id="topic-{{ name | slugify }}">
+        {{ name }} <span class="topics__count">({{ topic | slice: 0, 4 | plus: 0 }})</span>
+      </label>
+    {% endfor %}
+  </div>
+</fieldset>
