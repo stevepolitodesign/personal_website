@@ -79,7 +79,6 @@ I will be using [WP-CLI](https://wp-cli.org/) to generate the custom post type. 
    - Creating a **mu-plugins** directory ensures any code in this directory will be loaded. This is more effective than adding code to your theme's **functions.php** file, since switching themes would remove the custom post type.
 1. Within the **mu-plugins** directory, create a **custom-post-types.php** file
 1. In a terminal window, run `wp scaffold post-type store --dashicon=dashicons-store | pbcopy`.
-
    1. The `| pbcopy` command will copy the generated code. Note that you won't see any output in your terminal.
    1. Paste the code into **custom-post-types.php**
 
@@ -237,7 +236,6 @@ We need a way to store geocoded data to our post type. This will be necessary wh
 
 1. Install and activate [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/)
 1. Navigate to **/wp-admin/post-new.php?post_type=acf-field-group** and add a new field group
-
    1. Name the field group **Address**
    1. Add a new **field**
    1. Set the **Field Label** to **Address**
@@ -485,7 +483,6 @@ We have everything we need to run a proximity search on our custom post type. No
    ![custom page template for proximity search](/assets/images/posts/create-a-proximity-search-in-wordpress/5.1.png)
 
 1. Add the form markup to the page template.
-
    1. The **value** for each field is dynamically rendered based on the parameters in the URL. This means that the values will persist. For example, if I navigate to my search page and append the url with **/?proximity=100&units=Miles**, the **proximity** input will have **100** as a value
    1. Pay special attention to the value of the **units** select list. One **option** is set to **K** because that is a value the **YOUR_THEME_NAME_get_distance** function can calculate (`if ($unit == "K")`). If no value is set, or if the value is not **K** or **N**, **YOUR_THEME_NAME_get_distance** will just calculate in miles.
    1. The form **action** is set to `<?php echo get_permalink(); ?>` to ensure get request is made to the current page.
@@ -606,7 +603,6 @@ At this point, we still have not displayed anything to the user. In the next sec
 Now we need to craft the correct query in order to display the results.
 
 1. We need to create an array of arguments to pass to a new **WP_Query**. The arguments will depend on if the user made a search, and if there were any results. Add the following code to the code from 6.2.
-
    1. If a search was made, and there are results in the **$results** array, we use the [post\_\_in](https://codex.wordpress.org/Class_Reference/WP_Query#Post_.26_Page_Parameters) parameter. This will limit our results to ones within our proximity.
    1. If a search was made, but there are no results in the **$results** array, we return an empty array. This will in turn yield no results.
    1. Finally, if no search was made we update the **$results_args** to display all results.

@@ -372,11 +372,9 @@ Now that we have a page template to load the form, we need to build the form.
    ```
 
 1. Create a whitelist of fields you wish the form to display. This step is necessary for our form because we don't want anonymous users to have access to the **Featured** field. This field is only intended for admins.
-
    - Navigate to the **Recipe Field Group** and take note of the field keys. If you don't see the field keys, make sure they're enabled under **Screen Options**
 
    ![enable field keys under screen options](/assets/images/posts/wordpress-acf-front-end-form-tutorial/2.1.gif)
-
    - Store the field keys in an array. Make sure not to store the field key for the **Featured** field, since we don't want anonymous users to have access to that field.
 
    ```php

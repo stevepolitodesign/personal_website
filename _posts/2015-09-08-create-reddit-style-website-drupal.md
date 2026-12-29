@@ -114,7 +114,6 @@ Now we have everything we need to create a view that will display our content an
    ![](/assets/images/posts/create-reddit-style-website-drupal/Screen-Shot-2015-09-07-at-6.34.44-PM.png)
 
 4. Under **RELATIONSHIPS** add a **Content: Vote results** relationship.
-
    1. Set the **Value type** to **points**
    2. Set the **Vote tag** to **Normal Vote**
    3. Set the **Aggregation function** to **Average vote**
@@ -122,7 +121,6 @@ Now we have everything we need to create a view that will display our content an
    ![](/assets/images/posts/create-reddit-style-website-drupal/Screen-Shot-2015-09-10-at-6.00.08-AM.png)
 
 5. Under **FILTER CRITERIA** add a **Content: Post date** field.
-
    1. Select **Expose this filter to visitors, to allow them to change it**
    2. Under **Filter type to expose** select **Grouped filters**
    3. Under **Widget type** chose **Select**
@@ -138,7 +136,6 @@ Now we have everything we need to create a view that will display our content an
    ![](/assets/images/posts/create-reddit-style-website-drupal/Screen-Shot-2015-09-10-at-5.49.10-AM.png)
 
 6. Under **SORT CRITERIA** add **Vote results: Value**
-
    1. Select **Expose this sort to visitors, to allow them to change it**
    2. Relationship **Vote results**
    3. Select **Sort descending**
@@ -147,7 +144,6 @@ Now we have everything we need to create a view that will display our content an
    ![](/assets/images/posts/create-reddit-style-website-drupal/Screen-Shot-2015-09-07-at-6.27.53-PM.png)
 
 7. Under **SORT CRITERIA** add **Content: Post date**
-
    1. Select **Expose this sort to visitors, to allow them to change it**
    2. Select **Sort descending**
    3. Under **Granularity** select **Second**

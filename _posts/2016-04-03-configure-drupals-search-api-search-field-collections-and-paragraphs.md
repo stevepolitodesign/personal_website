@@ -49,7 +49,6 @@ This tutorial will assume that you are somewhat familiar with the [Search API](h
    ![](/assets/images/posts/configure-drupals-search-api-search-field-collections-and-paragraphs/Screen-Shot-2016-04-03-at-2.53.42-PM.png)
 
 2. Under **ADD RELATED FIELDS** find your paragraph and field collection fields and add them.
-
    1. For the field collection field, you will need to first add the field collection field. Once added, you will be able to relate the field collection to the content type it's associated with.
 
    ![](/assets/images/posts/configure-drupals-search-api-search-field-collections-and-paragraphs/Screen-Shot-2016-04-03-at-2.54.19-PM.png)

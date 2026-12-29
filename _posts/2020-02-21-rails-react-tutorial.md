@@ -389,7 +389,6 @@ Luckily devise gives us the option to [style these views](https://github.com/hea
 
 1. In a terminal window run `rails generate devise:views`.
 1. Open up `app/views/devise/sessions/new.html.erb` and add the following.
-
    - Note that I am simply adjusting the markup, and not affecting functionality. This is strictly a cosmetic edit.
 
    ```erb
@@ -1746,7 +1745,6 @@ Since our application requires us to pass a `csrf-token` into the `header` of an
        }
      </code>
    </pre>
-
    - Here we're simply importing our `<setAxiosHeaders>` component, and calling it before we make our `post` request.
 
 Now if you try and add a new `TodoItem`, it should successfully load.
@@ -1808,7 +1806,6 @@ Now that we're able to add `TodoItems`, let's create the ability to have them re
        };
      </code>
    </pre>
-
    - First we import both `axios` and `setAxiosHeaders` so that we'll be able to make requests to our API.
    - Then we bind `handleDestroy` in order for the keyword `this` to work when called in the Delete `button`.
    - We store the API endpoint of the `TodoItem` in `this.path` within the `constructor` function. This will be helpful later when we need to update our `TodoItems`.
@@ -1844,7 +1841,6 @@ Now that we're able to add `TodoItems`, let's create the ability to have them re
        }
      </code>
    </pre>
-
    - Here we simply add a `getTodoItems` prop to the `<TodoItem>` component. This allows the `<TodoItem>` component to update state.
 
 If you [login](http://localhost:3000/users/sign_in) to the application and visit `http://localhost:3000/` you should see that you're now able to delete `TodoItems`.
@@ -1936,7 +1932,6 @@ Now that we're able to create and destroy `TodoItems`, let's add the ability to 
        export default TodoItem;
      </code>
    </pre>
-
    - First, we bind `handleChange` and `updateTodoItem` in order for the keyword `this` to work in any callbacks.
    - Then we create a [ref](https://reactjs.org/docs/refs-and-the-dom.html#creating-refs) to the input and checkbox field via `this.inputRef = React.createRef();` and `this.completedRef = React.createRef();`. This is used to get the values from these fields.
      - Note that we also add `ref={this.inputRef}` and `ref={this.inputRef}` to the `input` and `checkbox` respectively.
@@ -1996,7 +1991,6 @@ One way to solve this is to [debounce](https://css-tricks.com/debouncing-throttl
        }
      </code>
    </pre>
-
    - First we move `setState` into the `handleChange` method.
      - This ensures that the `state` is immediately updated when the `onChange` event is fired.
    - Next we update our `updateTodoItem` method to call a `debounce` function which will be invoked 1000 milliseconds (1 second) after it is called.
@@ -2048,7 +2042,6 @@ Now that we can successfully create, update, and delete `TodoItems`, let's add t
        };
      </code>
    </pre>
-
    - First we import `PropTypes` so that we can handle [typechecking](https://reactjs.org/docs/typechecking-with-proptypes.html), and ensure the `<TodoItems/>` component receives the correct `props`.
      - We declare the what value are required, and their type in the `TodoItems.propTypes` assignment at the bottom of the file.
    - Then we bind `handleClick` in order for the keyword `this` to work when `onClick` event is fired.
@@ -2091,7 +2084,6 @@ Now that we can successfully create, update, and delete `TodoItems`, let's add t
        };
      </code>
    </pre>
-
    - We create a [ternary operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) that will render a class to either show or hide the `<TodoItem/>` depending on whether or not the `hideCompletedTodoItems` and `props` is true or not.
      - Note that this `prop` will be passed down from the `<TodoApp/>` component, which will hold the value of `hideCompletedTodoItems` in `state`.
 
@@ -2141,7 +2133,6 @@ Now that we can successfully create, update, and delete `TodoItems`, let's add t
        }
      </code>
    </pre>
-
    - First we add `hideCompletedTodoItems` to `state`, and set it to `false` be default.
      - This will allow us to pass the value of `hideCompletedTodoItems` into both the `<TodoItems/>` and `<TodoItem/>` components as `props`. Whenever the `hideCompletedTodoItems` `state` changes, our `<TodoItems/>` and `<TodoItem/>` components will updated accordingly.
    - Next, we bind `toggleCompletedTodoItems` in order for the keyword `this` to work in any callbacks.
@@ -2247,7 +2238,6 @@ Now that we have a spinner, we need to dynamically have it load.
        }
      </code>
    </pre>
-
    - First we import our `<Spinner/>` component.
    - Then we add a `isLoading` key to `state`, and set it to `true`.
    - Next we update the `isLoading` `state` in our `getTodoItems` method.
@@ -2308,7 +2298,6 @@ Right now our application only logs errors to the console. In order to improve t
        }
      </code>
    </pre>
-
    - First we import the `<ErrorMessage/>` component.
    - Next we add a `errorMessage` key into `state`, and set the value to `null`.
    - Finally, we display the `<ErrorMessage/>` component if there is a `errorMessage`.
@@ -2363,7 +2352,6 @@ Let's handle errors that occur when a user creates or updates a `TodoItem`.
        }
      </code>
    </pre>
-
    - First we bind `handleErrors` and `clearErrors` in order for the keyword `this` to work in any callbacks.
    - Then we create a `handleErrors` method that takes the error message as an argument and use it to update the `errorMessage` `state`.
    - Next we create a `clearErrors` method that sets the `errorMessage` `state` to `null`.
@@ -2432,7 +2420,6 @@ Let's handle errors that occur when a user creates or updates a `TodoItem`.
        };
      </code>
    </pre>
-
    - First we add `this.props.clearErrors();` to the `handleSubmit` method if the POST request was successful. This will remove any errors the were previously displaying.
    - Then we replace the `console.log(error)` with `this.props.handleErrors(error);` in order to display the error message.
    - Finally, we add `handleErrors` and `clearErrors` to our `TodoForm.propTypes` assignment.
@@ -2477,7 +2464,6 @@ Let's handle errors that occur when a user creates or updates a `TodoItem`.
        };
      </code>
    </pre>
-
    - First we import `PropTypes` so that we can handle [typechecking](https://reactjs.org/docs/typechecking-with-proptypes.html), and ensure the `<ErrorMessage/>` component receives the correct `props`.
    - Then we import `lodash`, so that we can use the [.get()](https://lodash.com/docs/#get) method.
    - Next, we assign `data` to the value of `props.errorMessage.response.data` since Rails will return the error in a `data` Object within a `response` Object.
@@ -2552,7 +2538,6 @@ Now let's display errors when updating a `TodoItem`.
        }
      </code>
    </pre>
-
    - This will allow our `<TodoItem/>` component pass or clear any error messages in to the `<TodoApp/>` component.
 
 2. Next, open up `app/javascript/packs/components/TodoItem.jsx` and add the following.
@@ -2593,7 +2578,6 @@ Now let's display errors when updating a `TodoItem`.
        };
      </code>
    </pre>
-
    - First we clear any errors by calling `this.props.clearErrors();` after a successful POST request to the API.
    - Then, we display any error messages by calling `this.props.handleErrors(error);` is the POST request returns an error.
    - Finally, we require that the `<TodoItem/>` be passed a `clearErrors` `prop`.
@@ -2640,7 +2624,6 @@ Now all we need to do is display any error messages when we make a GET request t
        }
      </code>
    </pre>
-
    - Similar to previous steps, we call `this.clearErrors();` upon a successful GET request to our API.
    - If the GET requests returns an error, we pass a custom error message to the `errorMessage` state.
      - Note that we pass an Object with a `key` of `message` into the `errorMessage` Object. This is because our `<ErrorMessage/>` component expects the `errorMessage` `prop` to be an Object.
@@ -2668,7 +2651,6 @@ Now all we need to do is display any error messages when we make a GET request t
        };
      </code>
    </pre>
-
    - First, we assign `message` to the value of `props.errorMessage.message`.
      - Note that we are using the [.get()](https://lodash.com/docs/#get) method to do this. If this value does not exist, we will return `null`.
    - Then we add an `else if` conditional and render the message.

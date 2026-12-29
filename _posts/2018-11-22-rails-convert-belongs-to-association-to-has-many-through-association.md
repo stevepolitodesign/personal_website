@@ -133,7 +133,6 @@ At this point we have set up a simple `belongs_to` association. This will be the
    ```
 
 2. Update the migration file to use `def up` and `def down` methods. Specifically, add the following:
-
    - In the `def up` method use `create_table` to create a new join table.
    - In the `def up` method populate the new join table with the existing relationships.
    - In the `def up` method remove the existing `reference` column.
@@ -220,8 +219,8 @@ At this point we have set up a simple `belongs_to` association. This will be the
    ```
 
 6. Update the existing models.
-
    - Update `books_author.rb`
+
      ```ruby
      class BooksAuthor < ApplicationRecord
        belongs_to :book
@@ -229,6 +228,7 @@ At this point we have set up a simple `belongs_to` association. This will be the
      end
      ```
    - Update `book.rb`
+
      ```ruby
      class Book < ApplicationRecord
        has_many :books_authors
@@ -236,6 +236,7 @@ At this point we have set up a simple `belongs_to` association. This will be the
      end
      ```
    - Update `author.rb`
+
      ```ruby
      class Author < ApplicationRecord
        has_many :books_authors

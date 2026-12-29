@@ -11,7 +11,6 @@ gem "eventmachine", github: "eventmachine/eventmachine", ref: "e4f55083c576148e9
 gem "fastimage", "~> 2.4"
 gem "jekyll"
 gem "mdl", "~> 0.12.0"
-gem "prettier", "~> 3.2"
 gem "rake", "~> 13.0"
 
 group :jekyll_plugins do

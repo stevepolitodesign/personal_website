@@ -3,7 +3,7 @@
 # Rules: https://github.com/markdownlint/markdownlint/blob/main/docs/RULES.md
 all
 
-# Prettier decides these
+# Biome decides these
 exclude_rule "MD005" # Inconsistent indentation for list items at the same level
 exclude_rule "MD007" # Unordered list indentation
 exclude_rule "MD009" # Trailing spaces

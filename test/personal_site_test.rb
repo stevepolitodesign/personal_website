@@ -203,7 +203,7 @@ class ComponentStylesTest < Minitest::Test
   def lint(path, scss)
     Dir.mktmpdir do |dir|
       FileUtils.mkdir_p File.join(dir, "lib")
-      FileUtils.cp "biome.json", dir
+      FileUtils.cp ["biome.json", ".gitignore"], dir
       FileUtils.cp_r "lib/biome", File.join(dir, "lib")
       file = File.join(dir, "_sass", path)
       FileUtils.mkdir_p File.dirname(file)

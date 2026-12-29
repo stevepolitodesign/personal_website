@@ -16,12 +16,16 @@ or {
   },
   ScssParentSelectorSuffix() as $suffix where {
     $suffix <: r"__.*",
-    $suffix <: within CssQualifiedRule(prelude=$parent) where { $parent <: r"[\s\S]*(?:__|--)[\s\S]*" },
+    $suffix <: within CssQualifiedRule(prelude=$parent) where {
+      $parent <: r"[\s\S]*(?:__|--)[\s\S]*"
+    },
     register_diagnostic(span=$suffix, message="An element can only follow the block, not another element or a modifier.")
   },
   ScssParentSelectorSuffix() as $suffix where {
     $suffix <: r"--.*",
-    $suffix <: within CssQualifiedRule(prelude=$parent) where { $parent <: r"[\s\S]*--[\s\S]*" },
+    $suffix <: within CssQualifiedRule(prelude=$parent) where {
+      $parent <: r"[\s\S]*--[\s\S]*"
+    },
     register_diagnostic(span=$suffix, message="A modifier can't follow another modifier.")
   }
 }

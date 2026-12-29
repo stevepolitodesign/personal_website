@@ -23,48 +23,24 @@
     @for $i from 1 to $length - 1 {
       @if $type == text or $skew == false {
         @if $direction == right {
-          $shadow: $shadow +
-            $i +
-            "px " +
-            $i +
-            "px 0 " +
+          $shadow: $shadow + $i + "px " + $i + "px 0 " +
             rgba($color, 1 - $i / $length) +
             ",";
         }
         @if $direction == left {
-          $shadow: $shadow +
-            $i *
-            -1 +
-            "px " +
-            $i +
-            "px 0 " +
+          $shadow: $shadow + $i * -1 + "px " + $i + "px 0 " +
             rgba($color, 1 - $i / $length) +
             ",";
         }
       }
       @if ($type == box) and $skew == true {
         @if $direction == right {
-          $shadow: $shadow +
-            $i +
-            "px " +
-            $i +
-            "px 0 " +
-            $i *
-            0.2 +
-            "px " +
+          $shadow: $shadow + $i + "px " + $i + "px 0 " + $i * 0.2 + "px " +
             rgba($color, 1 - $i / $length) +
             ",";
         }
         @if $direction == left {
-          $shadow: $shadow +
-            $i *
-            -1 +
-            "px " +
-            $i +
-            "px 0 " +
-            $i *
-            0.2 +
-            "px " +
+          $shadow: $shadow + $i * -1 + "px " + $i + "px 0 " + $i * 0.2 + "px " +
             rgba($color, 1 - $i / $length) +
             ",";
         }
@@ -75,14 +51,7 @@
   @if $fadeout == false {
     @if $skew == true and ($type == box) {
       @for $i from 0 to $length - 1 {
-        $shadow: $shadow +
-          $i +
-          "px " +
-          $i +
-          "px 0 " +
-          $i *
-          0.1 +
-          "px " +
+        $shadow: $shadow + $i + "px " + $i + "px 0 " + $i * 0.1 + "px " +
           $color +
           ",";
       }

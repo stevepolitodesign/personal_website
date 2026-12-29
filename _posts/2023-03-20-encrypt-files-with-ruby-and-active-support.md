@@ -17,8 +17,8 @@ their files.
 
 - Encrypt text files in open source projects so that they can be committed to
   your repository without exposing sensitive information.
-- Storing credentials in an encrypted file, similar to [Rails Custom
-  Credentials][2].
+- Storing credentials in an encrypted file, similar to
+  [Rails Custom Credentials][2].
 - Taking secure personal notes.
 
 ## Required Libraries

@@ -46,7 +46,6 @@ Navigate to an existing content type and add a new field using the **Field colle
    ![](/assets/images/posts/display-field-values-accordion-drupal/Screen-Shot-2015-11-27-at-10.59.52-AM.png)
 
 3. Under the **Manage Display Tab**, located at **admin/structure/types/manage/your-content-type/display** configure the following:
-
    1. Set the **Label** to **<Hidden\>**
    2. Set the **Format** to **Field only**
    3. Set the **View mode:** to **Full content**
