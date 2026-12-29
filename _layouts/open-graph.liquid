@@ -1,20 +1,27 @@
+{% comment %}
+  lib/jekyll_screenshot.rb opens this as a file, so its paths can't start at the root of the site
+{% endcomment %}
+{% assign folders = page.path | split: '/' | size | minus: 1 %}
 <!doctype html>
 <html lang="{{ site.lang | default: 'en-US' }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  >
-  <style>
-    {{ page.styles }}
-  </style>
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title }}</title>
+    <base href="{% for folder in (1..folders) %}../{% endfor %}">
+    <style>
+      @font-face {
+        font-family: "Departure Mono";
+        src: url("assets/fonts/departure-mono-400.woff2") format("woff2");
+      }
+      {{ page.styles }}
+    </style>
+    <script src="assets/js/pixels.js" defer></script>
+  </head>
   <body>
-    <div id="open-graph" class="social-image">
-      <h1 class="social-image__title long-shadow">{{ page.title }}</h1>
-      <div class="social-image__footer">
-        <span class="social-image__site long-shadow">stevepolito.design</span>
-      </div>
+    <div id="open-graph" class="social-image" data-pixels="red">
+      <canvas class="social-image__canvas" aria-hidden="true"></canvas>
+      <h1 class="social-image__title" data-ink>{{ page.title | smartify }}</h1>
+      <p class="social-image__site">stevepolito.design</p>
     </div>
   </body>
 </html>

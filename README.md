@@ -23,6 +23,14 @@ only works in a non-production environment since this task depends on Selenium
 being installed. The content used for the Open Graph images is based on the
 title of the page.
 
+Existing images are never replaced. After changing how they look, delete the old
+ones and build the site to create them again:
+
+```sh
+find assets/images/open-graph -name "*.png" -delete
+JEKYLL_ENV=test bundle exec jekyll build
+```
+
 #### Additional Details
 
 - [Create class to take screenshots][1]

@@ -375,6 +375,25 @@ class SystemTest < SystemTestCase
         assert_equal 200, page.status_code
       end
     end
+
+    # The image is a screenshot of this page, so it has to look the same however it's opened
+    def test_background_is_drawn
+      ["/open-graph/index.html", "/open-graph/blog/top-secret.html"].each do |path|
+        visit path
+
+        assert_selector "#open-graph canvas[style*='width']"
+        assert page.evaluate_script("document.fonts.check('22px \"Departure Mono\"')")
+      end
+    end
+
+    def test_image_sizes
+      visit_all_paths do |path|
+        og_image = page.find("meta[property='og:image']", visible: false)[:content].split("https://stevepolito.design").last
+
+        # A PNG has its width and height at byte 16
+        assert_equal [1600, 800], File.binread("_site#{og_image}", 8, 16).unpack("NN"), og_image
+      end
+    end
   end
 
   class MetaDataTest < SystemTest
