@@ -9,7 +9,7 @@ body {
   background-color: $color-page;
 }
 
-// Posts don't have an h1. The one in the banner is .site-header__title.
+// The one in the banner is .site-header__title
 h1 {
   margin: 0;
 }
@@ -53,6 +53,12 @@ h3 {
     @include pixel-size(33px, 44px);
     @include red-bar(22px, 44px);
   }
+}
+
+// No post has one, because the title is the h1
+main h1 {
+  @include pixel-text(33px, 44px);
+  @include red-bar(22px, 44px);
 }
 
 h5,
