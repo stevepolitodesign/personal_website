@@ -1,15 +1,10 @@
 @import "mixins";
-@import "custom";
 
 @import "base/variables";
 @import "base/mixins";
 
 @import "prism";
 @import "syntax_highlight";
-
-@import "../node_modules/bootstrap/scss/maps";
-@import "../node_modules/bootstrap/scss/mixins";
-@import "../node_modules/bootstrap/scss/root";
 
 @import "base/reset";
 @import "base/typography";

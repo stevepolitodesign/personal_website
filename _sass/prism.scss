@@ -1,6 +1,6 @@
 /* PrismJS 1.29.0
 https://prismjs.com/download.html#themes=prism-tomorrow&languages=markup+css+clike+javascript+bash+diff+erb+markup-templating+php+ruby+scss+toml+yaml&plugins=line-highlight+line-numbers
-Some token colors are lighter than the download, so they have enough contrast with $gray-800 */
+Some token colors are lighter than the download, so they have enough contrast with $color-code-block-background */
 code[class*="language-"],
 pre[class*="language-"] {
   color: #ccc;
@@ -28,7 +28,7 @@ pre[class*="language-"] {
 }
 :not(pre) > code[class*="language-"],
 pre[class*="language-"] {
-  background: $gray-800;
+  background: $color-code-block-background;
 }
 :not(pre) > code[class*="language-"] {
   padding: 0.1em;
