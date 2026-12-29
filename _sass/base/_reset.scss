@@ -35,6 +35,14 @@ img {
   image-rendering: auto;
 }
 
+// pixels.js draws the letters of a title for the width of the screen, so on paper they
+// would be beside the real ones
+@media print {
+  canvas {
+    display: none;
+  }
+}
+
 iframe,
 fieldset {
   padding: 0;

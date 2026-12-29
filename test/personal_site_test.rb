@@ -735,9 +735,7 @@ class SystemTest < SystemTestCase
       visit "/fixtures/kitchen_sink.html"
 
       [320, 390, 820, 1280].each do |width|
-        page.driver.browser.execute_cdp(
-          "Emulation.setDeviceMetricsOverride", width: width, height: 900, deviceScaleFactor: 1, mobile: false
-        )
+        resize_to width
         before = layout
         page.execute_script("dispatchEvent(new Event('beforeprint'))")
         assert_selector "pre .token.string"
@@ -794,7 +792,43 @@ class SystemTest < SystemTestCase
       end
     end
 
+    def test_code_gets_narrower_with_the_window
+      scroll_widths = 'return [...document.querySelectorAll("pre")].map((pre) => pre.scrollWidth)'
+      highlight = "dispatchEvent(new Event('beforeprint'))"
+      visit "/fixtures/kitchen_sink.html"
+      resize_to 390
+      page.execute_script(highlight)
+      assert_selector ".line-highlight", count: 2
+      expected = page.execute_script(scroll_widths)
+
+      resize_to 1280
+      page.refresh
+      page.execute_script(highlight)
+      assert_selector ".line-highlight", count: 2
+      resize_to 390
+
+      assert_equal expected, page.execute_script(scroll_widths)
+    end
+
+    # They have the letters of the title in them, which would be printed twice
+    def test_dithered_backgrounds_are_not_printed
+      visit "/fixtures/kitchen_sink.html"
+      assert_selector "canvas"
+
+      page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", media: "print")
+
+      assert_no_selector "canvas"
+    end
+
     private
+
+    def resize_to(width)
+      page.driver.browser.execute_cdp(
+        "Emulation.setDeviceMetricsOverride", width: width, height: 900, deviceScaleFactor: 1, mobile: false
+      )
+      # The browser tells the page about its new size just before it draws the next frame
+      page.evaluate_async_script("requestAnimationFrame(() => requestAnimationFrame(arguments[0]))")
+    end
 
     # Where everything on the page is, in whole pixels. Prism wraps code in a div, so that's left out.
     def layout
