@@ -88,6 +88,7 @@ pre[class*="language-"].line-numbers {
   position: absolute;
   top: 14px;
   right: $gutter;
+  margin-top: 0;
   opacity: 0;
 }
 

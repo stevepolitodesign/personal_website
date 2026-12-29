@@ -745,6 +745,13 @@ class SystemTest < SystemTestCase
         assert_equal before["window_width"], before["page_width"], "Scrolls sideways at #{width}px"
         assert_equal [[0, before["page_width"]]], before["code"].uniq, "Code doesn't reach both edges at #{width}px"
         assert_equal before, layout, "Highlighting moves the page at #{width}px"
+        assert page.evaluate_script(<<~JS), "A copy button isn't inside its code at #{width}px"
+          [...document.querySelectorAll(".code-toolbar")].every((block) => {
+            const code = block.querySelector("pre").getBoundingClientRect();
+            const button = block.querySelector("button").getBoundingClientRect();
+            return button.top > code.top && button.bottom < code.bottom;
+          })
+        JS
 
         page.refresh
       end
