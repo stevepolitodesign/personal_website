@@ -90,6 +90,35 @@ class BuildTest < IntegrationTestCase
   end
 end
 
+class HtmlClassesTest < IntegrationTestCase
+  # Prism uses these, so they don't belong to a component
+  PRISM = /\A(line-numbers|language-[a-z]+)\z/
+
+  def test_every_class_belongs_to_a_component
+    components = Dir["_sass/components/_*.scss"].map { |path| File.basename(path, ".scss").delete_prefix("_") }
+    styled = read_file("assets/css/main.css").scan(/\.([a-z][\w-]*)/).flatten.uniq
+    # A block doesn't need styles of its own, but its elements and modifiers do
+    allowed = components + styled.select { |name| components.include?(name[/\A.+?(?=__|--)/]) }
+
+    unknown = classes_by_page.filter_map do |name, page|
+      "#{name} (#{page})" unless name.match?(PRISM) || allowed.include?(name)
+    end
+
+    assert_empty unknown, "Add these to a file in _sass/components, or remove them from the HTML"
+  end
+
+  private
+
+  # Each class, with the first page that uses it
+  def classes_by_page
+    Dir["_site/**/*.html"].sort.each_with_object({}) do |path, classes|
+      Nokogiri::HTML(File.read(path)).css("[class]").each do |element|
+        element["class"].split.each { |name| classes[name] ||= path }
+      end
+    end
+  end
+end
+
 class ComponentStylesTest < Minitest::Test
   VALID = <<~'SCSS'
     .post-card {

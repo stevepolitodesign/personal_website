@@ -128,7 +128,7 @@ Person.new("Ralph", 20).inspect
 # => "#<Person @name=Ralph @age=20>" # <- Note the missing quotation marks on Ralph
 ```
 
-<aside class="info" role="note">
+<aside role="note">
   <p><strong>A note on puts</strong></p>
   <p>The output for overriding <strong>inspect</strong> is shown when you create an object, invoke <strong>p</strong> or <strong>pp</strong> on an object, or explicitly call <strong>inspect</strong>. The <strong>puts</strong> command invokes <strong>to_s</strong> on the object, not <strong>inspect</strong>.</p>
   <p>If you use <strong>puts</strong>, remember to call <strong>inspect</strong> as well.</p>
