@@ -45,6 +45,23 @@ canonical_url: https://external.com/blog/example.html
 
 - [Support rendering posts from other websites][3]
 
+### 🗞 Introductions and Featured Posts
+
+These keys in a post's front matter are optional:
+
+```yml
+---
+title: "Introducing Top Secret"
+excerpt: "Shown in big letters at the top of the post"
+featured_line: "[PERSON_1] lives in [LOCATION_1]."
+---
+```
+
+- `excerpt` is also the page's description. A post without one starts with its
+  first paragraph.
+- `featured_line` puts the post on the home page, with that line in huge letters.
+  If several posts have one, the newest is used, so its `excerpt` is needed too.
+
 ## ✅ Tests and CI
 
 ### Test Suite
@@ -80,6 +97,23 @@ reports, which open in the [Lighthouse viewer][4].
 
 A few old posts have a screenshot too small to look sharp on a phone. They are
 listed in `scripts/lighthouse/run.mjs` and are only allowed to fail that one audit.
+
+## 🎨 Design
+
+`_fixtures/kitchen_sink.md` has every element that posts use, and is never
+published. To see it at `/fixtures/kitchen_sink.html`, run:
+
+```sh
+JEKYLL_ENV=test bundle exec jekyll serve
+```
+
+- Departure Mono is drawn on an 11px grid, so only use it at 22, 33, 44, 55, 66 or
+  88px. Other sizes blur it.
+- `assets/js/pixels.js` draws the large dithered backgrounds, on the elements with
+  `data-pixels`. The letters of those with `data-ink` cast the shadow. Without
+  JavaScript, the backgrounds are flat colors.
+- The small patterns are images in `assets/images/dither`, with one pixel for each
+  dot. The `dither` mixin shows them at twice their size.
 
 ## 🧼 Linting
 
@@ -128,7 +162,7 @@ Files in `_sass/components` have stricter rules, and the custom ones are in
 
 Element styles, colors, type and spacing are in `_sass/base`. The tests fail if a
 page uses a class that isn't in `_sass/components`, so there are no utility
-classes. Use a layout component such as `stack` instead.
+classes. Use a layout component such as `container` instead.
 
 ### Markdown
 
