@@ -70,6 +70,15 @@ featured_line: "[PERSON_1] lives in [LOCATION_1]."
 - `featured_line` puts the post on the home page, with that line in huge letters.
   If several posts have one, the newest is used, so its `excerpt` is needed too.
 
+### 🔍 Search
+
+Every post, category and tag can be found with search. To add a page, put
+`search: true` in its front matter.
+
+`_plugins/search.rb` builds `/search.json`, and `assets/js/search.js` searches it
+with [MiniSearch][6]. The command that made `assets/js/minisearch.js` is at the
+top of that file.
+
 ## ✅ Tests and CI
 
 ### Test Suite
@@ -202,3 +211,4 @@ Chrome.app/Contents/MacOS/Google Chrome
 [3]: https://github.com/stevepolitodesign/personal_website/commit/c7d43db794c9ef95e9c69a7127df438d296d3c8f
 [4]: https://googlechrome.github.io/lighthouse/viewer/
 [5]: https://biomejs.dev/
+[6]: https://github.com/lucaong/minisearch

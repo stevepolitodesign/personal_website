@@ -10,6 +10,7 @@ ignorePaths:
   - "*.lock"
   - "*.svg"
   - package.json
+  - assets/js/minisearch.js
   - assets/js/prism.js
   - assets/fonts/
 
@@ -58,3 +59,6 @@ overrides:
   # Part of a post's URL
   - filename: "scripts/lighthouse/run.mjs"
     ignoreWords: [drupals]
+  # Typos that search should see past, and a word that nothing matches
+  - filename: "test/search_test.rb"
+    ignoreWords: [drupl, raisl, tubro, zzqx]

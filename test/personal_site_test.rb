@@ -689,7 +689,7 @@ class SystemTest < SystemTestCase
     def test_pages_without_code_do_not_load_prism
       visit_post "post_with_video"
 
-      assert_equal ["/assets/js/pixels.js"], page.all("script", visible: false).map { |script| script[:src] }
+      assert_equal ["/assets/js/pixels.js", "/assets/js/search.js"], page.all("script", visible: false).map { |script| script[:src] }
     end
 
     def test_images_have_dimensions
@@ -881,6 +881,65 @@ class SystemTest < SystemTestCase
           };
         })()
       JS
+    end
+  end
+
+  # test/search_test.rb covers how search works
+  class SearchDialogTest < SystemTest
+    # All tests share one browser, so undo the size that one of these sets
+    def teardown
+      super
+      Capybara.current_session.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+    end
+
+    def test_only_results_on_other_sites_say_so
+      visit "/contact.html"
+      find("button[aria-label='Search']").click
+      find("dialog input").send_keys "turbo"
+
+      assert_selector "dialog [role='option']", text: "opens another site"
+      page.all("dialog [role='option']").each do |result|
+        external = !result[:href].start_with?(page.server_url)
+        assert_equal external, result.text.include?("opens another site"), result[:href]
+      end
+    end
+
+    def test_clicking_in_the_dialog_keeps_focus_in_the_input
+      visit "/contact.html"
+      find("button[aria-label='Search']").click
+      find("dialog input").send_keys "zzz"
+      find("dialog p", text: "No results").click
+
+      assert_selector "dialog input:focus"
+    end
+
+    def test_enter_waits_for_search_to_load
+      visit "/contact.html"
+      execute_script <<~JS
+        const load = window.fetch;
+        window.fetch = async (...args) => {
+          await new Promise((done) => { window.finishLoading = done; });
+          return load(...args);
+        };
+      JS
+      find("button[aria-label='Search']").click
+      find("dialog input").send_keys "nested form scratch", :enter
+      assert_no_selector "dialog [role='option']"
+      execute_script "window.finishLoading()"
+
+      assert_current_path %r{\A/blog/create-a-nested-form-in-rails-from-scratch}
+    end
+
+    def test_button_fits_beside_the_menu_on_the_smallest_phones
+      page.driver.browser.execute_cdp(
+        "Emulation.setDeviceMetricsOverride", width: 320, height: 600, deviceScaleFactor: 1, mobile: false
+      )
+      visit "/contact.html"
+
+      logo = find(".site-header__logo").native.rect
+      button = find("button[aria-label='Search']").native.rect
+      assert_equal logo.y + logo.height / 2, button.y + button.height / 2
+      assert_operator button.x + button.width, :<=, 320
     end
   end
 

@@ -2,6 +2,7 @@
 layout: default
 title: "Worcester Turtle Boy T-Shirt"
 cue: "See the shirt"
+search: true
 excerpt: "The Official Worcester Turtle Boy T-Shirt"
 ---
 

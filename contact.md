@@ -2,6 +2,7 @@
 layout: default
 title: "Contact Steve Polito"
 cue: "Write a message"
+search: true
 excerpt: "Email me at stevepolito@hey.com"
 ---
 
