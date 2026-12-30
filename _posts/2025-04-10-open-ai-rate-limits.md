@@ -1,8 +1,7 @@
 ---
 title: How to respect OpenAI's rate limits in Rails
 excerpt: As it turns out, OpenAI's rate limits are a little more complicated than other APIs.
-category: ["Ruby on Rails"]
-tags: ["Artificial Intelligence"]
+categories: ["Ruby on Rails", "Artificial Intelligence"]
 canonical_url: https://thoughtbot.com/blog/openai-rate-limits
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: A pragmatic guide to AI-assisted development
 excerpt: Learn how I use AI-assisted development to understand, ship, and verify a real fix.
-category: ["Artificial Intelligence"]
-tags: ["Artificial Intelligence", "Tutorial"]
+categories: ["Artificial Intelligence"]
+tags: ["Tutorial"]
 canonical_url: https://thoughtbot.com/blog/a-pragmatic-guide-to-ai-assisted-development
 ---
 
