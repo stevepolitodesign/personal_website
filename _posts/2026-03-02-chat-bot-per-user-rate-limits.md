@@ -1,7 +1,7 @@
 ---
 title: Your chat bot needs a better rate limit strategy
 excerpt: Don't let one ambitious user trigger a denial of service.
-category: ["Ruby on Rails", "Artificial Intelligence", "Web Development"]
+categories: ["Ruby on Rails", "Artificial Intelligence", "Web Development"]
 tags: ["Chat Bot"]
 canonical_url: https://thoughtbot.com/blog/chat-bot-per-user-rate-limits
 ---

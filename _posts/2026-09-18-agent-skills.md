@@ -1,7 +1,7 @@
 ---
 title: Introducing my Agent Skills
 excerpt: A simple set of skills optimized for general-purpose software development across tech stacks.
-category: ["Artificial Intelligence"]
+categories: ["Artificial Intelligence"]
 tags: ["Tutorial"]
 ---
 

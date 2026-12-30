@@ -1,7 +1,7 @@
 ---
 title: Introducing Top Secret
 excerpt: Automatically filter sensitive information before sending it to external services or APIs, such as chatbots and LLMs.
-category: ["Ruby", "Artificial Intelligence"]
+categories: ["Ruby", "Artificial Intelligence"]
 tags: ["Security"]
 canonical_url: https://thoughtbot.com/blog/top-secret
 featured_line: "[PERSON_1] lives in [LOCATION_1]."
