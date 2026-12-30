@@ -1,8 +1,8 @@
 ---
 title: How to design a join code system
 excerpt: Learn the ins and outs of building a game-based join code feature.
-category: ["Ruby on Rails"]
-tags: ["Web Development", "Design"]
+category: ["Ruby on Rails", "Web Development"]
+tags: ["Design"]
 canonical_url: https://thoughtbot.com/blog/join-code-system-design
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: PII filtering for RubyLLM with Top Secret
 excerpt: Automatically filter sensitive information from your RubyLLM conversations before it reaches third-party providers.
-category: ["Ruby"]
-tags: ["Artificial Intelligence", "Security"]
+category: ["Ruby", "Artificial Intelligence"]
+tags: ["Security"]
 canonical_url: https://thoughtbot.com/blog/ruby-llm-top-secret
 ---
 
