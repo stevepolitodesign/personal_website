@@ -76,7 +76,7 @@ Every post, category and tag can be found with search. To add a page, put
 `search: true` in its front matter.
 
 `_plugins/search.rb` builds `/search.json`, and `assets/js/search.js` searches it
-with [MiniSearch][4]. The command that made `assets/js/minisearch.js` is at the
+with [MiniSearch][6]. The command that made `assets/js/minisearch.js` is at the
 top of that file.
 
 ## ✅ Tests and CI
@@ -211,4 +211,4 @@ Chrome.app/Contents/MacOS/Google Chrome
 [3]: https://github.com/stevepolitodesign/personal_website/commit/c7d43db794c9ef95e9c69a7127df438d296d3c8f
 [4]: https://googlechrome.github.io/lighthouse/viewer/
 [5]: https://biomejs.dev/
-[4]: https://github.com/lucaong/minisearch
+[6]: https://github.com/lucaong/minisearch

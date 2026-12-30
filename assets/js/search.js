@@ -25,6 +25,7 @@ let index;
 let loading;
 let failed = false;
 let selected;
+let enterPressed = false; // before there were any results
 
 // The library and the posts are only downloaded once someone opens search. After a
 // failure, opening it again tries again.
@@ -44,7 +45,10 @@ function load() {
       failed = true;
       loading = undefined;
     })
-    .then(render);
+    .then(() => {
+      render();
+      if (enterPressed) selected?.click();
+    });
 }
 
 function render() {
@@ -95,6 +99,7 @@ function open() {
   if (dialog.open) return;
   input.value = "";
   failed = false;
+  enterPressed = false;
   render();
   dialog.showModal();
   load();
@@ -102,7 +107,13 @@ function open() {
 
 find("button").addEventListener("click", open);
 find("close").addEventListener("click", () => dialog.close());
-input.addEventListener("input", render);
+dialog.addEventListener("close", () => {
+  enterPressed = false;
+});
+input.addEventListener("input", () => {
+  enterPressed = false;
+  render();
+});
 
 input.addEventListener("keydown", (event) => {
   // Some languages use these keys to finish a word
@@ -111,16 +122,19 @@ input.addEventListener("keydown", (event) => {
   const actions = {
     ArrowDown: () => select(selected?.nextElementSibling ?? selected),
     ArrowUp: () => select(selected?.previousElementSibling ?? selected),
-    Enter: () => selected?.click(),
+    Enter: () => {
+      enterPressed = !index;
+      selected?.click();
+    },
   };
   if (!Object.hasOwn(actions, event.key)) return;
   event.preventDefault();
   actions[event.key]();
 });
 
-// Clicking a result would move focus out of the input
-list.addEventListener("mousedown", (event) => {
-  if (event.target.closest("a")) event.preventDefault();
+// Clicking anything else would move focus out of the input
+dialog.addEventListener("mousedown", (event) => {
+  if (event.target !== input) event.preventDefault();
 });
 
 // On a Mac, Ctrl+K already deletes the rest of a line

@@ -904,6 +904,32 @@ class SystemTest < SystemTestCase
       end
     end
 
+    def test_clicking_in_the_dialog_keeps_focus_in_the_input
+      visit "/contact.html"
+      find("button[aria-label='Search']").click
+      find("dialog input").send_keys "zzz"
+      find("dialog p", text: "No results").click
+
+      assert_selector "dialog input:focus"
+    end
+
+    def test_enter_waits_for_search_to_load
+      visit "/contact.html"
+      execute_script <<~JS
+        const load = window.fetch;
+        window.fetch = async (...args) => {
+          await new Promise((done) => { window.finishLoading = done; });
+          return load(...args);
+        };
+      JS
+      find("button[aria-label='Search']").click
+      find("dialog input").send_keys "nested form scratch", :enter
+      assert_no_selector "dialog [role='option']"
+      execute_script "window.finishLoading()"
+
+      assert_current_path %r{\A/blog/create-a-nested-form-in-rails-from-scratch}
+    end
+
     def test_button_fits_beside_the_menu_on_the_smallest_phones
       page.driver.browser.execute_cdp(
         "Emulation.setDeviceMetricsOverride", width: 320, height: 600, deviceScaleFactor: 1, mobile: false
