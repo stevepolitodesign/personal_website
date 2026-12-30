@@ -1,0 +1,65 @@
+// pixels.js draws the dither on the canvas
+.site-footer {
+  position: relative;
+  min-height: 298px;
+  padding: 48px 0 40px;
+  overflow: hidden;
+  color: $color-on-dark;
+  background-color: $gray-800;
+
+  @media (min-width: 481px) {
+    padding: 64px 0 56px;
+  }
+
+  @media (min-width: $breakpoint-md) {
+    min-height: 330px;
+  }
+}
+
+.site-footer__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.site-footer__nav {
+  @include pixel-text(33px, 1.5);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 33px;
+  justify-content: flex-end;
+  max-width: 300px;
+  margin-left: auto;
+  white-space: nowrap;
+
+  @media (min-width: $breakpoint-md) {
+    gap: 0 44px;
+    max-width: none;
+    font-size: 44px;
+  }
+}
+
+.site-footer__link {
+  color: $color-on-dark;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+
+  &:focus-visible {
+    @include focus-ring-on-dither;
+  }
+
+  &:active {
+    color: $color-darker;
+    text-decoration: none;
+    background-color: $color-on-dark;
+  }
+}

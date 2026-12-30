@@ -2,9 +2,11 @@
 # Keep it sorted. Add names and technical terms, not misspellings.
 activestorage
 atrule
+autoplay
 autorun
 awang
 backgrounding
+beforeprint
 bigdecimal
 binstub
 binstubs
@@ -24,12 +26,17 @@ dashicons
 digg
 downvote
 drush
+editmsg
 emph
 endcapture
+endcomment
 endfor
 endraw
 eventmachine
+fastimage
 flexslider
+forloop
+frontmatter
 geofield
 gnar
 hashid
@@ -71,10 +78,12 @@ selinger
 setiawan
 shrinktheweb
 smacss
+smartify
 smartqueue
 smartqueues
 sqids
 squarespace
+srcdoc
 standardrb
 stevepolito
 stevepolitodesign

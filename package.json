@@ -1,14 +1,10 @@
 {
   "private": true,
   "lint-staged": {
-    "**/*": "prettier --write --ignore-unknown"
-  },
-  "dependencies": {
-    "bootstrap": "5.3.0-alpha1"
+    "**/*": "biome format --write --no-errors-on-unmatched"
   },
   "devDependencies": {
-    "@shopify/prettier-plugin-liquid": "^1.0.6",
-    "prettier": "^2.8.4"
+    "@biomejs/biome": "2.6.12"
   },
   "optionalDependencies": {
     "cspell": "9.8.0"

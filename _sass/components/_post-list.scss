@@ -1,0 +1,107 @@
+// Posts grouped by year. The years are as big as the headings in posts.
+.post-list__year {
+  margin-bottom: 66px;
+
+  @media (min-width: $breakpoint-sm) {
+    margin-bottom: 88px;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.post-list__title {
+  @include pixel-text(33px, 40px);
+  @include red-bar(22px, 33px);
+
+  display: flex;
+  gap: 22px;
+  align-items: baseline;
+  margin: 0 0 22px;
+
+  @media (min-width: $breakpoint-lg) {
+    @include pixel-size(44px, 53px);
+    @include red-bar(28px, 50px);
+  }
+}
+
+.post-list__count {
+  font-size: 22px;
+  color: $color-text-muted;
+}
+
+// The blog page has a count for each topic, and shows it when that topic is chosen
+.post-list__count--topic {
+  display: none;
+}
+
+.post-list__posts {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.post-list__post {
+  margin: 0;
+}
+
+.post-list__name {
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.post-list__link {
+  display: grid;
+  gap: 0 16px;
+  padding: 12px 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: $color-text;
+  text-decoration: none;
+
+  @media (min-width: $breakpoint-sm) {
+    grid-template-columns: 110px 1fr;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 14px 0;
+    font-size: 1.5rem;
+  }
+
+  &:hover .post-list__name {
+    color: $color-link;
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 4px;
+  }
+
+  &:focus-visible .post-list__name {
+    color: $color-link;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  &:active .post-list__name {
+    color: $color-active;
+  }
+}
+
+.post-list__date {
+  @include pixel-text(22px, 28px);
+
+  color: $color-text-muted;
+
+  @media (min-width: $breakpoint-lg) {
+    line-height: 33px;
+  }
+}
+
+.post-list__topic {
+  display: block;
+  margin-top: 2px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: $color-text-muted;
+}

@@ -1,8 +1,8 @@
 ---
 title: A pragmatic guide to AI-assisted development
 excerpt: Learn how I use AI-assisted development to understand, ship, and verify a real fix.
-category: ["Artificial Intelligence"]
-tags: ["Artificial Intelligence", "Tutorial"]
+categories: ["Artificial Intelligence"]
+tags: ["Tutorial"]
 canonical_url: https://thoughtbot.com/blog/a-pragmatic-guide-to-ai-assisted-development
 ---
 
@@ -231,8 +231,8 @@ it ensures the session that wrote the code isn't also the one reviewing
 it. A session reviewing its own code is biased toward it.
 
 1. Identify any [preparatory refactors][prep-refactor].
-2. Implement the solution with a shameless green, [outside-in
-   TDD][outside-in] approach.
+2. Implement the solution with a shameless green,
+   [outside-in TDD][outside-in] approach.
 3. Review the implementation against multiple axes, including the SPEC.
 4. Verify the implementation against the SPEC.
 5. Explain the change, including the why, risks, and trade-offs.

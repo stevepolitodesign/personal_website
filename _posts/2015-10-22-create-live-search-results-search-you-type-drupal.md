@@ -25,7 +25,6 @@ By default, Drupal offers the ability to search the site with its core **Search*
 ## Enable the Modules
 
 1. Navigate to the modules page and enable the following modules.
-
    - Database search
    - Search API
    - Search API autocomplete

@@ -1,0 +1,9 @@
+language css
+
+// At-rules such as @media don't count as a level
+CssNestedQualifiedRule() as $rule where {
+  $rule <: within CssNestedQualifiedRule() as $parent where {
+    $parent <: not $rule
+  },
+  register_diagnostic(span=$rule, message="Only nest one level deep. Start a new rule instead.")
+}

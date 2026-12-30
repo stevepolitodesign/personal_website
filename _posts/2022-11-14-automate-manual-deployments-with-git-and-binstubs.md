@@ -103,7 +103,7 @@ then
 fi
 ```
 
-<aside class="info" role="note">
+<aside role="note">
   💡 The call to <code>> /dev/null</code> is a technique to silence output. This means that
   we won't print the results from calling grep.
 </aside>
@@ -153,7 +153,7 @@ else
 fi
 ```
 
-<aside class="info" role="note">
+<aside role="note">
   💡 We want to make sure we're on the <code>main</code> branch since we run the CI script
 before deploying. If we didn't do this, CI would be running against the
 currently checked out branch, and not <code>main</code>.

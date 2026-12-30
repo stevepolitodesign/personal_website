@@ -1,0 +1,132 @@
+// The red banner. pixels.js draws the dither on the canvas and picks the title's size.
+.site-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 84svh;
+  overflow: hidden;
+  color: $color-on-accent;
+  background-color: $color-accent;
+}
+
+.site-header--full {
+  min-height: 100svh;
+}
+
+.site-header__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.site-header__top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.site-header__logo {
+  color: $color-on-accent;
+
+  &:focus-visible {
+    @include focus-ring-on-dither;
+  }
+
+  &:active {
+    color: $color-active;
+    background-color: $color-on-accent;
+  }
+}
+
+.site-header__logo-image {
+  display: block;
+}
+
+.site-header__nav {
+  @include pixel-text(22px, 22px);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 200px;
+
+  @media (min-width: 481px) {
+    gap: 6px 28px;
+    max-width: none;
+  }
+}
+
+.site-header__cue {
+  @include pixel-text(22px, 22px);
+
+  display: inline-block;
+  padding: 11px 0;
+}
+
+.site-header__link {
+  padding: 3px 0;
+
+  @media (min-width: 481px) {
+    padding: 9px 0;
+  }
+}
+
+.site-header__link,
+.site-header__cue {
+  color: $color-on-accent;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+
+  &:focus-visible {
+    @include focus-ring-on-dither;
+  }
+
+  &:active {
+    color: $color-active;
+    text-decoration: none;
+    background-color: $color-on-accent;
+  }
+}
+
+.site-header__main {
+  position: relative;
+  flex: 1;
+  padding-top: unquote("clamp(24px, 7vh, 72px)");
+  padding-bottom: 40px;
+}
+
+// These sizes are for when there's no JavaScript
+.site-header__title {
+  @include pixel-text(33px, 1.0909);
+
+  text-wrap: balance;
+
+  @media (min-width: 700px) {
+    font-size: 44px;
+  }
+
+  @media (min-width: 1100px) {
+    font-size: 66px;
+  }
+}
+
+.site-header__end {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: unquote("clamp(20px, 4vh, 36px)");
+}

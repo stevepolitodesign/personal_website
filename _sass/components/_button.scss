@@ -1,0 +1,53 @@
+.button {
+  @include pixel-text(22px, 22px);
+  @include dither("button-red", 16px, 44px, bottom left, repeat-x);
+
+  display: inline-block;
+  padding: 11px 18px;
+  color: $color-on-accent;
+  text-decoration: none;
+  background-color: $color-accent;
+  border: 0;
+  transition:
+    transform 0.08s steps(2),
+    box-shadow 0.08s steps(2);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &:hover {
+    box-shadow:
+      2px 2px 0 $color-button-shadow,
+      4px 4px 0 $color-button-shadow,
+      6px 6px 0 $color-button-shadow,
+      8px 8px 0 $color-button-shadow;
+    transform: translate(-4px, -4px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    color: $color-on-accent;
+    background-color: $color-active;
+    background-image: none;
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+.button--gray {
+  @include dither("button-gray", 16px, 44px, bottom left, repeat-x);
+
+  background-color: $color-line;
+
+  &:active {
+    background-color: $color-darker;
+  }
+}
+
+.button--large {
+  padding: 14px 28px;
+}

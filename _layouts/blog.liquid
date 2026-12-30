@@ -2,28 +2,12 @@
 <html lang="{{ site.lang | default: 'en-US' }}">
   {% include head.liquid %}
   <body>
-    {% include header.liquid %}
-    <main>
-      {% include page_title.liquid %}
-      <div class="container">
-        <div class="row">
-          <section
-            role="region"
-            aria-labelledby="latest-posts"
-            class="vstack gap-4 col col-sm-8"
-          >
-            <h2 id="latest-posts" class="border-bottom border-gray-100">Latest Posts</h2>
-            {% for post in site.posts %}
-              {% capture title %} {{ post.title }} {% endcapture %}
-              {% capture excerpt %} {{ post.excerpt }} {% endcapture %}
-              {% capture url %} {{ post.url }} {% endcapture %}
-              {% capture canonical_url %} {{ post.canonical_url }} {% endcapture %}
-              {% include article.liquid title=title excerpt=excerpt url=url canonical_url=canonical_url %}
-            {% endfor %}
-          </section>
-          <aside class="col col-sm-4 vstack gap-4">
-            {% include archives.liquid %}
-          </aside>
+    {% include header.liquid cue='Browse the posts' %}
+    <main id="content" tabindex="-1">
+      <div class="article article--page">
+        <div class="container container--narrow">
+          {% include topics.liquid %}
+          {% include posts_by_year.liquid posts=site.posts topics=true %}
         </div>
       </div>
     </main>

@@ -2,70 +2,35 @@
 <html lang="{{ site.lang | default: 'en-US' }}">
   {% include head.liquid %}
   <body class="line-numbers">
-    {% include header.liquid %}
-    <main>
-      {% include page_title.liquid %}
-      <div class="container">
-        <div class="row mb-4">
-          <section class="vstack gap-4 col col-sm-8">
-            <div class="card bg-white">
-              <div class="card-body">
-                {% if page.canonical_url %}
-                  <p>
-                    You are being redirected to
-                    <a href="{{ page.canonical_url }}">
-                      {{ page.canonical_url }}
-                    </a>
-                  </p>
-                {% endif %}
-                {{ content }}
-              </div>
-              {% if page.previous.url or page.next.url %}
-                <div class="card-footer">
-                  <nav aria-label="Post navigation">
-                    <ul
-                      class="pagination pagination-sm justify-content-between mb-0"
-                    >
-                      {% if page.previous.url %}
-                        <li class="page-item">
-                          <a
-                            class="page-link border-0 bg-transparent"
-                            aria-label="Previous"
-                            href="{{page.previous.url}}"
-                          >
-                            <span aria-hidden="true">&laquo;</span>
-                            {{ page.previous.title }}
-                          </a>
-                        </li>
-                      {% endif %}
-                      {% if page.next.url %}
-                        <li class="page-item">
-                          <a
-                            class="page-link border-0 bg-transparent"
-                            aria-label="Next"
-                            href="{{page.next.url}}"
-                          >
-                            {{ page.next.title }}
-                            <span aria-hidden="true">&raquo;</span>
-                          </a>
-                        </li>
-                      {% endif %}
-                    </ul>
-                  </nav>
-                </div>
-              {% endif %}
-            </div>
-          </section>
-          <aside class="vstack gap-4 col col-sm-4">
-            {% if page.resources != null %}
-              {% include resources.liquid %}
-            {% endif %}
-            {% if page.tags.size > 0 or page.categories.size > 0 %}
-              {% include tags_and_categories.liquid %}
-            {% endif %}
-          </aside>
+    {% assign cue = page.cue %}
+    {% if page.collection %}
+      {% assign cue = 'Read the article' %}
+    {% endif %}
+    {% include header.liquid cue=cue %}
+    <main id="content" tabindex="-1">
+      <article class="article{% unless page.collection %} article--page{% endunless %}" data-code>
+        <div class="article__body container container--narrow">
+          {% if page.collection %}
+            {% include article_meta.liquid %}
+            {% include introduction.liquid %}
+          {% endif %}
+          {% if page.canonical_url %}
+            <p>
+              You are being redirected to
+              <a href="{{ page.canonical_url }}">
+                {{- page.canonical_url -}}
+              </a>
+            </p>
+          {% endif %}
+          {{ content }}
+          {% if page.resources.size > 0 %}
+            {% include resources.liquid %}
+          {% endif %}
+          {% if page.tags.size > 0 %}
+            {% include tags.liquid %}
+          {% endif %}
         </div>
-      </div>
+      </article>
     </main>
     {% include footer.liquid %}
   </body>

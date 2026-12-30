@@ -1,0 +1,8 @@
+<p class="article__meta">
+  <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%b %-d, %Y' }}</time>
+  {%- if page.categories.size > 0 %} in{% endif %}
+  {% for category in page.categories -%}
+    <a href="{{ 'categories' | relative_url }}/{{ category | slugify }}">{{ category }}</a>
+    {%- unless forloop.last %}, {% endunless %}
+  {%- endfor %}
+</p>

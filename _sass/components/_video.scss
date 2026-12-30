@@ -1,0 +1,11 @@
+// What it shows before it plays is in lib/jekyll_video_placeholder.rb
+.video {
+  margin-top: 1.5em;
+  aspect-ratio: 16 / 9;
+}
+
+.video__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

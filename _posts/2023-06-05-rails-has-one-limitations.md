@@ -69,7 +69,7 @@ supplier.account.name
 # => "first"
 ```
 
-<aside class="info" role="note">
+<aside role="note">
 Prior to Rails <code>7.0.5</code>, calling <code>create_other</code> multiple
 times would have resulted in additional records being created. Here's the <a
 href="https://github.com/rails/rails/pull/46386">pull request</a> that improved

@@ -11,6 +11,7 @@ ignorePaths:
   - "*.svg"
   - package.json
   - assets/js/prism.js
+  - assets/fonts/
 
 dictionaryDefinitions:
   - name: project
@@ -54,3 +55,6 @@ overrides:
   # Quotes an error message with a random file name
   - filename: "_posts/2016-06-13-*.md"
     ignoreWords: [alhovrrd, flnnrv]
+  # Part of a post's URL
+  - filename: "scripts/lighthouse/run.mjs"
+    ignoreWords: [drupals]

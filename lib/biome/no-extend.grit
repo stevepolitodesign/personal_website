@@ -1,0 +1,5 @@
+language css
+
+ScssExtendAtRule() as $extend where {
+  register_diagnostic(span=$extend, message="Don't use @extend in a component. It ties this component to another selector.")
+}

@@ -1,0 +1,19 @@
+{% comment %}
+  Choosing a topic on the blog page hides the other posts, the years without any, and the
+  total for each year. These aren't in _sass because they depend on the categories.
+{% endcomment %}
+<style>
+  {% for category in site.categories %}
+    {% assign topic = category[0] | slugify %}
+    main:has(#topic-{{ topic }}:checked) :is(
+      .post-list__year:not(:has([data-topics~="{{ topic }}"])),
+      .post-list__post:not([data-topics~="{{ topic }}"]),
+      .post-list__count:not([data-topics])
+    ) {
+      display: none;
+    }
+    main:has(#topic-{{ topic }}:checked) .post-list__count[data-topics="{{ topic }}"] {
+      display: inline;
+    }
+  {% endfor %}
+</style>

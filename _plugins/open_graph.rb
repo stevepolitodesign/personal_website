@@ -88,7 +88,7 @@ module Jekyll
       @name = "#{@basename}.html"
 
       @source_document = source_document
-      @file_path = "file://#{site.config["destination"]}/#{@dir}/#{@name}"
+      @file_path = "file://#{File.join(site.config["destination"], @dir, @name)}"
       @title = title
       @styles = styles
       @image_path = image_path

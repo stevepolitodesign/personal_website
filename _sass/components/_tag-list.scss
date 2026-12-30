@@ -1,0 +1,32 @@
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list__item {
+  margin: 0;
+}
+
+.tag-list__link {
+  @include pixel-text(22px, 22px);
+
+  display: block;
+  padding: 9px 12px;
+  color: $color-text;
+  text-decoration: none;
+  border: 2px solid $color-line;
+
+  &:hover {
+    color: $color-on-dark;
+    background-color: $color-line;
+  }
+
+  &:active {
+    color: $color-on-accent;
+    background-color: $color-active;
+    border-color: $color-active;
+  }
+}

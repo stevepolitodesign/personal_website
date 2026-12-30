@@ -68,7 +68,7 @@ Notes:
 - We append `--webpacker=react` to the `rails new` command in order to install React and its dependencies. This command also generates a sample React component at `app/javascript/packs/hello_react.jsx`, and creates a file to manage Webpack at `config/webpacker.yml`.
 - We append `-d=postgresql` to the `rails new` command in order to use PostgreSQL as the default database. This is personal preference, but something I recommend since it makes deploying to [Heroku](https://www.heroku.com/) easier.
 
-If you open up a browser and navigate to [http://localhost:3000/](http://localhost:3000/) you should see the following:
+If you open up a browser and navigate to `http://localhost:3000/` you should see the following:
 
 ![Rails intro page](/assets/images/posts/rails-react-tutorial/1.0.png)
 
@@ -93,7 +93,7 @@ Rails.application.routes.draw do
 end
 ```
 
-If you open up a browser and navigate to [http://localhost:3000/](http://localhost:3000/) you should see the following:
+If you open up a browser and navigate to `http://localhost:3000/` you should see the following:
 
 ![homepage](/assets/images/posts/rails-react-tutorial/1.1.png)
 
@@ -160,7 +160,7 @@ Open `app/views/layouts/application.html.erb` and add `<%= stylesheet_pack_tag '
 </pre>
 ```
 
-If you open up a browser and navigate to [http://localhost:3000/](http://localhost:3000/) you should notice that Bootstrap is now affecting site styes.
+If you open up a browser and navigate to `http://localhost:3000/` you should notice that Bootstrap is now affecting site styes.
 
 ![homepage](/assets/images/posts/rails-react-tutorial/1.2.png)
 
@@ -192,7 +192,7 @@ Finally, we want to ensure that both React and webpacker are working properly. T
   </code>
 </pre>
 
-If you open up a browser and navigate to [http://localhost:3000/](http://localhost:3000/) you should notice that the sample React application has loaded, and is displaying `Hello React!`.
+If you open up a browser and navigate to `http://localhost:3000/` you should notice that the sample React application has loaded, and is displaying `Hello React!`.
 
 ![sample React application has loaded](/assets/images/posts/rails-react-tutorial/1.3.png)
 
@@ -353,7 +353,7 @@ Now we need a way for users to log in and out of our application. Don't get too 
    </html>
    ```
 
-   If you open up a browser and navigate to [http://localhost:3000/](http://localhost:3000/) you should see the following.
+   If you open up a browser and navigate to `http://localhost:3000/` you should see the following.
 
    ![newly added header](/assets/images/posts/rails-react-tutorial/2.0.png)
 
@@ -389,7 +389,6 @@ Luckily devise gives us the option to [style these views](https://github.com/hea
 
 1. In a terminal window run `rails generate devise:views`.
 1. Open up `app/views/devise/sessions/new.html.erb` and add the following.
-
    - Note that I am simply adjusting the markup, and not affecting functionality. This is strictly a cosmetic edit.
 
    ```erb
@@ -445,7 +444,7 @@ Luckily devise gives us the option to [style these views](https://github.com/hea
    </div>
    ```
 
-   If you open up a browser and navigate to [http://localhost:3000/users/sign_in](http://localhost:3000/users/sign_in) you should see the following.
+   If you open up a browser and navigate to `http://localhost:3000/users/sign_in` you should see the following.
 
    ![styled login page](/assets/images/posts/rails-react-tutorial/2.2.png)
 
@@ -715,11 +714,11 @@ Now we need to update our controller actions so that we can pass data into our n
    end
    ```
 
-If you open up a browser and navigate to [http://localhost:3000/api/v1/todo_items](http://localhost:3000/api/v1/todo_items) you should see the following.
+If you open up a browser and navigate to `http://localhost:3000/api/v1/todo_items` you should see the following.
 
 ![JSON output of todo items](/assets/images/posts/rails-react-tutorial/4.0.png)
 
-If you open up a browser and navigate to [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1) you should see the following.
+If you open up a browser and navigate to `http://localhost:3000/api/v1/todo_items/1` you should see the following.
 
 ![JSON output a todo item](/assets/images/posts/rails-react-tutorial/4.1.png)
 
@@ -730,7 +729,7 @@ Now that we have a base for our API, you might have noticed a few problems.
 1. A visitor does not need to be authenticated to visit these endpoints.
 1. There is no association between a visitor and the `TodoItems` displayed.
 
-This is a problem because it means a visitor to our site could go to [http://localhost:3000/api/v1/todo_items](http://localhost:3000/api/v1/todo_items) and see all of the site's data.
+This is a problem because it means a visitor to our site could go to `http://localhost:3000/api/v1/todo_items` and see all of the site's data.
 
 #### Lock Down The Controller
 
@@ -835,7 +834,7 @@ class Api::V1::TodoItemsController < ApplicationController
 end
 ```
 
-As a test, make sure to [logout of](http://localhost:3000/users/sign_out) of the application. Once logged out, visit [http://localhost:3000/api/v1/todo_items](http://localhost:3000/api/v1/todo_items). You should see the following.
+As a test, make sure to [logout of](http://localhost:3000/users/sign_out) of the application. Once logged out, visit `http://localhost:3000/api/v1/todo_items`. You should see the following.
 
 ![error response](/assets/images/posts/rails-react-tutorial/4.2.png)
 
@@ -845,7 +844,7 @@ This response is handled through the `unauthorized.json.jbuilder` view. Furtherm
 
 You'll remember that our private `handle_unauthorized` method not only renders the `unauthorized.json.jbuilder` view, but also returns a `401` status.
 
-Finally, if you [login](http://localhost:3000/users/sign_in) as `user-1@example.com` and visit [http://localhost:3000/api/v1/todo_items](http://localhost:3000/api/v1/todo_items), you should only see `TodoItems` related to you.
+Finally, if you [login](http://localhost:3000/users/sign_in) as `user-1@example.com` and visit `http://localhost:3000/api/v1/todo_items`, you should only see `TodoItems` related to you.
 
 ![related todo_items](/assets/images/posts/rails-react-tutorial/4.4.png)
 
@@ -871,11 +870,11 @@ end
 
 Since we're running `before_action :authenticate_user!` before all our actions, we know that a visitor must be authenticated before they can view a `TodoItem`. However, we need to prevent a visitor from accessing `TodoItems` that do not belong to them. We check if the current use is authorized with the `authorized?` private method. If they are, we return `app/views/api/v1/todo_items/show.json.jbuilder`, otherwise we return `app/views/api/v1/todo_items/unauthorized.json.jbuilder`.
 
-As a test, [login](http://localhost:3000/users/sign_in) as `user-1@example.com` and visit [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1). You should see the following.
+As a test, [login](http://localhost:3000/users/sign_in) as `user-1@example.com` and visit `http://localhost:3000/api/v1/todo_items/1`. You should see the following.
 
 ![a single todo_item JSON response](/assets/images/posts/rails-react-tutorial/4.5.png)
 
-Now visit a path the belongs to another `User`. Assuming you're logged in as `user-1@example.com`, visit [http://localhost:3000/api/v1/todo_items/20](http://localhost:3000/api/v1/todo_items/20). You should see the following.
+Now visit a path the belongs to another `User`. Assuming you're logged in as `user-1@example.com`, visit `http://localhost:3000/api/v1/todo_items/20`. You should see the following.
 
 ![unauthorized response](/assets/images/posts/rails-react-tutorial/4.6.png)
 
@@ -956,7 +955,7 @@ Now we need a way to create `TodoItems` with our API.
 
    ![developer console](/assets/images/posts/rails-react-tutorial/4.8.png)
 
-   To verify that the new `TodoItem` was saved, navigate to [http://localhost:3000/api/v1/todo_items](http://localhost:3000/api/v1/todo_items).
+   To verify that the new `TodoItem` was saved, navigate to `http://localhost:3000/api/v1/todo_items`.
 
    ![todo index](/assets/images/posts/rails-react-tutorial/4.10.png)
 
@@ -1043,7 +1042,7 @@ Building our `update` action will be similar to the steps to updating our `creat
 
 1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
-1. Open up the developer console and paste the following and hit enter. Make sure that [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1) exists first.
+1. Open up the developer console and paste the following and hit enter. Make sure that `http://localhost:3000/api/v1/todo_items/1` exists first.
 
    ```javascript
    var csrfToken = document.querySelector("[name=csrf-token]");
@@ -1072,7 +1071,7 @@ Building our `update` action will be similar to the steps to updating our `creat
 
    ![developer console](/assets/images/posts/rails-react-tutorial/4.13.png)
 
-   To verify that the `TodoItem` was updated, navigate to [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1).
+   To verify that the `TodoItem` was updated, navigate to `http://localhost:3000/api/v1/todo_items/1`.
 
    ![updated todo item](/assets/images/posts/rails-react-tutorial/4.14.png)
 
@@ -1140,7 +1139,7 @@ Now all we need to do is update our `destroy` action.
 
 1. First, [log in to the application](http://localhost:3000/users/sign_in) as **user-1@example.com**.
 1. Then, navigate to the [homepage](http://localhost:3000/).
-1. Open up the developer console and paste the following and hit enter. Make sure that [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1) exists first.
+1. Open up the developer console and paste the following and hit enter. Make sure that `http://localhost:3000/api/v1/todo_items/1` exists first.
 
    ```javascript
    var csrfToken = document.querySelector("[name=csrf-token]");
@@ -1172,7 +1171,7 @@ Now all we need to do is update our `destroy` action.
 
    ![header response](/assets/images/posts/rails-react-tutorial/4.18.png)
 
-   To confirm the `TodoItem` was successfully destroyed, navigate to [http://localhost:3000/api/v1/todo_items/1](http://localhost:3000/api/v1/todo_items/1). You should see the following.
+   To confirm the `TodoItem` was successfully destroyed, navigate to `http://localhost:3000/api/v1/todo_items/1`. You should see the following.
 
    ![missing record](/assets/images/posts/rails-react-tutorial/4.19.png)
 
@@ -1219,7 +1218,7 @@ Now that we have a fully functioning API, we can create our front-end in React. 
 1. In a new terminal window, run `rm app/javascript/packs/hello_react.jsx`.
 2. Open `app/javascript/packs/application.js` and remove the `require("./hello_react");` line.
 
-If you open up a browser and navigate to [http://localhost:3000/](http://localhost:3000/) you should no longer see the `Hello React!` message on the bottom of the page.
+If you open up a browser and navigate to `http://localhost:3000/` you should no longer see the `Hello React!` message on the bottom of the page.
 
 ![homepage without React](/assets/images/posts/rails-react-tutorial/5.0.png)
 
@@ -1274,7 +1273,7 @@ Let's start off by creating our base component which will contain our React appl
    import "bootstrap/dist/css/bootstrap";
    ```
 
-If you [login](http://localhost:3000/users/sign_in) to the application and visit [http://localhost:3000/](http://localhost:3000/) you should see that **"TodoApp"** has loaded.
+If you [login](http://localhost:3000/users/sign_in) to the application and visit `http://localhost:3000/` you should see that **"TodoApp"** has loaded.
 
 ![TodoApp loaded](/assets/images/posts/rails-react-tutorial/5.1.png)
 
@@ -1539,7 +1538,7 @@ Now that we're successfully updating state, let's render the `TodoItems` and `To
 - Then we display them via our `render` method.
 - We use `Array.map` to map over each `todoItem` in `this.state.todoItems`, making sure to pass a unique value into the `key` attribute. Since our Rails application automatically assigns a unique value to each `id` column in the database, we can use `todoItem.id`. Finally, we pass the `todoItem` Object into the `todoItem` attribute as props.
 
-If you [login](http://localhost:3000/users/sign_in) to the application and visit [http://localhost:3000/](http://localhost:3000/) you should see that our items are loading.
+If you [login](http://localhost:3000/users/sign_in) to the application and visit `http://localhost:3000/` you should see that our items are loading.
 
 ![TodoApp loaded](/assets/images/posts/rails-react-tutorial/5.3.png)
 
@@ -1684,7 +1683,7 @@ Now we need to create a method that will update our application's `state` which 
   - We add a `createTodoItem` prop and pass it the `createTodoItem` method in order for the form to updated state.
   - Note that we wrap the output in `<></>`, which is a [React fragment](https://reactjs.org/docs/fragments.html#short-syntax).
 
-If you [login](http://localhost:3000/users/sign_in) to the application and visit [http://localhost:3000/](http://localhost:3000/) you should see that the `TodoForm` is loading.
+If you [login](http://localhost:3000/users/sign_in) to the application and visit `http://localhost:3000/` you should see that the `TodoForm` is loading.
 
 ![TodoForm loaded](/assets/images/posts/rails-react-tutorial/5.4.png)
 
@@ -1746,7 +1745,6 @@ Since our application requires us to pass a `csrf-token` into the `header` of an
        }
      </code>
    </pre>
-
    - Here we're simply importing our `<setAxiosHeaders>` component, and calling it before we make our `post` request.
 
 Now if you try and add a new `TodoItem`, it should successfully load.
@@ -1808,7 +1806,6 @@ Now that we're able to add `TodoItems`, let's create the ability to have them re
        };
      </code>
    </pre>
-
    - First we import both `axios` and `setAxiosHeaders` so that we'll be able to make requests to our API.
    - Then we bind `handleDestroy` in order for the keyword `this` to work when called in the Delete `button`.
    - We store the API endpoint of the `TodoItem` in `this.path` within the `constructor` function. This will be helpful later when we need to update our `TodoItems`.
@@ -1844,10 +1841,9 @@ Now that we're able to add `TodoItems`, let's create the ability to have them re
        }
      </code>
    </pre>
-
    - Here we simply add a `getTodoItems` prop to the `<TodoItem>` component. This allows the `<TodoItem>` component to update state.
 
-If you [login](http://localhost:3000/users/sign_in) to the application and visit [http://localhost:3000/](http://localhost:3000/) you should see that you're now able to delete `TodoItems`.
+If you [login](http://localhost:3000/users/sign_in) to the application and visit `http://localhost:3000/` you should see that you're now able to delete `TodoItems`.
 
 ![deleting a todo item](/assets/images/posts/rails-react-tutorial/5.7.gif)
 
@@ -1936,7 +1932,6 @@ Now that we're able to create and destroy `TodoItems`, let's add the ability to 
        export default TodoItem;
      </code>
    </pre>
-
    - First, we bind `handleChange` and `updateTodoItem` in order for the keyword `this` to work in any callbacks.
    - Then we create a [ref](https://reactjs.org/docs/refs-and-the-dom.html#creating-refs) to the input and checkbox field via `this.inputRef = React.createRef();` and `this.completedRef = React.createRef();`. This is used to get the values from these fields.
      - Note that we also add `ref={this.inputRef}` and `ref={this.inputRef}` to the `input` and `checkbox` respectively.
@@ -1945,7 +1940,7 @@ Now that we're able to create and destroy `TodoItems`, let's add the ability to 
      - We then make a `post` request with the updated `TodoItem` data. Note that it does not update `state`. This is because the data in the `input` field is already up to date, and does not required a refresh. However, if the user were to refresh the page, the new dat would persist.
    - Finally, we create a `handleChange` method that calls the `updateTodoItem` method. This is called via `onChange={this.handleChange}`.
 
-If you [login](http://localhost:3000/users/sign_in) to the application and visit [http://localhost:3000/](http://localhost:3000/) you should see that you're now able to update `TodoItems`.
+If you [login](http://localhost:3000/users/sign_in) to the application and visit `http://localhost:3000/` you should see that you're now able to update `TodoItems`.
 
 ![creating a todo item](/assets/images/posts/rails-react-tutorial/5.8.gif)
 
@@ -1996,7 +1991,6 @@ One way to solve this is to [debounce](https://css-tricks.com/debouncing-throttl
        }
      </code>
    </pre>
-
    - First we move `setState` into the `handleChange` method.
      - This ensures that the `state` is immediately updated when the `onChange` event is fired.
    - Next we update our `updateTodoItem` method to call a `debounce` function which will be invoked 1000 milliseconds (1 second) after it is called.
@@ -2048,7 +2042,6 @@ Now that we can successfully create, update, and delete `TodoItems`, let's add t
        };
      </code>
    </pre>
-
    - First we import `PropTypes` so that we can handle [typechecking](https://reactjs.org/docs/typechecking-with-proptypes.html), and ensure the `<TodoItems/>` component receives the correct `props`.
      - We declare the what value are required, and their type in the `TodoItems.propTypes` assignment at the bottom of the file.
    - Then we bind `handleClick` in order for the keyword `this` to work when `onClick` event is fired.
@@ -2091,7 +2084,6 @@ Now that we can successfully create, update, and delete `TodoItems`, let's add t
        };
      </code>
    </pre>
-
    - We create a [ternary operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator) that will render a class to either show or hide the `<TodoItem/>` depending on whether or not the `hideCompletedTodoItems` and `props` is true or not.
      - Note that this `prop` will be passed down from the `<TodoApp/>` component, which will hold the value of `hideCompletedTodoItems` in `state`.
 
@@ -2141,14 +2133,13 @@ Now that we can successfully create, update, and delete `TodoItems`, let's add t
        }
      </code>
    </pre>
-
    - First we add `hideCompletedTodoItems` to `state`, and set it to `false` be default.
      - This will allow us to pass the value of `hideCompletedTodoItems` into both the `<TodoItems/>` and `<TodoItem/>` components as `props`. Whenever the `hideCompletedTodoItems` `state` changes, our `<TodoItems/>` and `<TodoItem/>` components will updated accordingly.
    - Next, we bind `toggleCompletedTodoItems` in order for the keyword `this` to work in any callbacks.
    - Then we add `toggleCompletedTodoItems` and `hideCompletedTodoItems` `props` to our `<TodoItems/>` component so it knows what text to display on the button, as well as trigger a `state` change.
    - Finally we add `hideCompletedTodoItems` `props` to our `<TodoItem/>` component so that it knows where or not to hide completed items.
 
-If you [login](http://localhost:3000/users/sign_in) to the application and visit [http://localhost:3000/](http://localhost:3000/) you should see that you're now able to filter `TodoItems`.
+If you [login](http://localhost:3000/users/sign_in) to the application and visit `http://localhost:3000/` you should see that you're now able to filter `TodoItems`.
 
 ![filtering todo items](/assets/images/posts/rails-react-tutorial/5.11.gif)
 
@@ -2247,7 +2238,6 @@ Now that we have a spinner, we need to dynamically have it load.
        }
      </code>
    </pre>
-
    - First we import our `<Spinner/>` component.
    - Then we add a `isLoading` key to `state`, and set it to `true`.
    - Next we update the `isLoading` `state` in our `getTodoItems` method.
@@ -2308,7 +2298,6 @@ Right now our application only logs errors to the console. In order to improve t
        }
      </code>
    </pre>
-
    - First we import the `<ErrorMessage/>` component.
    - Next we add a `errorMessage` key into `state`, and set the value to `null`.
    - Finally, we display the `<ErrorMessage/>` component if there is a `errorMessage`.
@@ -2363,7 +2352,6 @@ Let's handle errors that occur when a user creates or updates a `TodoItem`.
        }
      </code>
    </pre>
-
    - First we bind `handleErrors` and `clearErrors` in order for the keyword `this` to work in any callbacks.
    - Then we create a `handleErrors` method that takes the error message as an argument and use it to update the `errorMessage` `state`.
    - Next we create a `clearErrors` method that sets the `errorMessage` `state` to `null`.
@@ -2432,7 +2420,6 @@ Let's handle errors that occur when a user creates or updates a `TodoItem`.
        };
      </code>
    </pre>
-
    - First we add `this.props.clearErrors();` to the `handleSubmit` method if the POST request was successful. This will remove any errors the were previously displaying.
    - Then we replace the `console.log(error)` with `this.props.handleErrors(error);` in order to display the error message.
    - Finally, we add `handleErrors` and `clearErrors` to our `TodoForm.propTypes` assignment.
@@ -2477,7 +2464,6 @@ Let's handle errors that occur when a user creates or updates a `TodoItem`.
        };
      </code>
    </pre>
-
    - First we import `PropTypes` so that we can handle [typechecking](https://reactjs.org/docs/typechecking-with-proptypes.html), and ensure the `<ErrorMessage/>` component receives the correct `props`.
    - Then we import `lodash`, so that we can use the [.get()](https://lodash.com/docs/#get) method.
    - Next, we assign `data` to the value of `props.errorMessage.response.data` since Rails will return the error in a `data` Object within a `response` Object.
@@ -2552,7 +2538,6 @@ Now let's display errors when updating a `TodoItem`.
        }
      </code>
    </pre>
-
    - This will allow our `<TodoItem/>` component pass or clear any error messages in to the `<TodoApp/>` component.
 
 2. Next, open up `app/javascript/packs/components/TodoItem.jsx` and add the following.
@@ -2593,7 +2578,6 @@ Now let's display errors when updating a `TodoItem`.
        };
      </code>
    </pre>
-
    - First we clear any errors by calling `this.props.clearErrors();` after a successful POST request to the API.
    - Then, we display any error messages by calling `this.props.handleErrors(error);` is the POST request returns an error.
    - Finally, we require that the `<TodoItem/>` be passed a `clearErrors` `prop`.
@@ -2640,7 +2624,6 @@ Now all we need to do is display any error messages when we make a GET request t
        }
      </code>
    </pre>
-
    - Similar to previous steps, we call `this.clearErrors();` upon a successful GET request to our API.
    - If the GET requests returns an error, we pass a custom error message to the `errorMessage` state.
      - Note that we pass an Object with a `key` of `message` into the `errorMessage` Object. This is because our `<ErrorMessage/>` component expects the `errorMessage` `prop` to be an Object.
@@ -2668,7 +2651,6 @@ Now all we need to do is display any error messages when we make a GET request t
        };
      </code>
    </pre>
-
    - First, we assign `message` to the value of `props.errorMessage.message`.
      - Note that we are using the [.get()](https://lodash.com/docs/#get) method to do this. If this value does not exist, we will return `null`.
    - Then we add an `else if` conditional and render the message.

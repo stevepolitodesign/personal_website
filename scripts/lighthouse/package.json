@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "13.9.1"
+  }
+}

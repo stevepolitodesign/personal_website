@@ -1,0 +1,83 @@
+// Based on Bootstrap's Reboot (MIT)
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+:root {
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// It only gets focus from the banner's link, which skips to it
+main:focus {
+  outline: 0;
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  // Dithered elements are pixelated, and what's inside them inherits that
+  image-rendering: auto;
+}
+
+// pixels.js draws the letters of a title for the width of the screen, so on paper they
+// would be beside the real ones
+@media print {
+  canvas {
+    display: none;
+  }
+}
+
+iframe,
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+fieldset {
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+input,
+button,
+select,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button {
+  border-radius: 0;
+  text-transform: none;
+  -webkit-appearance: button;
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+textarea {
+  resize: vertical;
+}

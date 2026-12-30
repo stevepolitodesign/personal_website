@@ -1,220 +1,122 @@
-/* PrismJS 1.29.0
-https://prismjs.com/download.html#themes=prism-tomorrow&languages=markup+css+clike+javascript+bash+diff+erb+markup-templating+php+ruby+scss+toml+yaml&plugins=line-highlight+line-numbers
-Some token colors are lighter than the download, so they have enough contrast with $gray-800 */
-code[class*="language-"],
+// Colors for the code that Prism highlights, and what its line-numbers and
+// line-highlight plugins need. The rest of a code block's style is in base/_code.scss.
 pre[class*="language-"] {
-  color: #ccc;
-  background: 0 0;
-  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
-  font-size: 1em;
-  text-align: left;
-  white-space: pre;
-  word-spacing: normal;
-  word-break: normal;
-  word-wrap: normal;
-  line-height: 1.5;
-  -moz-tab-size: 4;
-  -o-tab-size: 4;
   tab-size: 4;
-  -webkit-hyphens: none;
-  -moz-hyphens: none;
-  -ms-hyphens: none;
-  hyphens: none;
 }
-pre[class*="language-"] {
-  padding: 1em 1em 1em 1em;
-  margin: 0.5em 0;
-  overflow: auto;
-}
-:not(pre) > code[class*="language-"],
-pre[class*="language-"] {
-  background: $gray-800;
-}
-:not(pre) > code[class*="language-"] {
-  padding: 0.1em;
-  border-radius: 0.3em;
-  white-space: normal;
-}
-.token.block-comment,
+
 .token.cdata,
 .token.comment,
 .token.doctype,
 .token.prolog {
-  color: #b3b3b3;
-}
-.token.punctuation {
-  color: #ccc;
-}
-.token.attr-name,
-.token.deleted,
-.token.namespace,
-.token.tag {
-  color: #eda0a2;
-}
-.token.function-name {
-  color: #6196cc;
-}
-.token.boolean,
-.token.function,
-.token.number {
-  color: #f3a36c;
-}
-.token.class-name,
-.token.constant,
-.token.property,
-.token.symbol {
-  color: #f8c555;
-}
-.token.atrule,
-.token.builtin,
-.token.important,
-.token.keyword,
-.token.selector {
-  color: #d6acd7;
-}
-.token.attr-value,
-.token.char,
-.token.regex,
-.token.string,
-.token.variable {
-  color: #7ec699;
-}
-.token.entity,
-.token.operator,
-.token.url {
-  color: #67cdcc;
-}
-.token.bold,
-.token.important {
-  font-weight: 700;
-}
-.token.italic {
-  font-style: italic;
-}
-.token.entity {
-  cursor: help;
-}
-.token.inserted {
-  color: #7ac97e;
-}
-pre[data-line] {
-  position: relative;
-  padding: 1em 0 1em 3em;
-}
-.line-highlight {
-  position: absolute;
-  left: 0;
-  right: 0;
-  padding: inherit 0;
-  margin-top: 1em;
-  background: hsla(24, 20%, 50%, 0.08);
-  background: linear-gradient(
-    to right,
-    hsla(24, 20%, 50%, 0.1) 70%,
-    hsla(24, 20%, 50%, 0)
-  );
-  pointer-events: none;
-  line-height: inherit;
-  white-space: pre;
-}
-@media print {
-  .line-highlight {
-    -webkit-print-color-adjust: exact;
-    color-adjust: exact;
-  }
-}
-.line-highlight:before,
-.line-highlight[data-end]:after {
-  content: attr(data-start);
-  position: absolute;
-  top: 0.4em;
-  left: 0.6em;
-  min-width: 1em;
-  padding: 0 0.5em;
-  background-color: hsla(24, 20%, 50%, 0.4);
-  color: #f4f1ef;
-  font: bold 65%/1.5 sans-serif;
-  text-align: center;
-  vertical-align: 0.3em;
-  border-radius: 999px;
-  text-shadow: none;
-  box-shadow: 0 1px #fff;
-}
-.line-highlight[data-end]:after {
-  content: attr(data-end);
-  top: auto;
-  bottom: 0.4em;
-}
-.line-numbers .line-highlight:after,
-.line-numbers .line-highlight:before {
-  content: none;
-}
-pre[id].linkable-line-numbers span.line-numbers-rows {
-  pointer-events: all;
-}
-pre[id].linkable-line-numbers span.line-numbers-rows > span:before {
-  cursor: pointer;
-}
-pre[id].linkable-line-numbers span.line-numbers-rows > span:hover:before {
-  background-color: rgba(128, 128, 128, 0.2);
-}
-pre[class*="language-"].line-numbers {
-  position: relative;
-  padding-left: 3.8em;
-  counter-reset: linenumber;
-}
-pre[class*="language-"].line-numbers > code {
-  position: relative;
-  white-space: inherit;
-}
-.line-numbers .line-numbers-rows {
-  position: absolute;
-  pointer-events: none;
-  top: 0;
-  font-size: 100%;
-  left: -3.8em;
-  width: 3em;
-  letter-spacing: -1px;
-  border-right: 1px solid #999;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-.line-numbers-rows > span {
-  display: block;
-  counter-increment: linenumber;
-}
-.line-numbers-rows > span:before {
-  content: counter(linenumber);
-  color: #b3b3b3;
-  display: block;
-  padding-right: 0.8em;
-  text-align: right;
+  color: $color-code-comment;
 }
 
-div.code-toolbar > .toolbar > .toolbar-item > a,
-div.code-toolbar > .toolbar > .toolbar-item > button,
-div.code-toolbar > .toolbar > .toolbar-item > span {
-  color: white;
-  font-size: 0.8em;
-  padding: 0.25em 0.5em;
-  background: #f5f2f0;
-  background: black;
-  border-radius: 0.5em;
-  border: 1px solid #535353;
+.token.deleted,
+.token.delimiter,
+.token.keyword {
+  color: $color-code-keyword;
 }
-div.code-toolbar {
+
+.token.attr-value,
+.token.char,
+.token.string,
+.token.symbol {
+  color: $color-code-string;
+}
+
+.token.inserted {
+  color: $color-code-added;
+}
+
+// The numbers start at the left edge of the article, and the code after them
+pre[class*="language-"].line-numbers {
   position: relative;
+  padding-left: calc(var(--edge) + 4ch);
+  counter-reset: linenumber;
+
+  > code {
+    position: relative;
+  }
 }
-div.code-toolbar > .toolbar {
+
+.line-numbers .line-numbers-rows {
   position: absolute;
-  z-index: 10;
-  top: 0.3em;
-  right: 0.2em;
-  transition: opacity 0.3s ease-in-out;
+  top: 0;
+  left: -4ch;
+  width: 2ch;
+  pointer-events: none;
+  user-select: none;
+}
+
+// Numbers over 99 take up some of the space on their left
+.line-numbers-rows > span {
+  display: flex;
+  justify-content: flex-end;
+  counter-increment: linenumber;
+
+  &::before {
+    color: $color-code-comment;
+    content: counter(linenumber);
+  }
+}
+
+// Prism positions this as if the block had no padding. It's as wide as the whole block,
+// so it's cut off on the left to start just before the line numbers.
+.line-highlight {
+  --start: calc(var(--edge) - 22px);
+
+  @include dither("bar-16px", 16px, 16px, var(--start) 0);
+
+  position: absolute;
+  left: 0;
+  margin-top: var(--space);
+  line-height: inherit;
+  white-space: pre;
+  pointer-events: none;
+  background-color: $color-code-highlight;
+  clip-path: inset(0 0 0 var(--start));
+}
+
+// The block inside it has the margins
+.code-toolbar {
+  position: relative;
+  margin-top: 0;
+}
+
+// The copy button
+.toolbar {
+  position: absolute;
+  top: 14px;
+  right: $gutter;
+  margin-top: 0;
   opacity: 0;
 }
-div.code-toolbar:hover > .toolbar {
+
+.code-toolbar:hover > .toolbar,
+.code-toolbar:focus-within > .toolbar {
   opacity: 1;
+}
+
+.copy-to-clipboard-button {
+  @include pixel-text(22px, 22px);
+  @include dither("button-gray", 16px, 44px, bottom left, repeat-x);
+
+  padding: 9px 12px;
+  color: $color-on-dark;
+  background-color: $color-line;
+  border: 2px solid $color-on-dark;
+
+  &:hover {
+    color: $color-darker;
+    background: $color-on-dark;
+  }
+
+  &:focus-visible {
+    @include focus-ring-on-dither;
+  }
+
+  &:active {
+    color: $color-on-dark;
+    background: $color-active;
+  }
 }

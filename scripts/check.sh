@@ -15,13 +15,17 @@ yarn install --frozen-lockfile
 
 echo "== Lint"
 bundle exec standardrb
-yarn --silent prettier --check .
+yarn --silent biome format
 yarn --silent cspell --no-progress .
+yarn --silent biome lint --error-on-warnings
 bundle exec mdl *.md _posts _fixtures .claude/skills
 
 echo "== Build and tests"
 # Without this, tests could pass against a site built from older code
 rm -rf _site .jekyll-cache .jekyll-metadata
 bundle exec rake
+
+echo "== Lighthouse"
+bash scripts/lighthouse.sh
 
 echo "== All checks passed"

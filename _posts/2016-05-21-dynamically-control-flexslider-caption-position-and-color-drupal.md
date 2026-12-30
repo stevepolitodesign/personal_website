@@ -72,7 +72,6 @@ Allowed values: auto|length|initial|inherit<br>
 
 1. Create a new view by navigating to the following URL **/admin/structure/views/add**
 1. Configure the view as follows:
-
    1. Show **content** of **Slides** sorted by **newest first**
    2. Create a **block** and set the **Display format** to **FlexSlider** of **fields**
    3. Empty the **Items per page** field, and disable **Use a pager**

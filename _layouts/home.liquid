@@ -3,26 +3,9 @@
   {% include head.liquid %}
   <body>
     {% include header.liquid %}
-    <main>
-      {% include page_title.liquid %}
-      <section
-        role="region"
-        aria-labelledby="latest-posts"
-        class="container vstack gap-4"
-      >
-        <h2 id="latest-posts" class="border-bottom border-gray-100">Latest Posts</h2>
-        {% for post in site.posts limit: 3 %}
-          {% capture title %} {{ post.title }} {% endcapture %}
-          {% capture excerpt %} {{ post.excerpt }} {% endcapture %}
-          {% capture url %} {{ post.url }} {% endcapture %}
-          {% capture canonical_url %} {{ post.canonical_url }} {% endcapture %}
-          {% include article.liquid title=title excerpt=excerpt url=url canonical_url=canonical_url %}
-        {% endfor %}
-        <a href="/blog" class="text-center"
-          >View All Posts
-          <span aria-hidden="true">&raquo;</span>
-        </a>
-      </section>
+    <main id="content" tabindex="-1">
+      {% include about.liquid %}
+      {% include featured_post.liquid %}
     </main>
     {% include footer.liquid %}
   </body>

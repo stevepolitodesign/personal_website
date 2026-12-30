@@ -1,0 +1,211 @@
+// How plain Markdown looks. The sizes in em follow the text size of .article.
+
+body {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: $color-text;
+  background-color: $color-page;
+}
+
+// The one in the banner is .site-header__title
+h1 {
+  margin: 0;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @include pixel-text(22px, 33px);
+  @include red-bar(16px, 27px);
+
+  margin: 1.5em 0 0;
+  overflow-wrap: break-word;
+}
+
+h2 {
+  @include red-bar(22px, 33px);
+
+  margin-top: 2em;
+  text-wrap: balance;
+
+  @media (min-width: $breakpoint-xs) {
+    @include pixel-size(33px, 40px);
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    @include pixel-size(44px, 53px);
+    @include red-bar(28px, 50px);
+  }
+}
+
+h3 {
+  margin-top: 2em;
+
+  @media (min-width: $breakpoint-lg) {
+    @include pixel-size(33px, 44px);
+    @include red-bar(22px, 44px);
+  }
+}
+
+// No post has one, because the title is the h1
+main h1 {
+  @include pixel-text(33px, 44px);
+  @include red-bar(22px, 44px);
+}
+
+h5,
+h6 {
+  margin-top: 2em;
+  color: $color-text-muted;
+}
+
+p,
+ol,
+ul,
+dl {
+  margin: 1.5em 0 0;
+}
+
+ol,
+ul {
+  padding-left: $list-indent;
+}
+
+li {
+  margin-top: 0.7em;
+
+  > p,
+  > ol,
+  > ul {
+    margin-top: 0;
+  }
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+b,
+strong {
+  font-weight: 700;
+}
+
+sub,
+sup {
+  font-size: 0.65em;
+  line-height: 0;
+}
+
+del,
+s {
+  color: $color-text-muted;
+  text-decoration-thickness: 2px;
+}
+
+a {
+  color: $color-link;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    color: $color-active;
+    text-decoration-thickness: 4px;
+  }
+}
+
+blockquote {
+  @include dither("bar-quote", 22px, 16px);
+
+  padding: 22px 22px 22px 44px;
+  margin: 1.5em 0 0;
+  background-color: $color-shaded;
+
+  > * {
+    margin-top: 0.8em;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+// The only asides in posts are notes
+aside {
+  padding: 22px;
+  margin: 1.5em 0 0;
+  border: 4px solid $color-line;
+
+  &::before {
+    @include pixel-text;
+
+    display: block;
+    margin-bottom: 6px;
+    content: "Note";
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+code {
+  padding: 2px 5px;
+  font-family: $font-code-inline;
+  font-size: 0.87em;
+  background-color: $color-shaded;
+}
+
+kbd {
+  @include pixel-text(22px, 28px);
+
+  display: inline-block;
+  padding: 0 8px;
+  background-color: $color-page;
+  border: 2px solid $color-line;
+  border-bottom-width: 6px;
+}
+
+h2,
+h3 {
+  + * {
+    margin-top: 1em;
+  }
+}
+
+h3 + * {
+  margin-top: 0.8em;
+}
+
+li > p + * {
+  margin-top: 0.6em;
+}
+
+li > blockquote {
+  margin: 22px 0;
+}
+
+li > table {
+  min-width: 0;
+  margin-top: 22px;
+}
+
+// lib/jekyll_image_link.rb puts this around images
+li .expandable-image {
+  margin-top: 22px;
+}
