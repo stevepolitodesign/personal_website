@@ -10,6 +10,7 @@ ignorePaths:
   - "*.lock"
   - "*.svg"
   - package.json
+  - assets/js/minisearch.js
   - assets/js/prism.js
   - assets/fonts/
 

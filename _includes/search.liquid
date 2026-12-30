@@ -1,0 +1,60 @@
+{% comment %} assets/js/search.js opens this and fills in the results {% endcomment %}
+<dialog class="search" aria-label="Search" data-search>
+  <div class="search__bar">
+    <svg
+      class="search__icon"
+      aria-hidden="true"
+      fill="currentColor"
+      shape-rendering="crispEdges"
+      viewBox="0 0 10 10"
+    >
+      <path d="M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h5v1h-5zM7 8h2v1h-2zM8 9h2v1h-2z"/>
+    </svg>
+    <input
+      class="search__input"
+      type="text"
+      role="combobox"
+      aria-label="Search"
+      aria-autocomplete="list"
+      aria-controls="search-results"
+      aria-expanded="false"
+      autocapitalize="off"
+      autocomplete="off"
+      autocorrect="off"
+      enterkeyhint="go"
+      spellcheck="false"
+      data-search-input
+    >
+    <button class="search__close" type="button" data-search-close>Close</button>
+  </div>
+  <div id="search-results" class="search__results" role="listbox" aria-label="Results" data-search-results hidden></div>
+  <div role="status">
+    <p class="search__message" data-search-empty hidden>No results for '<span data-search-query></span>'</p>
+    <p class="search__message" data-search-failed hidden>
+      Search didn't load. <a class="search__link" href="/blog">See every post</a> instead.
+    </p>
+  </div>
+  <template data-search-result>
+    <a class="search__result" role="option" aria-selected="false" tabindex="-1">
+      <span class="search__title">
+        <span data-search-title></span>
+        <span data-search-external>
+          <svg
+            class="search__external"
+            aria-hidden="true"
+            width="18"
+            height="18"
+            fill="currentColor"
+            shape-rendering="crispEdges"
+            viewBox="0 0 9 9"
+          >
+            <path d="M5 0h4v1h-4zM7 1h2v1h-2zM0 2h5v1h-5zM6 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h8v1h-8z"/>
+          </svg>
+          <span class="search__hint">opens another site</span>
+        </span>
+      </span>
+      <span class="search__excerpt" data-search-excerpt></span>
+      <span class="search__type" data-search-type></span>
+    </a>
+  </template>
+</dialog>

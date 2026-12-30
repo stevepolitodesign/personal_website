@@ -55,6 +55,7 @@ linkit
 mamp
 menuarea
 microlink
+minisearch
 mitie
 modernizr
 msapplication

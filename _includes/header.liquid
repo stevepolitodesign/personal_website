@@ -18,12 +18,26 @@
         <path d="M182 105H78.5l30.3-30.3h42.9l.1-44.3H45.5v141.3H15.2V.1h167zM167 285.4H.1l.1-105h103.5l-30.3 30.3H30.5l-.1 44.3h106.3V113.8H167z"/>
       </svg>
     </a>
-    <nav class="site-header__nav" aria-label="Main" data-menu>
-      <a class="site-header__link" href="/blog">Blog</a>
-      <a class="site-header__link" href="/contact">Contact</a>
-      <a class="site-header__link" href="https://github.com/stevepolitodesign">GitHub</a>
-      <a class="site-header__link" href="/feed.xml">RSS</a>
-    </nav>
+    <div class="site-header__menu" data-menu>
+      <nav class="site-header__nav" aria-label="Main">
+        <a class="site-header__link" href="/blog">Blog</a>
+        <a class="site-header__link" href="/contact">Contact</a>
+        <a class="site-header__link" href="https://github.com/stevepolitodesign">GitHub</a>
+        <a class="site-header__link" href="/feed.xml">RSS</a>
+      </nav>
+      <button class="site-header__search" type="button" aria-label="Search" aria-haspopup="dialog" data-search-button>
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          fill="currentColor"
+          shape-rendering="crispEdges"
+          viewBox="0 0 10 10"
+        >
+          <path d="M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM2 7h5v1h-5zM7 8h2v1h-2zM8 9h2v1h-2z"/>
+        </svg>
+      </button>
+    </div>
   </div>
   <div class="site-header__main container">
     {% include page_title.liquid %}
@@ -38,3 +52,4 @@
     {% endif %}
   </div>
 </header>
+{% include search.liquid %}
